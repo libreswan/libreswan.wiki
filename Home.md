@@ -8,6 +8,7 @@
 * [Unauthenticated Opportunistic IPsec](HOWTO__Unauthenticated_Opportunistic_IPsec)
 * [Using NSS with libreswan](HOWTO__Using_NSS_with_libreswan)
 * [Read status output](HOWTO__Read_status_output)
+* [High Availability Fallover VPN in AWS](HOWTO__High_Availability_Fallover_VPN_in_AWS)
 
 ### [Test Suite](Test_Suite)
 * [2017 NG](Test_Suite_-_2017_NG)
@@ -24,3 +25,4 @@ Past projects:
 * [Extend RFC-7427 Signature Authentication support to IKEv2 with EDDSA](GSoC_2021__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_EDDSA)
 * [Extend RFC-7427 Signature Authentication support to IKEv2 with ECC EDDSA support](GSoC_2017__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECC_EDDSA_support)
 * [Managing_Interface](GSoC_2018__Managing_Interface)
+* [IKE_Intermediate_Exchange](GSoC_2020__IKE_Intermediate_Exchange)
