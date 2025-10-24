@@ -1,1 +1,0 @@
-Devconf.cz libreswan IPsec presentation by Paul Wouters

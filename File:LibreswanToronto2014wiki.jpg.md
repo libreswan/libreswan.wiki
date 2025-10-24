@@ -1,1 +1,0 @@
-Libreswan core team at the Toronto IETF in 2014

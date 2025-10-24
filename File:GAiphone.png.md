@@ -1,1 +1,0 @@
-GAiphone.png
