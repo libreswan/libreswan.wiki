@@ -1,0 +1,74 @@
+This is the or **multi namespace message box** meta-template.
+
+This meta-template is used to build message box templates that are used
+on several types of pages and thus need to change style depending on
+what page they are used on. Based on page type detected it uses one of ,
+, , and .
+
+Note that this template should only be used for message boxes that
+really need to adapt their style. Most message boxes do not need this
+and should use one of , , , or directly. Using those templates directly
+means that your template will look the same on its template page and at
+any other place you show it, which makes it clear on what kind of pages
+it is supposed to be used. It also gives you access to any extra
+features those templates offer, and it saves some server load.
+
+### Usage
+
+This template takes the same parameters as and etc. See full
+documentation there.
+
+Some of the boxes this template calls only handles images of max 52px
+width, thus that limitation also applies to this template or you will
+get ugly padding problems.
+
+### Demospace
+
+This template optionally takes the "demospace" parameter as described at
+. That parameter is only for testing and demonstration purposes. If you
+want to lock your message box to one style then instead use one of the
+other mboxes directly.
+
+Namespace "Image:" was renamed to "File:" on 11 December 2008. This
+template was updated to understand both names well before that, thus it
+still works fine. For backwards compatibility it still understands
+"demospace = image" which means the same thing as "demospace = file".
+But using "demospace = image" is now deprecated.
+
+Namespace "Book:" was added to the English Wikipedia on 28 December
+2009. This template uses the style on "Book:" pages or when
+"demospace=book". And it uses the style on "Book talk:" pages or when
+"demospace=talk". Note that "demospace=talk" means any talk space, there
+is no "demospace=book talk".
+
+### Parameters
+
+List of all parameters:
+
+    {{mbox
+    | demospace = {{{demospace|}}} / main / talk / file / category / other
+    | type  = speedy / delete / content / style / notice / move / protection
+    | image = none / [[Image:Some_image.svg|40px]]
+    | imageright = [[Image:Some_image.svg|40px]]
+    | style = CSS values
+    | textstyle  = CSS values
+    | text  = The message body text.
+    | small = {{{small|}}} / left / yes
+    | smallimage = none / [[Image:Some_image.svg|30px]]
+    | smallimageright = none / [[Image:Some_image.svg|30px]]
+    | smalltext  = A shorter message body text.
+    }}
+
+Note: The small parameters only have effect when the template is on an
+article, talk page or an "other" page. For documentation on the small
+parameters see , and . Using the small parameters when they are not
+valid has no effect, but also does no harm.
+
+### See also
+
+<includeonly>{{#ifeq:\|sandbox\|\|
+
+}}</includeonly>
+
+[](Category:Wikipedia_metatemplates "wikilink")
+[](Category:Exclude_in_print "wikilink")

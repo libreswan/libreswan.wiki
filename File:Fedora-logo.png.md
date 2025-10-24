@@ -1,0 +1,1 @@
+Logo for distribution source repository
