@@ -1,12 +1,5 @@
 ### [FAQ](FAQ)
 
-### [Google Summer of Code](GSoC) and [Google Summer of Documentation](GSoD)
-Past projects:
-* [Interop testing with OpenBSD](GSoC_2020__IKEv2_Interop_testing_with_OpenBSD)
-* [TCP encapsulation of IKE and IPsec](GSOC_2017__TCP_encapsulation_of_IKE_and_IPsec)
-* [Extend RFC-7427 Signature Authentication support to IKEv2 with ECDSA](GSoC_2018__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA)
-* [Extend RFC-7427 Signature Authentication support to IKEv2 with EDDSA](GSoC_2021__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_EDDSA)
-
 ### HOWTO:
 * [Enterprise cloud encryption](HOWTO__Enterprise_cloud_encryption)
 * [openswan to libreswan migration](HOWTO__openswan_to_libreswan_migration)
@@ -22,3 +15,10 @@ Past projects:
 * [KVM](Test_Suite_-_KVM)
 * [Namespaces](Test_Suite_-_Namespace)
 * [Performance](Test_Suite_-_Performance)
+
+### [Google Summer of Code](GSoC) and [Google Summer of Documentation](GSoD)
+Past projects:
+* [Interop testing with OpenBSD](GSoC_2020__IKEv2_Interop_testing_with_OpenBSD)
+* [TCP encapsulation of IKE and IPsec](GSOC_2017__TCP_encapsulation_of_IKE_and_IPsec)
+* [Extend RFC-7427 Signature Authentication support to IKEv2 with ECDSA](GSoC_2018__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA)
+* [Extend RFC-7427 Signature Authentication support to IKEv2 with EDDSA](GSoC_2021__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_EDDSA)
