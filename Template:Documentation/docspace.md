@@ -1,9 +1,0 @@
-{{#switch:
-
-` | `
-` | `
-` | `
-` | `` = `
-` | #default = `
-
-}}<noinclude> </noinclude>
