@@ -14,7 +14,7 @@ Past projects:
 * [Opportunistic IPsec using LetsEncrypt](HOWTO__Opportunistic_IPsec_using_LetsEncrypt)
 * [Unauthenticated Opportunistic IPsec](HOWTO__Unauthenticated_Opportunistic_IPsec)
 * [Using NSS with libreswan](HOWTO__Using_NSS_with_libreswan)
-* [Read status output](HOWTO__Read status_output)
+* [Read status output](HOWTO__Read_status_output)
 
 ### [Test Suite](Test_Suite)
 * [2017 NG](Test_Suite_-_2017_NG)
