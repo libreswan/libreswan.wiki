@@ -1,1 +1,0 @@
-1.  REDIRECT [3.21 on Debian Wheezy](3.21_on_Debian_Wheezy "wikilink")
