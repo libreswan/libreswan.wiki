@@ -1,1 +1,0 @@
-1.  REDIRECT [Namespace-Magic](Namespace-Magic "wikilink")
