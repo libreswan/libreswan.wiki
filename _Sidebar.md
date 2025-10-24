@@ -1,1 +1,1 @@
-[Test Suite](Test_Suite.md)
+[Test Suite](Test_Suite)
