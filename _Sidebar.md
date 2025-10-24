@@ -22,3 +22,5 @@ Past projects:
 * [TCP encapsulation of IKE and IPsec](GSOC_2017__TCP_encapsulation_of_IKE_and_IPsec)
 * [Extend RFC-7427 Signature Authentication support to IKEv2 with ECDSA](GSoC_2018__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA)
 * [Extend RFC-7427 Signature Authentication support to IKEv2 with EDDSA](GSoC_2021__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_EDDSA)
+* [Extend RFC-7427 Signature Authentication support to IKEv2 with ECC EDDSA support](GSoC_2017__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECC_EDDSA_support)
+* [Managing_Interface](GSoC_2018__Managing_Interface)
