@@ -26,3 +26,10 @@ Past projects:
 * [Extend RFC-7427 Signature Authentication support to IKEv2 with ECC EDDSA support](GSoC_2017__Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECC_EDDSA_support)
 * [Managing_Interface](GSoC_2018__Managing_Interface)
 * [IKE_Intermediate_Exchange](GSoC_2020__IKE_Intermediate_Exchange)
+* [Postquantum Preshared Keys](GSoC_2017__Postquantum_Preshared_Keys)
+
+### Meetings
+* [Helsinki 2013](Meetup__2013_Helsinki)
+* [San Francisco 2014](Meetup__2014_San_Francisco)
+* [Toronto 2014](Meetup__2014_Toronto)
+* [Toronto 2018](Meetup__2018_Toronto)
