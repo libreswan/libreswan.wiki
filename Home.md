@@ -12,6 +12,7 @@
 * [Host_to_host_VPN](HOWTO_-_Host_to_host_VPN)
 * [Host_to host VPN with PSK](HOWTO_-_Host_to_host_VPN_with_PSK)
 * [Using_NSS_Hardware_Tokens](HOWTO_-_Using_NSS_Hardware_Tokens)
+* [Microsoft Azure configuration](HOWTO_-_Microsoft_Azure_configuration)
 
 ### [Test Suite](Test_Suite)
 * [2017 NG](Test_Suite_-_2017_NG)
