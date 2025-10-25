@@ -9,6 +9,8 @@
 * [Using NSS with libreswan](HOWTO__Using_NSS_with_libreswan)
 * [Read status output](HOWTO__Read_status_output)
 * [High Availability Fallover VPN in AWS](HOWTO__High_Availability_Fallover_VPN_in_AWS)
+* [Host_to_host_VPN](HOWTO__Host_to_host_VPN)
+* [Host_to host VPN with PSK](HOWTO_Host_to_host_VPN_with_PSK)
 
 ### [Test Suite](Test_Suite)
 * [2017 NG](Test_Suite_-_2017_NG)
@@ -27,6 +29,9 @@ Past projects:
 * [Managing_Interface](GSoC_2018__Managing_Interface)
 * [IKE_Intermediate_Exchange](GSoC_2020__IKE_Intermediate_Exchange)
 * [Postquantum Preshared Keys](GSoC_2017__Postquantum_Preshared_Keys)
+* [Session Resumption](GSoC_2020__Session_Resumption)
+* [RSA-PSS Support in compliance with RFC 7427 and RFC 8247](GSOC_2017__RSA-PSS_Support_in_compliance_with_RFC_7427_and_RFC_8247)
+* [RFC 5685 - Redirect Mechanism](GSoC_2018__RFC_5685_-_Redirect_Mechanism)
 
 ### Meetings
 * [Helsinki 2013](Meetup__2013_Helsinki)
