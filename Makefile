@@ -1,4 +1,12 @@
-all: HOWTO.md Testsuite.md Internals.md GSoC.md Meetup.md
+MD = HOWTO.md Testsuite.md Internals.md GSoC.md Meetup.md
+
+.PHONY: all
+
+all: $(MD)
+
+.PHONY: clean
+clean:
+	rm -f $(MD)
 
 HOWTO = $(subst :,\:,$(wildcard HOWTO:*.md))
 
