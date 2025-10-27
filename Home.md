@@ -1,5 +1,6 @@
 ### [FAQ](FAQ)
 ### [HOWTOs](HOWTO)
+### [Implemented Standards](Implemented-Standards)
 ### [Testsuite Overview](Testsuite-Overview) and [details](Testsuite)
 ### [Google Summer of Code Projects](GSoC-Projects) and [Old Projects](GSoC)
 ### [Google Summer of Documentation Projects](GSoD-Projects)

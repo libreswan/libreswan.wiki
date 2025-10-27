@@ -37,3 +37,9 @@ MEETUP = $(subst :,\:,$(wildcard Meetup:*.md))
 Meetup.md: $(MEETUP) Makefile
 	ls Meetup:*.md | $(TITLES) > $@.tmp
 	mv $@.tmp $@
+
+SECURITY = $(subst :,\:,$(wildcard Security:*.md))
+
+Security.md: $(SECURITY) Makefile
+	ls Security:*.md | $(TITLES) > $@.tmp
+	mv $@.tmp $@
