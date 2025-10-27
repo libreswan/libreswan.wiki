@@ -267,17 +267,8 @@ The suggestion is:
  198.18.1.0/24 ------------------+-----------------------------+----- 2001:db8:1::/64
 ```
 
-### Hand Sketch of Current Network
+### Additional old diagrams
 
-<figure>
-<img src="networksketch.png" title="File:networksketch.png" />
-<figcaption><a
-href="File:networksketch.png">File:networksketch.png</a></figcaption>
-</figure>
+![Hand Sketch of the Test Network](Networksketch.png)
 
-### Original Network Diagram
-
-<figure>
-<img src="testnet.png" title="File:testnet.png" />
-<figcaption><a href="File:testnet.png">File:testnet.png</a></figcaption>
-</figure>
+![Original Network Diagram](Testnet.png)
