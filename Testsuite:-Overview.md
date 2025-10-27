@@ -18,73 +18,15 @@ To run tests locally, read on.
 The libreswan tests, in testing/pluto, can be run using several
 different mechanisms:
 
-<table>
-<caption>Test Frameworks</caption>
-<thead>
-<tr class="header">
-<th><p>Framework</p></th>
-<th><p>Speed</p></th>
-<th><p>Host OS</p></th>
-<th><p>Guest OS</p></th>
-<th><p>initsystem testing<br />
-(systemd, rc.d, ...)</p></th>
-<th><p>Post-mortem</p></th>
-<th><p>Interop testing</p></th>
-<th><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><p><a href="Test_Suite_-_KVM" title="wikilink">KVM</a></p></td>
-<td><p>slower</p></td>
-<td><p>Fedora, Debian<br />
-(BSD anyone?)</p></td>
-<td><p>Alpine, Fedora, FreeBSD, NetBSD, OpenBSD, Debian</p></td>
-<td><p>yes</p></td>
-<td><p>shutdown, core, leaks, refcnt, selinux</p></td>
-<td><p>strongswan (Linux, FreeBSD)<br />
-iked (OpenBSD)<br />
-racoon (NetBSD)<br />
-racoon2 (NetBSD)</p></td>
-<td><p><b>gold standard</b><br />
-ideal for building on obscure platforms<br />
-idea for testing custom kernels<br />
-used by the <a href="https://testing.libreswan.org">Testing</a>
-machine<br />
-requires 9p (virtio anyone?)</p></td>
-</tr>
-<tr class="even">
-<td><p><a href="Test_Suite_-_Namespace"
-title="wikilink">Namespaces</a></p></td>
-<td><p>fast</p></td>
-<td><p>linux</p></td>
-<td><p>uses host's libreswan, kernel, and utilities</p></td>
-<td><p>no</p></td>
-<td><p>core, leaks</p></td>
-<td><p>strongswan (linux)?</p></td>
-<td><p>ideal for quick tests<br />
-requires libreswan to be built/installed on the host<br />
-requires all dependencies to be installed on the host<br />
-test results sensitive differing kernel and utilities</p></td>
-</tr>
-<tr class="odd">
-<td><p><a href="Test_Suite_-_Docker"
-title="wikilink">Docker</a></p></td>
-<td></td>
-<td><p>linux</p></td>
-<td><p>uses host's kernel<br />
-uses distro's utilities</p></td>
-<td><p>?</p></td>
-<td><p>?</p></td>
-<td><p>?</p></td>
-<td><p>ideal for cross-linux builds (CentOS 6, 7, 8, Fedora 28 -
-rawhide, Debian, Ubuntu)<br />
-sensitive to differing kernel and utilities</p></td>
-</tr>
-</tbody>
-</table>
-
-Test Frameworks
+|Framework|[KVM](./Testsuite:-KVM)|[Namespaces](./Testsuite:-Namespaces)|[Docker](./Testsuite:-Docker)|
+|-|-|-|-|
+|Speed|slower|fast||
+|Host OS|Fedora, Debian|Linux|Linux|
+|Guest OS|Alpine, Fedora, FreeBSD, NetBSD, OpenBSD, Debian|same as Host OS|same as Host OS|
+|initsystem testing|yes|no|?|
+|Post-mortem|yes|no|?|core, leaks|?|
+|Interop testing|strongswan (Linux, FreeBSD)<br/>iked (OpenBSD)<br/>racoon (NetBSD)<br/>racoon2 (NetBSD)
+|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)|Linux strongswan?|?|
 
 ## How tests work
 
