@@ -1,4 +1,4 @@
-[Enterprise cloud encryption](HOWTO:-Enterprise-cloud-encryption)
+[Enterprise cloud encryption](./HOWTO:-Enterprise-cloud-encryption)
 [High Availability Fallover VPN in AWS](HOWTO:-High-Availability-Fallover-VPN-in-AWS)
 [Host to host VPN](HOWTO:-Host-to-host-VPN)
 [Host to host VPN with PSK](HOWTO:-Host-to-host-VPN-with-PSK)
