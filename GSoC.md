@@ -5,7 +5,7 @@
 ### [2018   Extend RFC 7427 Signature Authentication support to IKEv2 with ECDSA](./GSoC:-2018---Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECDSA)
 ### [2018   Managing Interface](./GSoC:-2018---Managing-Interface)
 ### [2018   RFC 5685   Redirect Mechanism](./GSoC:-2018---RFC-5685---Redirect-Mechanism)
-### [2019  Libreswan Opportunistic IPsec using LetsEncrypt](./GSoC:-2019--Libreswan-Opportunistic-IPsec-using-LetsEncrypt)
+### [2019   Libreswan Opportunistic IPsec using LetsEncrypt](./GSoC:-2019---Libreswan-Opportunistic-IPsec-using-LetsEncrypt)
 ### [2020   IKE Intermediate Exchange](./GSoC:-2020---IKE-Intermediate-Exchange)
 ### [2020   IKEv2 Interop testing with OpenBSD](./GSoC:-2020---IKEv2-Interop-testing-with-OpenBSD)
 ### [2020   Session Resumption](./GSoC:-2020---Session-Resumption)

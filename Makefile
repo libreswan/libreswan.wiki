@@ -1,4 +1,4 @@
-MD = HOWTO.md Testsuite.md Internals.md GSoC.md Meetup.md
+MD = HOWTO.md Testsuite.md Internals.md GSoC.md Meetup.md Security.md
 
 .PHONY: all
 
