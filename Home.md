@@ -1,13 +1,6 @@
 ### [FAQ](FAQ)
-
-### (HOWTO)s
-
-### [Test Suite](Test_Suite)
-* [2017 NG](Test_Suite_-_2017_NG)
-* [Docker](Test_Suite_-_Docker_F22)
-* [KVM](Test_Suite_-_KVM)
-* [Namespaces](Test_Suite_-_Namespace)
-* [Performance](Test_Suite_-_Performance)
+### [HOWTOs](HOWTO)
+### [Testsuite](Testsuite)
 
 ### [Google Summer of Code](GSoC) and [Google Summer of Documentation](GSoD)
 Past projects:

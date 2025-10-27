@@ -1,16 +1,21 @@
-colon = :
+all: HOWTO.md Testsuite.md
+
 HOWTO = $(subst :,\:,$(wildcard HOWTO:*.md))
 
-$(info $(HOWTO))
-
-HOWTO.md: $(HOWTO) Makefile
-	ls HOWTO:*.md | \
-	sed \
+TITLES = sed \
 	-e 's;.md$$;;' \
 	-e 'h' \
 	-e 's;-; ;g' \
-	-e 's;HOWTO: \(.*\);* [\1];' \
+	-e 's;[^:]*: \(.*\);\#\# [\1];' \
 	-e 'G' \
-	-e 's;\n\(.*\);(./\1);' \
-	> $@.tmp
+	-e 's;\n\(.*\);(./\1);'
+
+HOWTO.md: $(HOWTO) Makefile
+	ls HOWTO:*.md | $(TITLES) > $@.tmp
+	mv $@.tmp $@
+
+TESTSUITE = $(subst :,\:,$(wildcard Testsuite:*.md))
+
+Testsuite.md: $(TESTSUITE) Makefile
+	ls Testsuite:*.md | $(TITLES) > $@.tmp
 	mv $@.tmp $@
