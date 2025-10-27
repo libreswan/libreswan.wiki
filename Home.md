@@ -1,18 +1,6 @@
 ### [FAQ](FAQ)
 
-### HOWTO:
-* [Enterprise cloud encryption](HOWTO_-_Enterprise_cloud_encryption)
-* [openswan to libreswan migration](HOWTO_-_openswan_to_libreswan_migration)
-* [Opportunistic IPsec](HOWTO_-_Opportunistic_IPsec)
-* [Opportunistic IPsec using LetsEncrypt](HOWTO_-_Opportunistic_IPsec_using_LetsEncrypt)
-* [Unauthenticated Opportunistic IPsec](HOWTO_-_Unauthenticated_Opportunistic_IPsec)
-* [Using NSS with libreswan](HOWTO_-_Using_NSS_with_libreswan)
-* [Read status output](HOWTO_-_Read_status_output)
-* [High Availability Fallover VPN in AWS](HOWTO_-_High_Availability_Fallover_VPN_in_AWS)
-* [Host_to_host_VPN](HOWTO_-_Host_to_host_VPN)
-* [Host_to host VPN with PSK](HOWTO_-_Host_to_host_VPN_with_PSK)
-* [Using_NSS_Hardware_Tokens](HOWTO_-_Using_NSS_Hardware_Tokens)
-* [Microsoft Azure configuration](HOWTO_-_Microsoft_Azure_configuration)
+### (HOWTO)s
 
 ### [Test Suite](Test_Suite)
 * [2017 NG](Test_Suite_-_2017_NG)
