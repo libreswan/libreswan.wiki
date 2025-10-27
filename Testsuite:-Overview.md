@@ -269,6 +269,10 @@ The suggestion is:
 
 ### Additional old diagrams
 
+#### Hand sketch of network
+
 ![Hand Sketch of the Test Network](Networksketch.png)
+
+#### Much older diagram
 
 ![Original Network Diagram](Testnet.png)
