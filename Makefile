@@ -21,7 +21,7 @@ DEPS = $(patsubst %,'%',$(filter-out Makefile, $^))
 
 %.md:
 	ls $(DEPS) | $(TITLES) > $@.tmp
-	mv $@.tmp %@
+	mv $@.tmp $@
 
 HOWTO = $(subst :,\:,$(wildcard HOWTO:*.md))
 HOWTO.md: $(HOWTO) Makefile
