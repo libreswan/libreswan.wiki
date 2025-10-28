@@ -275,4 +275,4 @@ The suggestion is:
 
 #### Much older diagram
 
-![Original Network Diagram](Testnet.png)
+![Original Network Diagram](./images/Testnet.png)
