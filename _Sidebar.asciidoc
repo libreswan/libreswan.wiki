@@ -6,8 +6,7 @@ link:./History[History]
 
 link:./Support[Support]
 
-.link:./HOWTO[HOWTO]
-[%collapsible]
+.link:./HOWTO[HOWTO] [%collapsible]
 ====
 * link:./HOWTO:-Additional-ipsec.conf-documentation[Additional ipsec.conf documentation]
 * link:./HOWTO:-AWS-Mesh[AWS Mesh]
@@ -44,6 +43,7 @@ link:./Support[Support]
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2[VPN server for remote clients using IKEv2]
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
+
 .link:./Testsuite[Testsuite]
 [%collapsible]
 ====
