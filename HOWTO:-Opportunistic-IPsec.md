@@ -1,13 +1,14 @@
 ## Opportunistic IPsec
 
-The term Opportunistic IPsec is used to describe IPsec deployments that
-cover a large number of hosts using a single simple configuration on all
-hosts. Adding hosts do not require reconfiguration of all existing
-hosts. This concept can be used in an Enterprise or Cloud model, but can
-also be applied to the Internet at large. To use Opportunistic IPsec at
-an internet scale, see [HOWTO: Opportunistic IPsec using
-LetsEncrypt](HOWTO:_Opportunistic_IPsec_using_LetsEncrypt).
-This HOWTO describes the Enterprise or Cloud deployment, sometimes also
+The term Opportunistic IPsec is used to describe IPsec deployments
+that cover a large number of hosts using a single simple configuration
+on all hosts. Adding hosts do not require reconfiguration of all
+existing hosts. This concept can be used in an Enterprise or Cloud
+model, but can also be applied to the Internet at large. To use
+Opportunistic IPsec at an internet scale, see [HOWTO: Opportunistic
+IPsec using
+LetsEncrypt](./HOWTO:-Opportunistic-IPsec-using-LetsEncrypt).  This
+HOWTO describes the Enterprise or Cloud deployment, sometimes also
 called Mesh Encryption"
 
 ## How it works

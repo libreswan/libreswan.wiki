@@ -26,7 +26,6 @@
 ### [Uncrustify](./Internals:-Uncrustify)
 ### [Use Cases and Requirements document for ECC ECDSA support](./Internals:-Use-Cases-and-Requirements-document-for-ECC-ECDSA-support)
 ### [Use Cases and Requirements document](./Internals:-Use-Cases-and-Requirements-document)
-### [Using Apache to serve PKCS](./Internals:-Using-Apache-to-serve-PKCS)
 ### [XFRM Interface Development Notes](./Internals:-XFRM-Interface-Development-Notes)
 ### [XFRM pCPU](./Internals:-XFRM-pCPU)
 ### [XFRM pCPU RSS](./Internals:-XFRM-pCPU-RSS)

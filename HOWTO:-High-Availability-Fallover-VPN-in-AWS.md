@@ -19,7 +19,7 @@ First, we devised a list of requirements:
 
 As a quick note, we investigated using libreswan to connect to [AWS VPC
 VPN](https://aws.amazon.com/vpc/) . We quickly found that [AWS VPC is
-broken](Interoperability#Multiple_tunnels_fail_with_Amazon.27s_VPN)
+broken](./Interoperability#Multiple_tunnels_fail_with_Amazon.27s_VPN)
 and moved on to design other solution.
 
 TODO:

@@ -2,20 +2,15 @@ The pluto daemon handles the IKE protocol layer and instructs the kernel
 about IPsec SA's.
 
 - pluto implements the IKEv1 and IKEv2 protocols
-- pluto communicates via the [whack
-  interface](whack_interface)
+- pluto communicates via the `whack interface`
 - pluto performs IKE packet processing
 
-The pluto main binary can call pluto helpers:
+The pluto main binary can call upon the helper pool to perform
+crytographic intensive work such as:
 
-- [sub-process adns helper](sub-process_adns_helper) (the
-  libisc lwdnsq helper has been obsoleted)
-- [thread crypto helper](thread_crypto_helper)
-- [thread authentication
-  helper](thread_authentication_helper)
-- [thread X.509 CRL helper](thread_X.509_CRL_helper) (being
-  obsoleted)
-- [sub-process addconn helper](sub-process_addconn_helper)
+- dh
+- kem
+- signing
 
 ## pluto files
 
@@ -64,10 +59,10 @@ modified. For example:
 
 States represent the state of an connection or instance of of a
 connection. There can be multiple states per connection in various
-different states. States are described and defined in the state machines
-(in ikev1.c and ikev2.c) which list a state processing function that
-will be called. These functions return an
-[stf_status](stf_status) code.
+different states.  States are described and defined in the state
+machines (in ikev1.c and ikev2.c) which list a state processing
+function that will be called. These functions return an `stf_status`
+code.
 
 Pluto uses marshalling to convert the packet data to internal structs
 and back. The functions used for this are in_struct() and out_struct()
@@ -89,9 +84,5 @@ which use the definitions from packet.h and packet.c
 
 ### pluto consists several parts
 
-- [programs/pluto](programs/pluto) (main program)
-- [libswan](libswan) (internal low level functions)
-- [libwhack](libwhack) (the whack interface)
-- [libcrypto](libcrypto) (glue code to NSS functions)
-- [libipsecconf](libipsecconf) (configuration file parser)
-- [libbsdpfkey](libbsdpfkey) (BSD/OSX glue code)
+- pluto main program
+- libswan more generic low-level functions

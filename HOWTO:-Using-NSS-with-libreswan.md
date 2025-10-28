@@ -41,7 +41,7 @@ involved with the testing as well.
 
 If you are migrating from openswan with NSS or libreswan 3.13 or older
 to libreswan 3.14 or higher, then you will be converted to the new NSS
-SQL database format.  See **[3.14_X509](./Internals:-3.14_X509)**
+SQL database format.  See **[3.14_X509](./Internals:-3.14-X509)**
 
 ## NSS command line tools
 

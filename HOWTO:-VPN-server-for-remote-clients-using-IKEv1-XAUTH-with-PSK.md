@@ -11,7 +11,7 @@ confusingly called of type "IPSec". some other vendors call it "Group
 PSK".
 
 It is also possible (and more secure) to use XAUTH with Certificates -
-see[VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_Certificates](VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_Certificates)
+see[VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_Certificates](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-XAUTH-with-Certificates)
 
 # XAUTH PSK
 
@@ -238,6 +238,6 @@ type IPSec. Fill in the description, server (name or IP), Account (aka
 username), Password and Secret (aka PSK). For PSK connection you MUST
 NOT enter a Group Name.
 
-![iOSXAUTHPSK0](./images/iOSXAUTHPSK0.png)
-![iOSXAUTHPSK1](./images/iOSXAUTHPSK1.png)
-![iOSXAUTHPSK3](./images/iOSXAUTHPSK3.png)
+![iOSXAUTHPSK0](./images/IOSXAUTHPSK0.png)
+![iOSXAUTHPSK1](./images/IOSXAUTHPSK1.png)
+![iOSXAUTHPSK3](./images/IOSXAUTHPSK3.png)

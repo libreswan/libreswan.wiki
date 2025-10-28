@@ -67,11 +67,11 @@ _Sidebar.asciidoc: $(MD) Makefile
 # for why check: is included with the FILE:LINE prefix (its to get
 # around : confusing emacs).
 .PHONY: check
-check:
+check: $(MD)
 	set -eu ; \
 	for md in *.md ; do \
 		cat -n "$${md}" \
-		| sed -n -e 's; *\([0-9]*\).*](\([^)]*\)).*;\1 \2;p' \
+		| sed -n -e 's; *\([0-9]*\).*](\([^)#]*\)[^)]*).*;\1 \2;p' \
 		| grep -v -e http: -e https: -e git: \
 		| while read line link ; do \
 			case "$${link}" in \

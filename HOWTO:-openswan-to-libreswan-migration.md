@@ -10,7 +10,7 @@ If you are migrating from openswan on debian or ubuntu, you were not
 using the NSS database yet. libreswan requires that all X.509 related
 files are imported into the NSS database. Take note of the X.509
 section below. For more details on migrating to NSS, see **[HOWTO:
-Using NSS with libreswan](./HOWTO:_Using_NSS_with_libreswan)**.
+Using NSS with libreswan](./HOWTO:-Using-NSS-with-libreswan)**.
 
 libreswan tries to be as backwards compatible as possible with openswan.
 Obsoleted or renamed configuration options will still work using the old
@@ -207,16 +207,16 @@ config files in */etc/sysconfig/ipsec*, */etc/sysconfig/pluto* or
 ## X.509 validation with NSS
 
 All the old X.509 code was replaced with calls to the NSS library. NSS
-handles certain X.509 certificates differently than the old code did. As
-such, it might happen that certain X.509 certificates with missing or
-bogus Extended Key Usage (EKU) attributes no longer validate because NSS
-rejected the certificate. Note that libreswan only imports files from
-/etc/ipsec.d/cacerts and /etc/ipsec.d/crls once during an upgrade. If an
-external program updates these directories, it will need to be updated
-to import new CAcerts and CRLs into the NSS database directly. See
-[HOWTO: Using NSS with
-libreswan](HOWTO:_Using_NSS_with_libreswan) for the exact
-usage of the certutil and crlutil commands.
+handles certain X.509 certificates differently than the old code
+did. As such, it might happen that certain X.509 certificates with
+missing or bogus Extended Key Usage (EKU) attributes no longer
+validate because NSS rejected the certificate. Note that libreswan
+only imports files from /etc/ipsec.d/cacerts and /etc/ipsec.d/crls
+once during an upgrade. If an external program updates these
+directories, it will need to be updated to import new CAcerts and CRLs
+into the NSS database directly. See [HOWTO: Using NSS with
+libreswan](./HOWTO:-Using-NSS-with-libreswan) for the exact usage of
+the certutil and crlutil commands.
 
 CRLs are no longer allowed to be signed using MD5.
 
@@ -329,12 +329,6 @@ The policy socket was an method for non-root users to query the pluto
 daemon for information. This support has been removed. Similar features
 will be re-implemented using a dbus API.
 
-## USE_TAPROOM obsoleted and removed
-
-The taproom code allowed custom mangling of data for fuzzing and
-regression testing. It was left unused and no longer worked. It was
-removed. Fuzzing is now done via [IKE fuzzer](IKE_fuzzer)
-
 ## USE_IKEPING always built, option removed
 
 The 'ipsec ikeping' command is now always built and installed.
@@ -388,10 +382,3 @@ still need it.
 The SHA2 algorithm has moved into the core list of algorithms that are
 always enabled and the USE_EXTRACRYPTO option now only refers to serpent
 and twofish. Blowfish support has been removed.
-
-## OSTYPE and OSMEDIA
-
-These options are used with the
-[Testing_Harness](Testing_Harness) to specify the OS type
-(fedora or ubuntu) and the OS network install media. See the kvmsetup.sh
-file in the main libreswan directory.

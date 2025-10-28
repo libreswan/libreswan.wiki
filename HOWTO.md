@@ -26,6 +26,7 @@
 ### [Subnet to subnet VPN](./HOWTO:-Subnet-to-subnet-VPN)
 ### [Subnet to subnet VPN with PSK](./HOWTO:-Subnet-to-subnet-VPN-with-PSK)
 ### [Unauthenticated Opportunistic IPsec](./HOWTO:-Unauthenticated-Opportunistic-IPsec)
+### [Using Apache to serve PKCS](./HOWTO:-Using-Apache-to-serve-PKCS)
 ### [Using NSS Hardware Tokens](./HOWTO:-Using-NSS-Hardware-Tokens)
 ### [Using NSS with libreswan](./HOWTO:-Using-NSS-with-libreswan)
 ### [VPN server for remote clients using IKEv1 with L2TP](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-with-L2TP)

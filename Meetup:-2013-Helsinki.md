@@ -4,13 +4,13 @@ Mika.
 
 Agenda items
 
-[uncrustify](uncrustify)
+## uncrustify
 
-[Testing Harness](Testing_Harness) do we want to integrate
-with CISCO?
+## Testing Harness
 
-[crypto boundary and
-certification](crypto_boundary_and_certification)
+do we want to integrate with CISCO?
+
+## [crypto boundary and certification](./Security:-Crypto-boundary-and-certification)
 
 [ECC support for IKE and ESP](ECC_support_for_IKE_and_ESP)
 

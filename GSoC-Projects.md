@@ -3,7 +3,7 @@ Code](https://github.com/libreswan/libreswan/blob/main/docs/GSoC.md)
 
 **Previous Student projects**
 
-See [Student projects](Student_projects) for completed
+See [Student projects](./GSoC:-Student-Projects) for completed
 student projects (sponsored by GSoC and others).
 
 **Proposal submissions**

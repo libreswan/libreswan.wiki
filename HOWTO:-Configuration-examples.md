@@ -11,45 +11,45 @@ unless specifically noted.
 [host to host VPN with PSK](./HOWTO:-Host-to-host-VPN-with-PSK)
 
 [subnet to subnet VPN with
-PSK](./HOWTO:-subnet_to_subnet_VPN_with_PSK)
+PSK](./HOWTO:-Subnet-to-subnet-VPN-with-PSK)
 
-[route-based VPN using VTI](./HOWTO:-route-based_VPN_using_VTI)
+[route-based VPN using VTI](./HOWTO:-Route-based-VPN-using-VTI)
 
 [EoIP shared ethernet LAN using
-IPsec](./HOWTO:-EoIP_shared_ethernet_LAN_using_IPsec)
+IPsec](./HOWTO:-EoIP-shared-ethernet-LAN-using-IPsec)
 
-[subnet to subnet using NAT](./HOWTO:-subnet_to_subnet_using_NAT)
+[subnet to subnet using NAT](./HOWTO:-Subnet-to-subnet-using-NAT)
 
 [SElinux and Labeled IPsec
-VPN](./HOWTO:-SElinux_and_Labeled_IPsec_VPN)
+VPN](./HOWTO:-SElinux-and-Labeled-IPsec-VPN)
 
 # VPN server for VPN client configurations
 
 [VPN server for remote clients using
-IKEv2](./HOWTO:-VPN_server_for_remote_clients_using_IKEv2)
+IKEv2](./HOWTO:-VPN-server-for-remote-clients-using-IKEv2)
 
 [VPN server for remote clients using IKEv2 split
-VPN](./HOWTO:-VPN_server_for_remote_clients_using_IKEv2_split_VPN)
+VPN](./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN)
 
 [VPN server for remote clients using IKEv1 XAUTH with
-Certificates](./HOWTO:-VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_Certificates)
+Certificates](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-XAUTH-with-Certificates)
 
 [VPN server for remote clients using IKEv1 XAUTH with
-PSK](./HOWTO:-VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_PSK)
+PSK](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-XAUTH-with-PSK)
 
 [VPN server for remote clients using IKEv1 with
-L2TP](./HOWTO:-VPN_server_for_remote_clients_using_IKEv1_with_L2TP)
+L2TP](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-with-L2TP)
 
 [libreswan as client to a Cisco (ASA or VPN3000)
-server](./HOWTO:-libreswan_as_client_to_a_Cisco_(ASA_or_VPN3000)_server)
+server](./HOWTO:-Libreswan-as-client-to-a-Cisco-ASA-or-VPN3000-server)
 
 [IKEv1 XAUTH with Google-Authenticator One Time Passwords
-(OTP)](./HOWTO:-IKEv1_XAUTH_with_Google-Authenticator_One_Time_Passwords_(OTP))
+(OTP)](./HOWTO:-IKEv1-XAUTH-with-Google-Authenticator-One-Time-Passwords)
 
 [IKEv1 XAUTH with FreeOTP and
-FreeIPA](./HOWTO:-IKEv1_XAUTH_with_FreeOTP_and_FreeIPA)
+FreeIPA](./HOWTO:-IKEv1-XAUTH-with-FreeOTP-and-FreeIPA)
 
-[subnet extrusion](./HOWTO:-subnet_extrusion)
+[subnet extrusion](./HOWTO:-Subnet-extrusion)
 
 # VPN configurations to connect to cloud providers
 
@@ -64,13 +64,12 @@ Libreswan](https://docs.cloud.oracle.com/iaas/Content/Network/Concepts/libreswan
 VPNaaS](https://wiki.openstack.org/wiki/Neutron/VPNaaS/HowToInstall)
 
 [High Availability / Failover VPN in AWS using
-libreswan](High_Availability_/_Failover_VPN_in_AWS_using_libreswan)
+libreswan](./HOWTO:-High-Availability-Fallover-VPN-in-AWS)
 
-[Microsoft Azure
-configuration](Microsoft_Azure_configuration)
+[Microsoft Azure configuration](./HOWTO:-Microsoft-Azure-configuration)
 
 [OpenShift Cloud Encryption with
-libreswan](https://docs.openshift.com/container-platform/3.3/admin_guide/ipsec.html)
+libreswan](https://docs.openshift.com/container-platform/3.3/admin-guide/ipsec.html)
 
 # Libreswan's Test Cases
 
@@ -81,12 +80,12 @@ demonstrating a more esoteric feature or option.
 
 In addition, the [test results](https://testing.libreswan.org/) are
 published [nightly](https://testing.libreswan.org/current) (see also
-[Test Suite](Test_Suite)).
+[Test Suite](./Testsuite)).
 
 # Misc items
 
 [Using Apache to serve PKCS#12 format .p12
-files](Using_Apache_to_serve_PKCS#12_format_.p12_files)
+files](./HOWTO:-Using-Apache-to-serve-PKCS)
 
 [RFC 8229 - TCP support for IKEv2 and
-ESP](RFC_8229_-_TCP_support_for_IKEv2_and_ESP)
+ESP](RFC-8229---TCP-support-for-IKEv2-and-ESP)
