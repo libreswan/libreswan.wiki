@@ -51,11 +51,11 @@ _Sidebar.asciidoc: $(MD) Makefile
 	echo >> $@.tmp
 	echo 'link:./Support[Support]' >> $@.tmp
 	echo >> $@.tmp
-	for md in $(MD) ; do \
-		echo ".$$(basename $$md .md)" ; \
+	for md in $(basename $(MD)) ; do \
+		echo ".link:./$${md}[$${md}]" ; \
 		echo '[%collapsible]' ; \
 		echo '====' ; \
-		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $$md ; \
+		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $${md}.md ; \
 		echo '====' ; \
 	done >> $@.tmp
 	echo >> $@.tmp
