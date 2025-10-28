@@ -46,7 +46,7 @@ _Sidebar.asciidoc: $(MD) Makefile
 		echo ".$(basename $$md .md)" ; \
 		echo '[%collapsible]' ; \
 		echo '====' ; \
-		cat $$md | sed -e 's;###;*;' ; \
+		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $$md ; \
 		echo '====' ; \
 	done > $@.tmp
 	mv $@.tmp $@
