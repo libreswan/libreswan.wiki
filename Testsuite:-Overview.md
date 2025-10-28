@@ -271,7 +271,7 @@ The suggestion is:
 
 #### Hand sketch of network
 
-![Hand Sketch of the Test Network](Networksketch.png)
+![Hand Sketch of the Test Network](./images/Networksketch.png)
 
 #### Much older diagram
 
