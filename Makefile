@@ -43,7 +43,7 @@ Security.md: $(SECURITY) Makefile
 
 _Sidebar.asciidoc: $(MD) Makefile
 	for md in $(MD) ; do \
-		echo ".$(basename $$md .md)" ; \
+		echo ".$$(basename $$md .md)" ; \
 		echo '[%collapsible]' ; \
 		echo '====' ; \
 		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $$md ; \

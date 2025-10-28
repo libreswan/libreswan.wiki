@@ -1,4 +1,4 @@
-.HOWTO.md 
+.HOWTO
 [%collapsible]
 ====
 * link:./HOWTO:-Additional-ipsec.conf-documentation[Additional ipsec.conf documentation]
@@ -34,7 +34,7 @@
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2[VPN server for remote clients using IKEv2]
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
-.Testsuite.md 
+.Testsuite
 [%collapsible]
 ====
 * link:./Testsuite:-2017-NG[2017 NG]
@@ -44,7 +44,7 @@
 * link:./Testsuite:-Overview[Overview]
 * link:./Testsuite:-Performance[Performance]
 ====
-.Internals.md 
+.Internals
 [%collapsible]
 ====
 * link:./Internals:-3.14-X509[3.14 X509]
@@ -71,7 +71,7 @@
 * link:./Internals:-XFRM-pCPU[XFRM pCPU]
 * link:./Internals:-XFRM-pCPU-RSS[XFRM pCPU RSS]
 ====
-.GSoC.md 
+.GSoC
 [%collapsible]
 ====
 * link:./GSoC:-2017---Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECC-EDDSA-support[2017   Extend RFC 7427 Signature Authentication support to IKEv2 with ECC EDDSA support]
@@ -87,7 +87,7 @@
 * link:./GSoC:-2020---Session-Resumption[2020   Session Resumption]
 * link:./GSoC:-2021---Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-EDDSA[2021   Extend RFC 7427 Signature Authentication support to IKEv2 with EDDSA]
 ====
-.Meetup.md 
+.Meetup
 [%collapsible]
 ====
 * link:./Meetup:-2013-Helsinki[2013 Helsinki]
@@ -95,7 +95,7 @@
 * link:./Meetup:-2014-Toronto[2014 Toronto]
 * link:./Meetup:-2018-Toronto[2018 Toronto]
 ====
-.Security.md 
+.Security
 [%collapsible]
 ====
 * link:./Security:-Crypto-boundary-and-certification[Crypto boundary and certification]
