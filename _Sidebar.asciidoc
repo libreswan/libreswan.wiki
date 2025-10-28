@@ -1,6 +1,7 @@
 .HOWTO.md 
 [%collapsible]
 ====
+* link:HOWTO:-Additional-ipsec.conf-documentation.md[Additional ipsec.conf documentation]
 * [Additional ipsec.conf documentation](./HOWTO:-Additional-ipsec.conf-documentation)
 * [AWS Mesh](./HOWTO:-AWS-Mesh)
 * [Configuration examples](./HOWTO:-Configuration-examples)
