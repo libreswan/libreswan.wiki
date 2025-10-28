@@ -226,29 +226,10 @@ NetworkManager only supported using Aggressive Mode and the Group Name
 field could not be left empty. If you see this happening, please upgrade
 your NetworkManager-libreswan (or NetworkManager-openswan) plugin.
 
-<table>
-<tbody>
-<tr class="odd">
-<td><figure>
-<img src="NMXAUTHPSK1.png" title="NMXAUTHPSK1.png" width="200" />
-<figcaption>NMXAUTHPSK1.png</figcaption>
-</figure></td>
-<td><figure>
-<img src="NMXAUTHPSK2.png" title="NMXAUTHPSK2.png" width="200" />
-<figcaption>NMXAUTHPSK2.png</figcaption>
-</figure></td>
-<td><figure>
-<img src="NMXAUTHPSK3.png" title="NMXAUTHPSK3.png" width="200" />
-<figcaption>NMXAUTHPSK3.png</figcaption>
-</figure></td>
-<td><figure>
-<img src="NMXAUTHPSK4-aggr.png" title="NMXAUTHPSK4-aggr.png"
-width="200" />
-<figcaption>NMXAUTHPSK4-aggr.png</figcaption>
-</figure></td>
-</tr>
-</tbody>
-</table>
+![1](./images/NMXAUTHPSK1.png)
+![2](./images/NMXAUTHPSK2.png)
+![3](./images/NMXAUTHPSK3.png)
+![4](./images/NMXAUTHPSK4-aggr.png)
 
 # iPhone and iPad client
 

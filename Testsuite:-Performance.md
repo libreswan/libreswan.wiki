@@ -94,12 +94,7 @@ To get a list of script times:
 
 which can then be turned into a histogram:
 
-<figure>
-<img src="Test-script-time-histogram.jpg"
-title="File:Test-script-time-histogram.jpg" />
-<figcaption><a
-href="File:Test-script-time-histogram.jpg">File:Test-script-time-histogram.jpg</a></figcaption>
-</figure>
+![Script times](./images/Test-script-time-histogram.jpg)
 
 ### sleep
 
@@ -267,11 +262,7 @@ To reduce disk I/O, it is possible to store the test domain disks in ram
 using tmpfs and /tmp. Here's a nice graph illustrating what happens when
 the option is set:
 
-<figure>
-<img src="Diskstats_iops-day.png" title="File:Diskstats iops-day.png" />
-<figcaption><a href="File:Diskstats">File:Diskstats</a>
-iops-day.png</figcaption>
-</figure>
+![Disk IO OPS per day](./images/Diskstats iops-day.png)
 
 ## Recommendations
 
@@ -286,22 +277,14 @@ The test system:
 Increasing the number of parallel tests, for a given number of reboot
 threads:
 
-<figure>
-<img src="tests-vs-reboots.png" title="File:tests-vs-reboots.png" />
-<figcaption><a
-href="File:tests-vs-reboots.png">File:tests-vs-reboots.png</a></figcaption>
-</figure>
+![Parallel Threads vs Reboot threads](./images/tests-vs-reboots.png)
 
 - having \#cores/2 reboot threads has the greatest impact
 - having more than \#cores reboot threads seems to slow things down
 
 Increasing the number of reboots, for a given number of test threads:
 
-<figure>
-<img src="reboots-vs-tests.png" title="File:reboots-vs-tests.png" />
-<figcaption><a
-href="File:reboots-vs-tests.png">File:reboots-vs-tests.png</a></figcaption>
-</figure>
+![Number of reboot threads vs Number of test threads](./images/reboots-vs-tests.png)
 
 - adding a second test thread has a far greater impact than adding a
   second reboot thread - contrast top lines

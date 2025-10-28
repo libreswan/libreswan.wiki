@@ -71,14 +71,11 @@ VPN system(s).
   Technology
 - [NetDev presentation](https://www.youtube.com/watch?v=7oldcYljp4U) on
   IPsec/libreswan from 2018
-- [DevConf
-  presentation](https://libreswan.org/wiki/File:DevConf2020IPsecLargeScale.pdf)
+- [DevConf presentation](./images/DevConf2020IPsecLargeScale.pdf)
   on large scale cloud encryption from 2020
 - [libreswan FAQ](https://libreswan.org/wiki/FAQ)
-- [host-to-host](https://libreswan.org/wiki/Host_to_host_VPN) basic
-  configuration example
-- [SWAN
-  history](https://libreswan.org/wiki/images/b/b6/NetDev-0x12-IPsec.pdf) -
+- [host-to-host](Host_to_host_VPN) basic configuration example
+- [SWAN history](./images/NetDev-0x12-IPsec.pdf) -
   see slides 36-49 for some of the 25 years of SWAN History
 
 ## Project Ideas
