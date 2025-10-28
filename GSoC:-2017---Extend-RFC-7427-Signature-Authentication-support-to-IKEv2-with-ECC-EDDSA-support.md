@@ -115,4 +115,4 @@ Sahana Prasad (sahana.prasad07@gmail.com) under the tutelage of Paul
 Wouters.
 
 [Use Cases and Requirements document for ECC/ECDSA
-support](Use_Cases_and_Requirements_document_for_ECC/ECDSA_support "wikilink")
+support](Use_Cases_and_Requirements_document_for_ECC/ECDSA_support)

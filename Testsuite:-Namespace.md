@@ -346,4 +346,4 @@ Testing use a several of packages. To install them
   may need more work
 - strongswan install would conflict with libreswan /usr/sbin/ipsec
 
-## For more read [Namespace testing details](Namespace-Magic "wikilink")
+## For more read [Namespace testing details](Namespace-Magic)

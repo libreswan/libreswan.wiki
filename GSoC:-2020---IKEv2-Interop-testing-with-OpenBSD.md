@@ -12,7 +12,7 @@ Systems.
 
 # Implementation
 
-The libreswan [Test_Suite_-_KVM](Test_Suite_-_KVM "wikilink")
+The libreswan [Test_Suite_-_KVM](Test_Suite_-_KVM)
 libvirt/qemu testing system auto-installs Linux and then compiles
 libreswan on these virtual machines. It then fires up these machines for
 individual tests and verifies the expected results with reference

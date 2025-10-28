@@ -74,7 +74,7 @@ Do we need "STATE_" prefix to every state enum?
 
 I'm used to it. Without "STATE_" the name could refer to a message. But
 some creativity might come up with something clear and shorter.
-[Hugh](User:Hugh "wikilink") ([talk](User_talk:Hugh "wikilink")) 08:30,
+[Hugh](User:Hugh) ([talk](User_talk:Hugh "wikilink")) 08:30,
 28 August 2014 (EEST)
 
 <!-- -->

@@ -2,14 +2,14 @@ Antony's unsorted pages that I want to access quickly. These are mostly
 related to IPsec/libreswan and when I think I know this page exist but
 where is it.
 
-- [XFRM pCPU](XFRM_pCPU "wikilink")
+- [XFRM pCPU](XFRM_pCPU)
 - [XFRMi Development Notes
-  2018-2019](XFRM_Interface_Development_Notes "wikilink")
-- [Namespace Magic, 2019](Namespace-details "wikilink")
-- [IKEv2 State names proposal 2016 - 2019](IKEv2_Child_SA "wikilink")
-- [Cloud Opportunistic Encryption(OE)](Cloud-OE "wikilink")
+  2018-2019](XFRM_Interface_Development_Notes)
+- [Namespace Magic, 2019](Namespace-details)
+- [IKEv2 State names proposal 2016 - 2019](IKEv2_Child_SA)
+- [Cloud Opportunistic Encryption(OE)](Cloud-OE)
 - [Linux Kernel Support related to
-  libreswan](libreswan-xfrm-kernel-support "wikilink")
+  libreswan](libreswan-xfrm-kernel-support)
 
 <!-- -->
 

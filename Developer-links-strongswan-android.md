@@ -1,8 +1,8 @@
 <H1>
 
 Collection of IPsec implementation source code and testing. For user <b>
-[Interoperability](Interoperability "wikilink") read
-[this](Interoperability "wikilink") link </b>.
+[Interoperability](Interoperability) read
+[this](Interoperability) link </b>.
 
 </H1>
 

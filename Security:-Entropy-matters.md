@@ -35,7 +35,7 @@ Every three seconds, it prints the kernel's estimate of the number of
 bits of entropy in the pool. If the estimate is accurate, one should be
 comfortable with values of a few hundred or more.
 
-On a server that ran into entropy scarcity, [Hugh](Hugh "wikilink") got
+On a server that ran into entropy scarcity, [Hugh](Hugh) got
 a sequence of one or two digit numbers. After enabling TPM as an entropy
 source, numbers just above 3000 were normal.
 

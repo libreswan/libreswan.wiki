@@ -3,19 +3,19 @@ about IPsec SA's.
 
 - pluto implements the IKEv1 and IKEv2 protocols
 - pluto communicates via the [whack
-  interface](whack_interface "wikilink")
+  interface](whack_interface)
 - pluto performs IKE packet processing
 
 The pluto main binary can call pluto helpers:
 
-- [sub-process adns helper](sub-process_adns_helper "wikilink") (the
+- [sub-process adns helper](sub-process_adns_helper) (the
   libisc lwdnsq helper has been obsoleted)
-- [thread crypto helper](thread_crypto_helper "wikilink")
+- [thread crypto helper](thread_crypto_helper)
 - [thread authentication
-  helper](thread_authentication_helper "wikilink")
-- [thread X.509 CRL helper](thread_X.509_CRL_helper "wikilink") (being
+  helper](thread_authentication_helper)
+- [thread X.509 CRL helper](thread_X.509_CRL_helper) (being
   obsoleted)
-- [sub-process addconn helper](sub-process_addconn_helper "wikilink")
+- [sub-process addconn helper](sub-process_addconn_helper)
 
 ## pluto files
 
@@ -67,7 +67,7 @@ connection. There can be multiple states per connection in various
 different states. States are described and defined in the state machines
 (in ikev1.c and ikev2.c) which list a state processing function that
 will be called. These functions return an
-[stf_status](stf_status "wikilink") code.
+[stf_status](stf_status) code.
 
 Pluto uses marshalling to convert the packet data to internal structs
 and back. The functions used for this are in_struct() and out_struct()
@@ -89,9 +89,9 @@ which use the definitions from packet.h and packet.c
 
 ### pluto consists several parts
 
-- [programs/pluto](programs/pluto "wikilink") (main program)
-- [libswan](libswan "wikilink") (internal low level functions)
-- [libwhack](libwhack "wikilink") (the whack interface)
-- [libcrypto](libcrypto "wikilink") (glue code to NSS functions)
-- [libipsecconf](libipsecconf "wikilink") (configuration file parser)
-- [libbsdpfkey](libbsdpfkey "wikilink") (BSD/OSX glue code)
+- [programs/pluto](programs/pluto) (main program)
+- [libswan](libswan) (internal low level functions)
+- [libwhack](libwhack) (the whack interface)
+- [libcrypto](libcrypto) (glue code to NSS functions)
+- [libipsecconf](libipsecconf) (configuration file parser)
+- [libbsdpfkey](libbsdpfkey) (BSD/OSX glue code)

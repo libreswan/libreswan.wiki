@@ -3,7 +3,7 @@
 The Libreswan Project invites students to work on the libreswan code
 base. It offers to mentor the students. Please contact Sahana Prasad or
 Paul Wouters if you are a student or school that is interested. For
-ideas of items to work on, please see [GSoC](GSoC "wikilink").
+ideas of items to work on, please see [GSoC](GSoC).
 
 Below is a list of student projects. If you are interested in
 participating as a student, please contact us.
@@ -20,7 +20,7 @@ participating as a student, please contact us.
 - Student: Rishabh Kumar - sponsored by Google Summer of Code 2021
 - Project page: [Extend RFC-7427 Signature Authentication support to
   IKEv2 with
-  EDDSA](Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_EDDSA "wikilink")
+  EDDSA](Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_EDDSA)
 - Status: Waiting on NSS Library support for EDDSA. Support for EDDSA
   has been added to Libreswan as per RFC-8420.
 
@@ -28,30 +28,30 @@ participating as a student, please contact us.
 
 - Student: Yulia Kuzovkova - sponsored by Google Summer of Code 2020
 - Project Page: [Intermediate
-  Exchange](Intermediate_Exchange "wikilink")
+  Exchange](Intermediate_Exchange)
 - Status: merged in libreswan 4.0
 
 ## Interop testing using OpenBSD
 
 - Student: Ravi Teja - sponsored by Google Summer of Code 2020
 - Project Page:
-  [IKEv2_Interop_testing_with_OpenBSD](IKEv2_Interop_testing_with_OpenBSD "wikilink")
+  [IKEv2_Interop_testing_with_OpenBSD](IKEv2_Interop_testing_with_OpenBSD)
 - Status: merged and released in libreswan 4.0
 
 ## IKEv2 Session Resumption
 
 - Student: Nupur Agrawal - sponsored by Google Summer of Code 2020
-- Project Page: [Session Resumption](Session_Resumption "wikilink")
+- Project Page: [Session Resumption](Session_Resumption)
 - Status:: not yet merged
 
 ## Libreswan Opportunistic IPsec using LetsEncrypt
 
 - Student: Rishabh - sponsored by Google Summer of Code 2019
 - Project Page: [Libreswan Opportunistic IPsec using
-  LetsEncrypt](Libreswan_Opportunistic_IPsec_using_LetsEncrypt "wikilink")
+  LetsEncrypt](Libreswan_Opportunistic_IPsec_using_LetsEncrypt)
 - Documentation page: [Documentation: Libreswan Opportunistic IPsec
   using
-  LetsEncrypt](Documentation:_Libreswan_Opportunistic_IPsec_using_LetsEncrypt "wikilink")
+  LetsEncrypt](Documentation:_Libreswan_Opportunistic_IPsec_using_LetsEncrypt)
 - Status: Development Complete, Merged in [master
   branch](https://libreswan.org/wiki/Libreswan_Opportunistic_IPsec_using_LetsEncrypt#Source_code).
   Released in Libreswan
@@ -61,7 +61,7 @@ participating as a student, please contact us.
 
 - Student: Sahana Prasad - sponsored by Google summer of code 2018
 - Project page: [RSA-PSS Support in compliance with RFC 7427 and RFC
-  8247](RSA-PSS_Support_in_compliance_with_RFC_7427_and_RFC_8247 "wikilink")
+  8247](RSA-PSS_Support_in_compliance_with_RFC_7427_and_RFC_8247)
 - Status: Merged and released in Libreswan 3.25
 
 ## Extend RFC 7427 Signature Authentication support to IKEv2 with ECDSA
@@ -69,28 +69,28 @@ participating as a student, please contact us.
 - Student: Sahana Prasad - sponsored by Google Summer of Code 2017
 - Project page: [Extend RFC-7427 Signature Authentication support to
   IKEv2 with
-  ECDSA](Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA "wikilink")
+  ECDSA](Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA)
 - Status: Merged and released in libreswan 3.27
 
 ## RFC 5685 IKEv2 Redirect Mechanism
 
 - Student: Vukasin Karadzic - sponsored by Google Summer of Code 2018
 - Project Page: [RFC 5685 - Redirect
-  Mechanism](RFC_5685_-_Redirect_Mechanism "wikilink")
+  Mechanism](RFC_5685_-_Redirect_Mechanism)
 - Status: Merged and released in libreswan 3.28
 
 ## Libreswan Managing Interface
 
 - Student: Rishabh - sponsored by Google Summer of Code 2018
 - Project Page: [Libreswan Managing
-  Interface](Libreswan_Managing_Interface "wikilink")
+  Interface](Libreswan_Managing_Interface)
 - Status: Development complete, waiting for the release.
 
 ## RFC 7427 Signature Authentication in the Internet Key Exchange Version 2 (IKEv2)
 
 - Student: Sahana Prasad - sponsored by Google Summer of Code 2017
 - Project page: [Compliance of RFC 7427 - Signature Authentication in
-  IKEv2](Compliance_of_RFC_7427_-_Signature_Authentication_in_IKEv2 "wikilink")
+  IKEv2](Compliance_of_RFC_7427_-_Signature_Authentication_in_IKEv2)
 - Status: Initial framework implemented to support RSA v1.5 with SHA-1
   signatures and RSA-PKK with SHA-2 signatures
 - Code: Merged and released in libreswan 3.22, extended for
@@ -101,7 +101,7 @@ participating as a student, please contact us.
 - Student: Mayank Totale - sponsored by Google Summer of Code 2017
 - Project Page: [GSOC 2017: Implementing RFC 8229 "TCP Encapsulation of
   IKE and IPsec Packets" for
-  Libreswan](GSOC_2017:_Implementing_RFC_8229_"TCP_Encapsulation_of_IKE_and_IPsec_Packets"_for_Libreswan "wikilink")
+  Libreswan](GSOC_2017:_Implementing_RFC_8229_"TCP_Encapsulation_of_IKE_and_IPsec_Packets"_for_Libreswan)
 - Status: Waiting on Linux kernel support for ESPinTCP. IKEinTCP code
   has been implemented in libreswan
 
@@ -109,6 +109,6 @@ participating as a student, please contact us.
 
 - Student: Vukasin Karadzic - sponsored by The Libreswan Project in 2017
 - Project Page: [Postquantum Preshared
-  Keys](Postquantum_Preshared_Keys "wikilink")
+  Keys](Postquantum_Preshared_Keys)
 - Status: Passed vendor interop testing
 - Code: Merged and released in libreswan 3.23

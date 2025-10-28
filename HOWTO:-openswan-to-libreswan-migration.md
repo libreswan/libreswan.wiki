@@ -11,7 +11,7 @@ from openswan on debian or ubuntu, you were not using the NSS database
 yet. libreswan requires that all X.509 related files are imported into
 the NSS database. Take note of the X.509 section below. For more details
 on migrating to NSS, see **[HOWTO: Using NSS with
-libreswan](HOWTO:_Using_NSS_with_libreswan "wikilink")** }}
+libreswan](HOWTO:_Using_NSS_with_libreswan)** }}
 
 libreswan tries to be as backwards compatible as possible with openswan.
 Obsoleted or renamed configuration options will still work using the old
@@ -89,7 +89,7 @@ be optionally compiled with HAVE_NSS which enabled this feature as well.
 The Linux distributions of RHEL, Fedora and CentOS enabled NSS while
 Debian and Ubuntu did not. For details on how to migrate from non-NSS
 openswan to NSS libreswan see
-[Using_NSS_with_libreswan](Using_NSS_with_libreswan "wikilink").
+[Using_NSS_with_libreswan](Using_NSS_with_libreswan).
 
 Even when NSS was used, openswan would still read CA certificates from
 */etc/ipsec.d/cacerts/* and CRLs from */etc/ipsec.d/crls*. Libreswan no
@@ -216,7 +216,7 @@ rejected the certificate. Note that libreswan only imports files from
 external program updates these directories, it will need to be updated
 to import new CAcerts and CRLs into the NSS database directly. See
 [HOWTO: Using NSS with
-libreswan](HOWTO:_Using_NSS_with_libreswan "wikilink") for the exact
+libreswan](HOWTO:_Using_NSS_with_libreswan) for the exact
 usage of the certutil and crlutil commands.
 
 CRLs are no longer allowed to be signed using MD5.
@@ -306,7 +306,7 @@ Libreswan has removed all old crypto code. It uses the NSS library for
 all userland cryptographic operations. This was optional with openswan
 using the USE_LIBNSS compile time option. This option was already set
 for all RHEL and Fedora builds. The build option USE_LIBNSS has been
-removed. See [Migration_NSS](Migration_NSS "wikilink") on how to migrate
+removed. See [Migration_NSS](Migration_NSS) on how to migrate
 a non-nss openswan system to libreswan.
 
 ## USE_LWRES removed, USE_DNSSEC added
@@ -334,7 +334,7 @@ will be re-implemented using a dbus API.
 
 The taproom code allowed custom mangling of data for fuzzing and
 regression testing. It was left unused and no longer worked. It was
-removed. Fuzzing is now done via [IKE fuzzer](IKE_fuzzer "wikilink")
+removed. Fuzzing is now done via [IKE fuzzer](IKE_fuzzer)
 
 ## USE_IKEPING always built, option removed
 
@@ -393,6 +393,6 @@ and twofish. Blowfish support has been removed.
 ## OSTYPE and OSMEDIA
 
 These options are used with the
-[Testing_Harness](Testing_Harness "wikilink") to specify the OS type
+[Testing_Harness](Testing_Harness) to specify the OS type
 (fedora or ubuntu) and the OS network install media. See the kvmsetup.sh
 file in the main libreswan directory.

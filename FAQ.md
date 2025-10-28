@@ -4,7 +4,7 @@
 
 ## Which RFC's or other standards does libreswan support?
 
-See [Implemented Standards](Implemented_Standards "wikilink")
+See [Implemented Standards](Implemented_Standards)
 
 ## Which ciphers / algorithms does libreswan support?
 
@@ -128,7 +128,7 @@ ipsec-interface=0 to create these with XFRM.
 Yes, this is supported as of libreswan-3.18. With libreswan 3.x you can
 set ipsec-interface=1 to get ipsec1. As of libreswan-4.x you can also
 set it to 0 to get ipsec0. See further [Route-based VPN using
-VTI](Route-based_VPN_using_VTI "wikilink")
+VTI](Route-based_VPN_using_VTI)
 
 ## Does libreswan work with OpenVZ virtualization?
 
@@ -150,11 +150,11 @@ CONFIG_XFRM_STATS and those kernels have no way of debugging anything :(
 
 ### Libreswan is vulnerable to TunnelCrack, see details
 
-See [Libreswan and TunnelCrack](Libreswan_and_TunnelCrack "wikilink")
+See [Libreswan and TunnelCrack](Libreswan_and_TunnelCrack)
 
 ### Libreswan is not vulnerable to the OpenSSL "Heartbleed" exploit
 
-See [Libreswan and Heartbleed](Libreswan_and_Heartbleed "wikilink")
+See [Libreswan and Heartbleed](Libreswan_and_Heartbleed)
 
 ### Libreswan is not vulnerable to bash CVE-2014-6271 or CVE-2014-7169
 
@@ -594,7 +594,7 @@ sense based on the IP address it sees. If 10.0.2.0/24 lives on eth0 and
 1.2.3.4 has eth1 with the default route, then rp_filter will
 automatically block a 10.0.2.1 packet coming in on eth1. The rp_filter
 code is an implementation of [RFC-3704
-<https://tools.ietf.org/html/rfc3704>](RFC-3704_https:/tools.ietf.org/html/rfc3704 "wikilink").
+<https://tools.ietf.org/html/rfc3704>](RFC-3704_https:/tools.ietf.org/html/rfc3704).
 Of course, you should created had firewall rules on the machine that
 would block these packets too. AND firewall rules on the router in front
 of the machine.
@@ -756,7 +756,7 @@ updating Windows might resolve this issue.
 
 You are using a certificate that is missing some required
 ExtendedKeyUsage ("EKU") attributes. See
-[Interoperability#Windows_Certificate_requirements](Interoperability#Windows_Certificate_requirements "wikilink")
+[Interoperability#Windows_Certificate_requirements](Interoperability#Windows_Certificate_requirements)
 
 ## ssh gives error: Corrupted MAC on input. Disconnecting: Packet corrupt
 

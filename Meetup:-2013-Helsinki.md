@@ -4,67 +4,67 @@ Mika.
 
 Agenda items
 
-[uncrustify](uncrustify "wikilink")
+[uncrustify](uncrustify)
 
-[Testing Harness](Testing_Harness "wikilink") do we want to integrate
+[Testing Harness](Testing_Harness) do we want to integrate
 with CISCO?
 
 [crypto boundary and
-certification](crypto_boundary_and_certification "wikilink")
+certification](crypto_boundary_and_certification)
 
-[ECC support for IKE and ESP](ECC_support_for_IKE_and_ESP "wikilink")
+[ECC support for IKE and ESP](ECC_support_for_IKE_and_ESP)
 
 [/etc/ipsec.d ASN.1/PEM and and NSS /
-openssl](/etc/ipsec.d_ASN.1/PEM_and_and_NSS_/_openssl "wikilink")
+openssl](/etc/ipsec.d_ASN.1/PEM_and_and_NSS_/_openssl)
 
 [Linux Secure Tunnel interface
-support](Linux_Secure_Tunnel_interface_support "wikilink")
+support](Linux_Secure_Tunnel_interface_support)
 
-[pluto and DNS(SEC)](pluto_and_DNS(SEC) "wikilink")
+[pluto and DNS(SEC)](pluto_and_DNS(SEC))
 
-[Logging cleanup](Logging_cleanup "wikilink")
+[Logging cleanup](Logging_cleanup)
 
-[Retransmit timings](Retransmit_timings "wikilink")
+[Retransmit timings](Retransmit_timings)
 
-[New OE](New_OE "wikilink")
+[New OE](New_OE)
 
 [interface listening, binding,
-updating](interface_listening,_binding,_updating "wikilink")
+updating](interface_listening,_binding,_updating)
 
 [TAPROOM / TCLCALLOUT
-removal?](TAPROOM_/_TCLCALLOUT_removal? "wikilink")
+removal?](TAPROOM_/_TCLCALLOUT_removal?)
 
 [ipsec eroute and ipsec auto --status
-replacement](ipsec_eroute_and_ipsec_auto_--status_replacement "wikilink")
+replacement](ipsec_eroute_and_ipsec_auto_--status_replacement)
 
 [remove DEBUG switch for userland, possibly also klips. always
-set](remove_DEBUG_switch_for_userland,_possibly_also_klips._always_set "wikilink")
+set](remove_DEBUG_switch_for_userland,_possibly_also_klips._always_set)
 
-[Status of IKEv2](Status_of_IKEv2 "wikilink")
+[Status of IKEv2](Status_of_IKEv2)
 
-[IKEv1 / IKEv2 disentanglment](IKEv1_/_IKEv2_disentanglment "wikilink")
+[IKEv1 / IKEv2 disentanglment](IKEv1_/_IKEv2_disentanglment)
 
 [Website user and dev
-documentation](Website_user_and_dev_documentation "wikilink")
+documentation](Website_user_and_dev_documentation)
 
-[Network Manager / whack API](Network_Manager_/_whack_API "wikilink")
+[Network Manager / whack API](Network_Manager_/_whack_API)
 
 [webca management with
-addresspool](webca_management_with_addresspool "wikilink")
+addresspool](webca_management_with_addresspool)
 
 [git branch/tree policies
-review](git_branch/tree_policies_review "wikilink")
+review](git_branch/tree_policies_review)
 
-[roadmap?](roadmap? "wikilink")
+[roadmap?](roadmap?)
 
 [Feature matrix: strongswan vs
-libreswan](Feature_matrix:_strongswan_vs_libreswan "wikilink")
+libreswan](Feature_matrix:_strongswan_vs_libreswan)
 
-[lib/libpluto/](lib/libpluto/ "wikilink")
+[lib/libpluto/](lib/libpluto/)
 
-[state machine explination](state_machine_explination "wikilink")
+[state machine explination](state_machine_explination)
 
-[Specific Bug issues](Specific_Bug_issues "wikilink")
+[Specific Bug issues](Specific_Bug_issues)
 
 Makefile.depend.linux : do we really need it in git? when i locally
 re-generate it is different.

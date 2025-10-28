@@ -275,12 +275,12 @@ about this system is that is uses a [Intel QuickAssist
 PCIe](https://www-ssl.intel.com/content/www/us/en/ethernet-products/gigabit-server-adapters/quickassist-adapter-for-servers.html)
 crypto accelerator card. This device shows up in lspci as "[Intel
 Corporation Coleto Creek PCIe
-Endpoint](Intel_Corporation_Coleto_Creek_PCIe_Endpoint "wikilink")". The
+Endpoint](Intel_Corporation_Coleto_Creek_PCIe_Endpoint)". The
 kernel modules for this card required are the *icp_qat_netkey.ko* and
 *icp_qa_al.ko* modules.
 
 The system seems to max out at about [7Gbps IPsec
-traffic](7Gbps_IPsec_traffic "wikilink") using AES_CBC. The accelerator
+traffic](7Gbps_IPsec_traffic) using AES_CBC. The accelerator
 does not support AES_GCM, so using AES_GCM caused a reduction in
 performance. It used between 10-20 IPsec SA's at once. Without the
 QuickAssist card, the performance is only half - around 3 Gbps.

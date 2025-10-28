@@ -99,7 +99,7 @@ digest, and a new one will be allocated for the next packet.
 
 State specific functions are named for the exchange type, and message
 number they expect. For instance,
-[quick_inI1_outR1](quick_inI1_outR1 "wikilink") is part of a QuickMode
+[quick_inI1_outR1](quick_inI1_outR1) is part of a QuickMode
 (aka "Phase 2") exchange, and is called by the responder when it
 receives message I1 in order to prepare the R1 message
 
