@@ -90,7 +90,7 @@ using without nfsd support. Other distributions may need nfsd support.
 
 # Linux Per CPU efforts
 
-- [Linux Kernel XFRM pCPU](https://libreswan.org/wiki/XFRM_pCPU) and
+- [Linux Kernel XFRM pCPU](Internals:-XFRM-pCPU) and
   [Libreswan](https://libreswan.org) Nov 2019
 - [Snabb](https://fosdem.org/2020/schedule/event/vita_high_speed_traffic_encryption_on_x86_64/)
   @ [FOSDEM](https://www.fosdem.org)2020
@@ -180,5 +180,4 @@ patch](https://patchwork.kernel.org/project/linux-wireless/patch/20170408174900.
 
 ## Libreswan testing network
 
-[testing network Feb
-2021](https://libreswan.org/wiki/images/f/f1/Testnet-202102.png)
+[testing network Feb 2021](./images/Testnet-202102.png)

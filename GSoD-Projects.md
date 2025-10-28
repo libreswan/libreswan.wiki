@@ -61,7 +61,7 @@ the code to implement these protocols. So these documents are not very
 good for newcomers or non-technical people that just want to setup their
 VPN system(s).
 
-- [The Libreswan Wiki](https://libreswan.org/wiki/Main_Page)
+- [The Libreswan Wiki](Home)
 - [Red Hat's getting
   started](https://www.redhat.com/sysadmin/run-your-own-vpn-libreswan)
   tutorial
@@ -73,7 +73,7 @@ VPN system(s).
   IPsec/libreswan from 2018
 - [DevConf presentation](./images/DevConf2020IPsecLargeScale.pdf)
   on large scale cloud encryption from 2020
-- [libreswan FAQ](https://libreswan.org/wiki/FAQ)
+- [libreswan FAQ](FAQ)
 - [host-to-host](Host_to_host_VPN) basic configuration example
 - [SWAN history](./images/NetDev-0x12-IPsec.pdf) -
   see slides 36-49 for some of the 25 years of SWAN History
@@ -167,11 +167,10 @@ that ties most of these individual issues into one cohesive narrative.
 
 People are often confused about all the different swans: freeswan,
 openswan, strongswan and libreswan. There is a lot of history and it
-would be valuable to have a short and clear document about the different
-implementations and their history. Some of this was written down in a
-presentation given at NetDev, see [slide
-deck](https://libreswan.org/wiki/images/b/b6/NetDev-0x12-IPsec.pdf) on
-slides 38 to 49.
+would be valuable to have a short and clear document about the
+different implementations and their history. Some of this was written
+down in a presentation given at NetDev, see [slide
+deck](./images/NetDev-0x12-IPsec.pdf) on slides 38 to 49.
 
 ### Other Ideas
 

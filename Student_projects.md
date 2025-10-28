@@ -52,8 +52,7 @@ participating as a student, please contact us.
 - Documentation page: [Documentation: Libreswan Opportunistic IPsec
   using
   LetsEncrypt](Documentation:_Libreswan_Opportunistic_IPsec_using_LetsEncrypt)
-- Status: Development Complete, Merged in [master
-  branch](https://libreswan.org/wiki/Libreswan_Opportunistic_IPsec_using_LetsEncrypt#Source_code).
+- Status: Development Complete, Merged.
   Released in Libreswan
   [v3.30](https://github.com/libreswan/libreswan/releases/tag/v3.30).
 
