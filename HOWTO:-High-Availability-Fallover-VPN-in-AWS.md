@@ -1,17 +1,4 @@
-<table>
-<tbody>
-<tr class="odd">
-<td><p>__TOC__</p></td>
-<td><figure>
-<img src="HA-AWS-libreswan.png" title="File:HA-AWS-libreswan.png" />
-<figcaption><a
-href="File:HA-AWS-libreswan.png">File:HA-AWS-libreswan.png</a></figcaption>
-</figure></td>
-</tr>
-</tbody>
-</table>
-
-style="height:100px; width:100px; text-align:right;"
+![HA Fallover](./images/HA-AWS-libreswan.png)
 
 ## Introduction
 
