@@ -3,19 +3,16 @@ distributions, and libreswan related software repositories.
 
 # Libreswan Source repositories
 
-## alpinelinux.org <img src="Alpine-linux-logo.png" title="Alpine-linux-logo.png"
-height="50" alt="Alpine-linux-logo.png" />
+## Alpine Linux ![alpine linux logo](./images/Alpine-linux-logo.png)
 
 **git**:
 <https://git.alpinelinux.org/cgit/aports/tree/community/libreswan>
 
-## CentOS <img src="Centos_logo.png" title="Centos_logo.png" height="55"
-alt="Centos_logo.png" />
+## CentOS ![Centos logo](./images/Centos_logo.png)
 
 **package**: <https://git.centos.org/rpms/libreswan/>
 
-## Debian <img src="Debian-logo.png" title="Debian-logo.png" height="50"
-alt="Debian-logo.png" />
+## Debian ![Debian logo](./images/Debian-logo.png)
 
 **package**: <https://packages.qa.debian.org/libr/libreswan.html>
 <https://tracker.debian.org/pkg/libreswan>
@@ -27,8 +24,7 @@ alt="Debian-logo.png" />
 **bugs**:
 <https://bugs.debian.org/cgi-bin/pkgreport.cgi?repeatmerged=no&src=libreswan>
 
-## Fedora <img src="Fedora-logo.png" title="Fedora-logo.png" height="50"
-alt="Fedora-logo.png" />
+## Fedora ![Fedora logo](./images/Fedora-logo.png)
 
 **package**: <https://src.fedoraproject.org/rpms/libreswan>
 
@@ -36,8 +32,7 @@ alt="Fedora-logo.png" />
 
 **bugs**: <https://apps.fedoraproject.org/packages/libreswan/bugs>
 
-## gentoo <img src="Gentoo-logo.png" title="Gentoo-logo.png" height="50"
-alt="Gentoo-logo.png" />
+## gentoo ![gento logo](./images/Gentoo-logo.png)
 
 **package**: <https://packages.gentoo.org/packages/net-vpn/libreswan>
 
@@ -47,8 +42,7 @@ alt="Gentoo-logo.png" />
 
 **bugs**: <https://github.com/openwrt/packages>
 
-## Ubuntu <img src="Ubuntu-logo.png" title="Ubuntu-logo.png" height="45"
-alt="Ubuntu-logo.png" />
+## Ubuntu ![Ubuntu logo](./images/Ubuntu-logo.png)
 
 **bin package**' : <https://packages.ubuntu.com/bionic/libreswan>
 

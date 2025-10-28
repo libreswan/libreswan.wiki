@@ -1,7 +1,4 @@
-<figure>
-<img src="Host2host.png" title="Host2host.png" width="400" />
-<figcaption>Host2host.png</figcaption>
-</figure>
+![Host2host](./images/Host2host.png)
 
 This example sets up an IPsec connection between two hosts. The names
 and IP addresses used here are also used in our [testing

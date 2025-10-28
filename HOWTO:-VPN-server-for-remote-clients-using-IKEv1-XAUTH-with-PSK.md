@@ -238,21 +238,6 @@ type IPSec. Fill in the description, server (name or IP), Account (aka
 username), Password and Secret (aka PSK). For PSK connection you MUST
 NOT enter a Group Name.
 
-<table>
-<tbody>
-<tr class="odd">
-<td><figure>
-<img src="iOSXAUTHPSK0.png" title="iOSXAUTHPSK0.png" width="200" />
-<figcaption>iOSXAUTHPSK0.png</figcaption>
-</figure></td>
-<td><figure>
-<img src="iOSXAUTHPSK1.png" title="iOSXAUTHPSK1.png" width="200" />
-<figcaption>iOSXAUTHPSK1.png</figcaption>
-</figure></td>
-<td><figure>
-<img src="iOSXAUTHPSK3.png" title="iOSXAUTHPSK3.png" width="200" />
-<figcaption>iOSXAUTHPSK3.png</figcaption>
-</figure></td>
-</tr>
-</tbody>
-</table>
+![iOSXAUTHPSK0](./images/iOSXAUTHPSK0.png)
+![iOSXAUTHPSK1](./images/iOSXAUTHPSK1.png)
+![iOSXAUTHPSK3](./images/iOSXAUTHPSK3.png)

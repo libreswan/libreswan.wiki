@@ -58,10 +58,7 @@ As root, create the user and generate their QRCODE / link:
 The qrcode or the URL can be given to the user, for instance for their
 iphone google authenticator application
 
-<figure>
-<img src="GAiphone.png" title="GAiphone.png" width="200" />
-<figcaption>GAiphone.png</figcaption>
-</figure>
+![GAiphone](./images/GAiphone.png)
 
 ### Using the OTP code
 
