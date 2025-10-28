@@ -1,6 +1,7 @@
 ### [2017 NG](./Testsuite:-2017-NG)
 ### [Docker F22](./Testsuite:-Docker-F22)
 ### [KVM](./Testsuite:-KVM)
+### [Namespace Magic](./Testsuite:-Namespace-Magic)
 ### [Namespace](./Testsuite:-Namespace)
 ### [Overview](./Testsuite:-Overview)
 ### [Performance](./Testsuite:-Performance)

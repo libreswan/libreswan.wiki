@@ -42,13 +42,22 @@ SECURITY = $(subst :,\:,$(wildcard Security:*.md))
 Security.md: $(SECURITY) Makefile
 
 _Sidebar.asciidoc: $(MD) Makefile
+	rm -f $@.tmp
+	echo 'link:./IRC[IRC]' >> $@.tmp
+	echo >> $@.tmp
+	echo 'link:./Implemented-Standards[Implemented Standards]' >> $@.tmp
+	echo >> $@.tmp
+	echo 'link:./History[History]' >> $@.tmp
+	echo >> $@.tmp
+	echo 'link:./Support[Support]' >> $@.tmp
+	echo >> $@.tmp
 	for md in $(MD) ; do \
 		echo ".$$(basename $$md .md)" ; \
 		echo '[%collapsible]' ; \
 		echo '====' ; \
 		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $$md ; \
 		echo '====' ; \
-	done > $@.tmp
+	done >> $@.tmp
 	echo >> $@.tmp
 	echo _This Sidebar was generated using make._ >> $@.tmp
 	mv $@.tmp $@

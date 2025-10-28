@@ -10,3 +10,4 @@
 ### [2020   IKEv2 Interop testing with OpenBSD](./GSoC:-2020---IKEv2-Interop-testing-with-OpenBSD)
 ### [2020   Session Resumption](./GSoC:-2020---Session-Resumption)
 ### [2021   Extend RFC 7427 Signature Authentication support to IKEv2 with EDDSA](./GSoC:-2021---Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-EDDSA)
+### [Student Projects](./GSoC:-Student-Projects)
