@@ -49,4 +49,6 @@ _Sidebar.asciidoc: $(MD) Makefile
 		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $$md ; \
 		echo '====' ; \
 	done > $@.tmp
+	echo >> $@.tmp
+	echo _This Sidebar was generated using make._ >> $@.tmp
 	mv $@.tmp $@
