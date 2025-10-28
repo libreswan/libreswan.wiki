@@ -61,7 +61,7 @@ the code to implement these protocols. So these documents are not very
 good for newcomers or non-technical people that just want to setup their
 VPN system(s).
 
-- [The Libreswan Wiki](Home)
+- [The Libreswan Wiki](./Home)
 - [Red Hat's getting
   started](https://www.redhat.com/sysadmin/run-your-own-vpn-libreswan)
   tutorial
@@ -73,8 +73,8 @@ VPN system(s).
   IPsec/libreswan from 2018
 - [DevConf presentation](./images/DevConf2020IPsecLargeScale.pdf)
   on large scale cloud encryption from 2020
-- [libreswan FAQ](FAQ)
-- [host-to-host](Host_to_host_VPN) basic configuration example
+- [libreswan FAQ](./FAQ)
+- [host-to-host](./HOWTO:-Host-to-host-VPN) basic configuration example
 - [SWAN history](./images/NetDev-0x12-IPsec.pdf) -
   see slides 36-49 for some of the 25 years of SWAN History
 

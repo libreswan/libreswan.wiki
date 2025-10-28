@@ -28,7 +28,7 @@ As root, create the user and generate their QRCODE / link:
     Do you want authentication tokens to be time-based (y/n) y
     https://www.google.com/chart?chs=200x200&chld=M|0&cht=qr&chl=otpauth://totp/paul@vpn.nohats.ca%3Fsecret%3DEPS4O5H4YO665V2L
 
-    ![QR Code](./images/qrcode.png)
+    ![QR Code](./images/Qrcode.png)
 
     Your new secret key is: EPS4O5H4YO665V2L
     Your verification code is 265293

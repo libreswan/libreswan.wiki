@@ -39,10 +39,9 @@ with respect to ICV handling in AES_GCM) and it might be that patches or
 tweaks are neccessary. This partially depends on the certification lab
 involved with the testing as well.
 
-{{ ambox \| nocat=true \| type=speedy \| text = If you are migrating
-from openswan with NSS or libreswan 3.13 or older to libreswan 3.14 or
-higher, then you will be converted to the new NSS SQL database format.
-See **[3.14_X509](3.14_X509)** }}
+If you are migrating from openswan with NSS or libreswan 3.13 or older
+to libreswan 3.14 or higher, then you will be converted to the new NSS
+SQL database format.  See **[3.14_X509](./Internals:-3.14_X509)**
 
 ## NSS command line tools
 

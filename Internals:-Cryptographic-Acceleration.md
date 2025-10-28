@@ -410,6 +410,5 @@ Using multiple CPU's can cause packets to become encrypted out-of-order.
 It is important to either increase the replay-window to a value of 64 or
 128, or to disable replay protection by setting replay-window to 0.
 
-There is a tool called [crconf](crconf) that is supposed to
-make this easier, but it seems to not be working for those who have
-tried to use it.
+There is a tool called `crconf` that is supposed to make this easier,
+but it seems to not be working for those who have tried to use it.

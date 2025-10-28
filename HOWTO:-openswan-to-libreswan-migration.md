@@ -6,12 +6,11 @@ support. For a complete list of changes since openswan-2.6.38, see the
 [CHANGES](https://download.libreswan.org/CHANGES) file or checkout the
 [libreswan.git](https://github.com/libreswan/libreswan/) repository.
 
-{{ ambox \| nocat=true \| type=speedy \| text = If you are migrating
-from openswan on debian or ubuntu, you were not using the NSS database
-yet. libreswan requires that all X.509 related files are imported into
-the NSS database. Take note of the X.509 section below. For more details
-on migrating to NSS, see **[HOWTO: Using NSS with
-libreswan](HOWTO:_Using_NSS_with_libreswan)** }}
+If you are migrating from openswan on debian or ubuntu, you were not
+using the NSS database yet. libreswan requires that all X.509 related
+files are imported into the NSS database. Take note of the X.509
+section below. For more details on migrating to NSS, see **[HOWTO:
+Using NSS with libreswan](./HOWTO:_Using_NSS_with_libreswan)**.
 
 libreswan tries to be as backwards compatible as possible with openswan.
 Obsoleted or renamed configuration options will still work using the old
@@ -85,11 +84,11 @@ Libreswan no longer allows specifying the strict flag. Simple remove the
 
 Libreswan requires the use of NSS for storing cryptographic material
 such as private keys, certificates and CA certificates. Openswan could
-be optionally compiled with HAVE_NSS which enabled this feature as well.
-The Linux distributions of RHEL, Fedora and CentOS enabled NSS while
-Debian and Ubuntu did not. For details on how to migrate from non-NSS
-openswan to NSS libreswan see
-[Using_NSS_with_libreswan](Using_NSS_with_libreswan).
+be optionally compiled with HAVE_NSS which enabled this feature as
+well.  The Linux distributions of RHEL, Fedora and CentOS enabled NSS
+while Debian and Ubuntu did not. For details on how to migrate from
+non-NSS openswan to NSS libreswan see
+[Using_NSS_with_libreswan](./HOWTO:-Using-NSS-with-libreswan).
 
 Even when NSS was used, openswan would still read CA certificates from
 */etc/ipsec.d/cacerts/* and CRLs from */etc/ipsec.d/crls*. Libreswan no

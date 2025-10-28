@@ -2,23 +2,18 @@ Antony's unsorted pages that I want to access quickly. These are mostly
 related to IPsec/libreswan and when I think I know this page exist but
 where is it.
 
-- [XFRM pCPU](XFRM_pCPU)
-- [XFRMi Development Notes
-  2018-2019](XFRM_Interface_Development_Notes)
-- [Namespace Magic, 2019](Namespace-details)
-- [IKEv2 State names proposal 2016 - 2019](IKEv2_Child_SA)
-- [Cloud Opportunistic Encryption(OE)](Cloud-OE)
-- [Linux Kernel Support related to
-  libreswan](libreswan-xfrm-kernel-support)
+- [XFRM pCPU](./Internals:-XFRM-pCPU)
+- [XFRMi Development Notes 2018-2019](./Internals:-XFRM-Interface-Development-Notes)
+- [Namespace Magic, 2019](./Testsuite:-Namespace-Magic)
+- [IKEv2 State names proposal 2016 - 2019](./Internals:-IKEv2-Child-SA)
+- [Cloud Opportunistic Encryption(OE)](./Internals:-Cloud-OE-ideas)
+- [Linux Kernel Support related to libreswan](./Internals:-Libreswan-xfrm-kernel-support)
 
 <!-- -->
 
-- [Linux adopting
-  Zinc](https://www.phoronix.com/scan.php?page=news_item&px=Crypto-API-Doing-Some-Zinc)
-- [VPN
-  Benchmark](https://www.net.in.tum.de/fileadmin/bibtex/publications/theses/2018-pudelko-vpn-performance.pdf)
-- [Wiregaurd
-  BenchMark](https://arstechnica.com/gadgets/2019/12/wireguard-vpn-is-a-step-closer-to-mainstream-adoption/)
+- [Linux adopting Zinc](https://www.phoronix.com/scan.php?page=news_item&px=Crypto-API-Doing-Some-Zinc)
+- [VPN Benchmark](https://www.net.in.tum.de/fileadmin/bibtex/publications/theses/2018-pudelko-vpn-performance.pdf)
+- [Wiregaurd BenchMark](https://arstechnica.com/gadgets/2019/12/wireguard-vpn-is-a-step-closer-to-mainstream-adoption/)
 
 # KVM/QEMU
 
@@ -90,7 +85,7 @@ using without nfsd support. Other distributions may need nfsd support.
 
 # Linux Per CPU efforts
 
-- [Linux Kernel XFRM pCPU](Internals:-XFRM-pCPU) and
+- [Linux Kernel XFRM pCPU](./Internals:-XFRM-pCPU) and
   [Libreswan](https://libreswan.org) Nov 2019
 - [Snabb](https://fosdem.org/2020/schedule/event/vita_high_speed_traffic_encryption_on_x86_64/)
   @ [FOSDEM](https://www.fosdem.org)2020

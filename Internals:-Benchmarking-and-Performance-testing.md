@@ -269,21 +269,19 @@ evp 3918149.13k 5065989.57k 5471001.60k 5583504.38k 5609387.35k
 
 ## x86_64 NUMA Xeon with Intel QuickAssist PCIe
 
-This RHEL7 Xeon system has 6 Xeon E5-2630 CPU's @ 2.60GHz. The NIC is a
-10Gbps Intel 82599ES with 6 RSS channels (ixgbe). The interesting bit
-about this system is that is uses a [Intel QuickAssist
+This RHEL7 Xeon system has 6 Xeon E5-2630 CPU's @ 2.60GHz. The NIC is
+a 10Gbps Intel 82599ES with 6 RSS channels (ixgbe). The interesting
+bit about this system is that is uses a [Intel QuickAssist
 PCIe](https://www-ssl.intel.com/content/www/us/en/ethernet-products/gigabit-server-adapters/quickassist-adapter-for-servers.html)
-crypto accelerator card. This device shows up in lspci as "[Intel
-Corporation Coleto Creek PCIe
-Endpoint](Intel_Corporation_Coleto_Creek_PCIe_Endpoint)". The
-kernel modules for this card required are the *icp_qat_netkey.ko* and
-*icp_qa_al.ko* modules.
+crypto accelerator card. This device shows up in lspci as "Intel
+Corporation Coleto Creek PCIe Endpoint". The kernel modules for this
+card required are the *icp_qat_netkey.ko* and *icp_qa_al.ko* modules.
 
-The system seems to max out at about [7Gbps IPsec
-traffic](7Gbps_IPsec_traffic) using AES_CBC. The accelerator
-does not support AES_GCM, so using AES_GCM caused a reduction in
-performance. It used between 10-20 IPsec SA's at once. Without the
-QuickAssist card, the performance is only half - around 3 Gbps.
+The system seems to max out at about 7Gbps IPsec traffic using
+AES_CBC. The accelerator does not support AES_GCM, so using AES_GCM
+caused a reduction in performance. It used between 10-20 IPsec SA's at
+once. Without the QuickAssist card, the performance is only half -
+around 3 Gbps.
 
 It was noticed that only two CPU's are loaded without moving load onto
 further CPU's. The XFRM crypto implementation uses a single workqueue

@@ -276,7 +276,7 @@ vpn2.vpc2 should be identical.
 #### PSK
 
 Now, we need to generate a [Host_to_host_VPN_with_PSK
-PSK](Host_to_host_VPN_with_PSK_PSK)
+PSK](./HOWTO:-Host-to-host-VPN-with-PSK)
 
     # openssl rand -base64 48
     3LSVg7z7CAZKzPHM1IyCBrwOzxRL65+xncHxSqsXPL9JbwT1qNgvCuTfPfrj6jbZ

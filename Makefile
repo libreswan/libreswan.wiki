@@ -61,3 +61,25 @@ _Sidebar.asciidoc: $(MD) Makefile
 	echo >> $@.tmp
 	echo _This Sidebar was generated using make._ >> $@.tmp
 	mv $@.tmp $@
+
+# see
+# https://emacs.stackexchange.com/questions/59804/compilation-mode-and-next-error-confusion
+# for why check: is included with the FILE:LINE prefix (its to get
+# around : confusing emacs).
+.PHONY: check
+check:
+	set -eu ; \
+	for md in *.md ; do \
+		cat -n "$${md}" \
+		| sed -n -e 's; *\([0-9]*\).*](\([^)]*\)).*;\1 \2;p' \
+		| grep -v -e http: -e https: -e git: \
+		| while read line link ; do \
+			case "$${link}" in \
+			*.jpg|*.pdf|*.png) ;; \
+			./* ) link="$${link}.md" ;; \
+			esac ; \
+			if test ! -r "$${link}" ; then \
+				echo "check:$${md}:$${line}: $${link}" ; \
+			fi ; \
+		done ; \
+	done

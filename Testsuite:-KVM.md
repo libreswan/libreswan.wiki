@@ -11,7 +11,7 @@ To access files on the host file system:
   the NAT interface
 
 For an overview of the network and testing see
-[Test_Suite](Test_Suite)
+[Test_Suite](./Testsuite:-Overview)
 
 ## Preparing the host machine
 
@@ -72,8 +72,8 @@ As a rough guide run:
 
 `while true ; do cat /proc/sys/kernel/random/entropy_avail ; sleep 3 ; done`
 
-it should have values in the hundrets if not thousands. If it is in the
-units or tens then see [Entropy matters](Entropy_matters)
+it should have values in the hundrets if not thousands. If it is in
+the units or tens then see [Entropy matters](./HOWTO:-Entropy-matters)
 
 ### Install Dependencies
 

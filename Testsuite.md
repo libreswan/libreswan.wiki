@@ -1,5 +1,5 @@
 ### [2017 NG](./Testsuite:-2017-NG)
-### [Docker F22](./Testsuite:-Docker-F22)
+### [Docker](./Testsuite:-Docker)
 ### [KVM](./Testsuite:-KVM)
 ### [Namespace Magic](./Testsuite:-Namespace-Magic)
 ### [Namespace](./Testsuite:-Namespace)

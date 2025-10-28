@@ -3,6 +3,7 @@
 ### [Configuration examples](./HOWTO:-Configuration-examples)
 ### [Confuse !?@: github wiki](./HOWTO:-Confuse-!?@:-github-wiki)
 ### [Enterprise cloud encryption](./HOWTO:-Enterprise-cloud-encryption)
+### [Entropy matters](./HOWTO:-Entropy-matters)
 ### [EoIP shared ethernet LAN using IPsec](./HOWTO:-EoIP-shared-ethernet-LAN-using-IPsec)
 ### [High Availability Fallover VPN in AWS](./HOWTO:-High-Availability-Fallover-VPN-in-AWS)
 ### [Host to host VPN](./HOWTO:-Host-to-host-VPN)

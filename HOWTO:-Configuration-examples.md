@@ -4,52 +4,52 @@ unless specifically noted.
 
 # VPN server to VPN server configurations
 
-[host to host VPN](host_to_host_VPN)
+[host to host VPN](./HOWTO:-Host-to-host-VPN)
 
-[subnet to subnet VPN](subnet_to_subnet_VPN)
+[subnet to subnet VPN](./HOWTO:-Subnet-to-subnet-VPN)
 
-[host to host VPN with PSK](host_to_host_VPN_with_PSK)
+[host to host VPN with PSK](./HOWTO:-Host-to-host-VPN-with-PSK)
 
 [subnet to subnet VPN with
-PSK](subnet_to_subnet_VPN_with_PSK)
+PSK](./HOWTO:-subnet_to_subnet_VPN_with_PSK)
 
-[route-based VPN using VTI](route-based_VPN_using_VTI)
+[route-based VPN using VTI](./HOWTO:-route-based_VPN_using_VTI)
 
 [EoIP shared ethernet LAN using
-IPsec](EoIP_shared_ethernet_LAN_using_IPsec)
+IPsec](./HOWTO:-EoIP_shared_ethernet_LAN_using_IPsec)
 
-[subnet to subnet using NAT](subnet_to_subnet_using_NAT)
+[subnet to subnet using NAT](./HOWTO:-subnet_to_subnet_using_NAT)
 
 [SElinux and Labeled IPsec
-VPN](SElinux_and_Labeled_IPsec_VPN)
+VPN](./HOWTO:-SElinux_and_Labeled_IPsec_VPN)
 
 # VPN server for VPN client configurations
 
 [VPN server for remote clients using
-IKEv2](VPN_server_for_remote_clients_using_IKEv2)
+IKEv2](./HOWTO:-VPN_server_for_remote_clients_using_IKEv2)
 
 [VPN server for remote clients using IKEv2 split
-VPN](VPN_server_for_remote_clients_using_IKEv2_split_VPN)
+VPN](./HOWTO:-VPN_server_for_remote_clients_using_IKEv2_split_VPN)
 
 [VPN server for remote clients using IKEv1 XAUTH with
-Certificates](VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_Certificates)
+Certificates](./HOWTO:-VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_Certificates)
 
 [VPN server for remote clients using IKEv1 XAUTH with
-PSK](VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_PSK)
+PSK](./HOWTO:-VPN_server_for_remote_clients_using_IKEv1_XAUTH_with_PSK)
 
 [VPN server for remote clients using IKEv1 with
-L2TP](VPN_server_for_remote_clients_using_IKEv1_with_L2TP)
+L2TP](./HOWTO:-VPN_server_for_remote_clients_using_IKEv1_with_L2TP)
 
 [libreswan as client to a Cisco (ASA or VPN3000)
-server](libreswan_as_client_to_a_Cisco_(ASA_or_VPN3000)_server)
+server](./HOWTO:-libreswan_as_client_to_a_Cisco_(ASA_or_VPN3000)_server)
 
 [IKEv1 XAUTH with Google-Authenticator One Time Passwords
-(OTP)](IKEv1_XAUTH_with_Google-Authenticator_One_Time_Passwords_(OTP))
+(OTP)](./HOWTO:-IKEv1_XAUTH_with_Google-Authenticator_One_Time_Passwords_(OTP))
 
 [IKEv1 XAUTH with FreeOTP and
-FreeIPA](IKEv1_XAUTH_with_FreeOTP_and_FreeIPA)
+FreeIPA](./HOWTO:-IKEv1_XAUTH_with_FreeOTP_and_FreeIPA)
 
-[subnet extrusion](subnet_extrusion)
+[subnet extrusion](./HOWTO:-subnet_extrusion)
 
 # VPN configurations to connect to cloud providers
 

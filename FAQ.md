@@ -4,7 +4,7 @@
 
 ## Which RFC's or other standards does libreswan support?
 
-See [Implemented Standards](Implemented_Standards)
+See [Implemented Standards](./Implemented-Standards)
 
 ## Which ciphers / algorithms does libreswan support?
 
@@ -128,7 +128,7 @@ ipsec-interface=0 to create these with XFRM.
 Yes, this is supported as of libreswan-3.18. With libreswan 3.x you can
 set ipsec-interface=1 to get ipsec1. As of libreswan-4.x you can also
 set it to 0 to get ipsec0. See further [Route-based VPN using
-VTI](Route-based_VPN_using_VTI)
+VTI](./HOWTO:-Route-based-VPN-using-VTI)
 
 ## Does libreswan work with OpenVZ virtualization?
 
@@ -150,11 +150,11 @@ CONFIG_XFRM_STATS and those kernels have no way of debugging anything :(
 
 ### Libreswan is vulnerable to TunnelCrack, see details
 
-See [Libreswan and TunnelCrack](Libreswan_and_TunnelCrack)
+See [Libreswan and TunnelCrack](./Security:-Libreswan-and-TunnelCrack)
 
 ### Libreswan is not vulnerable to the OpenSSL "Heartbleed" exploit
 
-See [Libreswan and Heartbleed](Libreswan_and_Heartbleed)
+See [Libreswan and Heartbleed](./Security:-Libreswan-and-Heartbleed)
 
 ### Libreswan is not vulnerable to bash CVE-2014-6271 or CVE-2014-7169
 
@@ -755,8 +755,8 @@ updating Windows might resolve this issue.
 ## Microsoft Windows Error 13806: IKE failed to find valid machine certificate
 
 You are using a certificate that is missing some required
-ExtendedKeyUsage ("EKU") attributes. See
-[Interoperability#Windows_Certificate_requirements](Interoperability#Windows_Certificate_requirements)
+ExtendedKeyUsage ("EKU") attributes. See [Windows Certificate
+requirements](./Interoperability#Windows_Certificate_requirements)
 
 ## ssh gives error: Corrupted MAC on input. Disconnecting: Packet corrupt
 
