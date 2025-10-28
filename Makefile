@@ -43,10 +43,10 @@ Security.md: $(SECURITY) Makefile
 
 _Sidebar.asciidoc: $(MD) Makefile
 	for md in $(MD) ; do \
-		echo ".$$md" ; \
+		echo ".$(basename $$md .md)" ; \
 		echo '[%collapsible]' ; \
 		echo '====' ; \
-		cat $$md ; \
+		cat $$md | sed -e 's;###;*;' ; \
 		echo '====' ; \
 	done > $@.tmp
 	mv $@.tmp $@
