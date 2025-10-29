@@ -1,46 +1,24 @@
-SECTIONS = HOWTO Testsuite Internals GSoC Meetup Security
-MD = $(addsuffix .md, $(filter-out Testsuite, $(SECTIONS)))
+SECTIONS += IRC
+SECTIONS += Implemented-Standards
+SECTIONS += History
+SECTIONS += Support
+SECTIONS += HOWTO
+SECTIONS += Testsuite
+SECTIONS += Internals
+SECTIONS += GSoC
+SECTIONS += Meetup
+SECTIONS += Security
 
 .PHONY: default
 default: _Sidebar.asciidoc
 
 .PHONY: all
 
-all: $(MD) _Sidebar.asciidoc
+all: _Sidebar.asciidoc
 
 .PHONY: clean
 clean:
-	rm -f $(MD)
 	rm -f *.tmp
-
-MD_TITLES = sed \
-	-e 's;.md$$;;' \
-	-e 'h' \
-	-e 's;-; ;g' \
-	-e 's;[^:]*: \(.*\);\#\#\# [\1];' \
-	-e 'G' \
-	-e 's;\n\(.*\);(./\1);'
-
-DEPS = $(patsubst %,'%',$(filter-out Makefile, $^))
-
-%.md:
-	ls $(DEPS) | $(MD_TITLES) > $@.tmp
-	mv $@.tmp $@
-
-HOWTO = $(subst :,\:,$(wildcard HOWTO:*.md))
-HOWTO.md: $(HOWTO) Makefile
-
-INTERNALS = $(subst :,\:,$(wildcard Internals:*.md))
-Internals.md: $(INTERNALS) Makefile
-
-GSOC = $(subst :,\:,$(wildcard GSoC:*.md))
-GSoC.md: $(GSOC) Makefile
-
-MEETUP = $(subst :,\:,$(wildcard Meetup:*.md))
-Meetup.md: $(MEETUP) Makefile
-
-SECURITY = $(subst :,\:,$(wildcard Security:*.md))
-Security.md: $(SECURITY) Makefile
 
 ASCIIDOC_TITLE = sed \
 	-e '\# save LINK to hold space' \
@@ -56,25 +34,24 @@ ASCIIDOC_TITLE = sed \
 
 SUBSECTIONS = $(subst :,\:,$(wildcard $(patsubst %,%:*.md, $(SECTIONS))))
 
-_Sidebar.asciidoc: $(SUBSECTIONS) Makefile
-	rm -f $@.tmp
-	echo 'link:./IRC[IRC]' >> $@.tmp
-	echo >> $@.tmp
-	echo 'link:./Implemented-Standards[Implemented Standards]' >> $@.tmp
-	echo >> $@.tmp
-	echo 'link:./History[History]' >> $@.tmp
-	echo >> $@.tmp
-	echo 'link:./Support[Support]' >> $@.tmp
-	echo >> $@.tmp
-	set -eu ; \
+_Sidebar.asciidoc: $(SUBSECTIONS) $(wildcard $(addsuffix .md, $(SECTIONS))) Makefile
+	set -xeu ; \
 	for section in $(SECTIONS) ; do \
-		echo ".link:./$${section}[$${section}]" ; \
-		echo '[%collapsible]' ; \
-		echo '====' ; \
-		for subsection in $${section}:*.md ; do \
-			echo "$${subsection}" | $(ASCIIDOC_TITLE) ; \
-		done ; \
-		echo '====' ; \
+		if test -r "$${section}.md" ; then \
+			echo ".link:./$$(echo $${section} | tr - ' ')[$${section}]" ; \
+		else \
+			echo ".$$(echo $${section} | tr - ' ')" ; \
+		fi ; \
+		regex="$${section}:*.md" ; \
+		subsections=$$(echo $${regex}) ; \
+		if test "$${subsections}" != "$${regex}" ; then \
+			echo '[%collapsible]' ; \
+			echo '====' ; \
+			for subsection in $${section}:*.md ; do \
+				echo "$${subsection}" | $(ASCIIDOC_TITLE) ; \
+			done ; \
+			echo '====' ; \
+		fi ; \
 	done >> $@.tmp
 	echo >> $@.tmp
 	echo _This Sidebar was generated using make._ >> $@.tmp
