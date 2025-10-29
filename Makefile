@@ -6,8 +6,8 @@ SECTIONS += HOWTO
 SECTIONS += Testsuite
 SECTIONS += Internals
 SECTIONS += GSoC
-SECTIONS += Meetup
 SECTIONS += Security
+SECTIONS += Meetup
 
 .PHONY: default
 default: _Sidebar.asciidoc
@@ -37,13 +37,16 @@ SUBSECTIONS = $(subst :,\:,$(wildcard $(patsubst %,%:*.md, $(SECTIONS))))
 _Sidebar.asciidoc: $(SUBSECTIONS) $(wildcard $(addsuffix .md, $(SECTIONS))) Makefile
 	set -xeu ; \
 	for section in $(SECTIONS) ; do \
-		if test -r "$${section}.md" ; then \
-			echo ".link:./$$(echo $${section} | tr - ' ')[$${section}]" ; \
-		else \
-			echo ".$$(echo $${section} | tr - ' ')" ; \
-		fi ; \
 		regex="$${section}:*.md" ; \
 		subsections=$$(echo $${regex}) ; \
+		title=$$(echo "$${section}" | tr - ' ') ; \
+		if test "$${subsections}" == "$${regex}" ; then \
+			echo "link:./$${section}[$${title}]" ; \
+		elif test -r "$${section}.md" ; then \
+			echo ".link:./$${section}[$${title}]" ; \
+		else \
+			echo ".$${title}" ; \
+		fi ; \
 		if test "$${subsections}" != "$${regex}" ; then \
 			echo '[%collapsible]' ; \
 			echo '====' ; \
@@ -52,8 +55,8 @@ _Sidebar.asciidoc: $(SUBSECTIONS) $(wildcard $(addsuffix .md, $(SECTIONS))) Make
 			done ; \
 			echo '====' ; \
 		fi ; \
+		echo ; \
 	done >> $@.tmp
-	echo >> $@.tmp
 	echo _This Sidebar was generated using make._ >> $@.tmp
 	mv $@.tmp $@
 
