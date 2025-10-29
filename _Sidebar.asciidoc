@@ -1,8 +1,8 @@
-.link:./IRC[IRC]
-.link:./Implemented Standards[Implemented-Standards]
-.link:./History[History]
-.link:./Support[Support]
-.HOWTO
+. link:./IRC[IRC]
+. link:./Implemented Standards[Implemented-Standards]
+. link:./History[History]
+. link:./Support[Support]
+. HOWTO
 [%collapsible]
 ====
 * link:./HOWTO:-Additional-ipsec.conf-documentation[Additional ipsec.conf documentation]
