@@ -1,4 +1,8 @@
-MD = HOWTO.md Testsuite.md Internals.md GSoC.md Meetup.md Security.md
+SECTIONS = HOWTO Testsuite Internals GSoC Meetup Security
+MD = $(addsuffix .md, $(filter-out Testsuite, $(SECTIONS)))
+
+.PHONY: default
+default: _Sidebar.asciidoc
 
 .PHONY: all
 
@@ -9,7 +13,7 @@ clean:
 	rm -f $(MD)
 	rm -f *.tmp
 
-TITLES = sed \
+MD_TITLES = sed \
 	-e 's;.md$$;;' \
 	-e 'h' \
 	-e 's;-; ;g' \
@@ -20,14 +24,11 @@ TITLES = sed \
 DEPS = $(patsubst %,'%',$(filter-out Makefile, $^))
 
 %.md:
-	ls $(DEPS) | $(TITLES) > $@.tmp
+	ls $(DEPS) | $(MD_TITLES) > $@.tmp
 	mv $@.tmp $@
 
 HOWTO = $(subst :,\:,$(wildcard HOWTO:*.md))
 HOWTO.md: $(HOWTO) Makefile
-
-TESTSUITE = $(subst :,\:,$(wildcard Testsuite:*.md))
-Testsuite.md: $(TESTSUITE) Makefile
 
 INTERNALS = $(subst :,\:,$(wildcard Internals:*.md))
 Internals.md: $(INTERNALS) Makefile
@@ -41,7 +42,21 @@ Meetup.md: $(MEETUP) Makefile
 SECURITY = $(subst :,\:,$(wildcard Security:*.md))
 Security.md: $(SECURITY) Makefile
 
-_Sidebar.asciidoc: $(MD) Makefile
+ASCIIDOC_TITLE = sed \
+	-e '\# save LINK to hold space' \
+	-e 's;.md$$;;' \
+	-e 'h' \
+	-e '\# build TITLE' \
+	-e 's;-; ;g' \
+	-e 's;[^:]*: ;;' \
+	-e '\# switch-concat forming LINK NL TITLE' \
+	-e 'x' \
+	-e 'G' \
+	-e 's;\([^\n]*\)\n\(.*\);* link:./\1[\2];'
+
+SUBSECTIONS = $(subst :,\:,$(wildcard $(patsubst %,%:*.md, $(SECTIONS))))
+
+_Sidebar.asciidoc: $(SUBSECTIONS) Makefile
 	rm -f $@.tmp
 	echo 'link:./IRC[IRC]' >> $@.tmp
 	echo >> $@.tmp
@@ -51,11 +66,14 @@ _Sidebar.asciidoc: $(MD) Makefile
 	echo >> $@.tmp
 	echo 'link:./Support[Support]' >> $@.tmp
 	echo >> $@.tmp
-	for md in $(basename $(MD)) ; do \
-		echo ".link:./$${md}[$${md}]" ; \
+	set -eu ; \
+	for section in $(SECTIONS) ; do \
+		echo ".link:./$${section}[$${section}]" ; \
 		echo '[%collapsible]' ; \
 		echo '====' ; \
-		sed -e 's;### \[\([^]]*\)](\(.*\));* link:\2[\1];' $${md}.md ; \
+		for subsection in $${section}:*.md ; do \
+			echo "$${subsection}" | $(ASCIIDOC_TITLE) ; \
+		done ; \
 		echo '====' ; \
 	done >> $@.tmp
 	echo >> $@.tmp

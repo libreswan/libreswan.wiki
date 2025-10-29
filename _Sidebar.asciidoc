@@ -54,7 +54,6 @@ link:./Support[Support]
 * link:./Testsuite:-KVM[KVM]
 * link:./Testsuite:-Namespace-Magic[Namespace Magic]
 * link:./Testsuite:-Namespace[Namespace]
-* link:./Testsuite:-Overview[Overview]
 * link:./Testsuite:-Performance[Performance]
 ====
 .link:./Internals[Internals]
