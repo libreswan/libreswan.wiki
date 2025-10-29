@@ -2,7 +2,7 @@
 . link:./Implemented Standards[Implemented-Standards]
 . link:./History[History]
 . link:./Support[Support]
-. HOWTO
+.HOWTO
 [%collapsible]
 ====
 * link:./HOWTO:-Additional-ipsec.conf-documentation[Additional ipsec.conf documentation]
