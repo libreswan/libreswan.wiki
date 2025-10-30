@@ -320,17 +320,70 @@ To import the .p12 file:
     ipsec import cacert1.p12
     ipsec certutil -M -n cacert1 -t "CT,,"
 
-An example connection for ipsec.conf would look like:
+## Example configurations
 
-    conn pluto-1-2
-            left=1.2.3.4
-            leftid="CN=usercert1"
-            leftrsasigkey=%cert
-            leftcert=usercert1
-            right=5.6.7.8
-            rightid="CN=usercert2"
-            rightrsasigkey=%cert
-            auto=add
+### Mutual authentication using local certificates
+
+Two peers, left (west) and right (east) authenticate each other using
+explicit certificates (ref `ikev2-04-basic-x509`):
+
+    conn left-right
+        # topology
+        left=192.1.2.45
+        right=192.1.2.23
+	leftsubnet=192.0.1.0/24
+	rightsubnet=192.0.2.0/24
+        # certs from local NSS db
+	leftcert=west
+	rightcert=east
+        # IDs taken from local certs
+        rightid=%fromcert
+        leftid=%fromcert
+        # key identified by cert when needed
+        leftrsasigkey=%cert
+        rightrsasigkey=%cert
+
+### Gateway server
+
+The client uses it's own certificate's signer as the Disnguished Name
+for the server's certificate:
+
+    conn nss-cert
+        # Left security gateway, subnet behind it, next hop toward right.
+        left=192.1.2.45
+        right=192.1.2.23
+        leftcert=west
+	leftsubnet=192.0.1.254/32
+        leftid=%fromcert
+	leftsourceip=192.0.1.254
+        # Right security gateway, subnet behind it, next hop toward left.
+        rightid=%fromcert
+	rightsubnet=192.0.2.254/32
+	rightsourceip=192.0.2.254
+	# test specific options
+	leftsendcert=always
+	rightsendcert=always
+
+While the server uses `{left,right}ca=` to identify the Certificate
+Authority:
+
+    conn nss-cert
+        # Left security gateway, subnet behind it, next hop toward right.
+        left=192.1.2.45
+        right=192.1.2.23
+	leftsubnet=192.0.1.254/32
+	rightsubnet=192.0.2.254/32
+	rightsourceip=192.0.2.254
+	leftsourceip=192.0.1.254
+	# use wildcards
+	leftid="C=CA, ST=Ontario, L=Toronto, O=Libreswan, OU=Test Department, CN=*, E=*"
+	leftca="C=CA, ST=Ontario, L=Toronto, O=Libreswan, OU=Test Department, CN=Libreswan test CA for mainca, E=testing@libreswan.org"
+        # local proof of identity
+        rightid=%fromcert
+        rightcert=east
+	# test specific options
+	leftsendcert=always
+	rightsendcert=always
 
 ## Configuring a smartcard with NSS
 
