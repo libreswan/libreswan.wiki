@@ -1,6 +1,5 @@
 SECTIONS += FAQ
 SECTIONS += IRC
-SECTIONS += Implemented-Standards
 SECTIONS += History
 SECTIONS += Support
 SECTIONS += HOWTO

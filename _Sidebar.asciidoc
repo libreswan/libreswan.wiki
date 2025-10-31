@@ -8,8 +8,6 @@
 
 link:./IRC[IRC]
 
-link:./Implemented-Standards[Implemented Standards]
-
 link:./History[History]
 
 link:./Support[Support]
