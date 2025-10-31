@@ -11,7 +11,7 @@ To access files on the host file system:
   the NAT interface
 
 For an overview of the network and testing see
-[Test_Suite](./Testsuite:-Overview)
+[Testsuite](./Testsuite)
 
 ## Preparing the host machine
 

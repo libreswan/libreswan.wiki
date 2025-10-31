@@ -1,4 +1,10 @@
-link:./FAQ[FAQ]
+.link:./FAQ[FAQ]
+[%collapsible]
+====
+* link:./FAQ:-Build-Issues[Build Issues]
+* link:./FAQ:-Common-Error-Messages[Common Error Messages]
+* link:./FAQ:-Implemented-Standards[Implemented Standards]
+====
 
 link:./IRC[IRC]
 
@@ -119,6 +125,7 @@ link:./Support[Support]
 * link:./Security:-Crypto-boundary-and-certification[Crypto boundary and certification]
 * link:./Security:-Libreswan-and-Heartbleed[Libreswan and Heartbleed]
 * link:./Security:-Libreswan-and-TunnelCrack[Libreswan and TunnelCrack]
+* link:./Security:-Vulnerabilities[Vulnerabilities]
 ====
 
 .Meetup
