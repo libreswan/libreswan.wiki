@@ -1,3 +1,4 @@
+SECTIONS += FAQ
 SECTIONS += IRC
 SECTIONS += Implemented-Standards
 SECTIONS += History

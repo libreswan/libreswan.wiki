@@ -1,3 +1,5 @@
+link:./FAQ[FAQ]
+
 link:./IRC[IRC]
 
 link:./Implemented-Standards[Implemented Standards]

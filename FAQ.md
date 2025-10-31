@@ -369,32 +369,28 @@ to be set.
 libreswan-3.18 and higher prefers sha2_512 over sha2_256 to avoid this
 issue. A note has also been added to RFC7321bis.
 
-## Microsoft Windows connection attempts fail with NO_POROPOSAL_CHOSEN
+## Microsoft Windows connection attempts fail with NO_PROPOSAL_CHOSEN
 
-Windows uses only insecure defaults for IKEv2. To interop with
-libreswan, you need to either specify a modp1024 based proposal (eg
-ike=aes-sha2;modp1024) or change the registry and add a DWORD
+Windows ships with insecure default IKEv2 proposals.  See [How to
+configure DH for IKEv2 in
+Windows](https://docs.microsoft.com/en-us/windows/security/identity-protection/vpn/how-to-configure-diffie-hellman-protocol-over-ikev2-vpn-connections?branch=master)
+for how to enable secure alternatives using PowerShell.
+
+Alternatively, you could use `regedit` and add add the entry:
 
     HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Rasman\Parameters\NegotiateDH2048_AES256
 
-Note however, that this option seems to only fix the initial IKEv2
-Exchange. When Windows starts a rekey via the CREATE_CHILD_SA Exchange,
-it will again fall back to using modp1024 despite the registry entry. We
-have reported this to Microsoft under the existing Case Number *35732 -
-IKEv2 - Diffie-Hellman to MODP-1024*. A workaround was added to
-libreswan 3.24 with the option ms-dh-fallback=yes that allows such a
-downgrade to happen, provided it is specified as one of the valid
-proposals in the configuration.
+with the DWORD value `1` (enable AES_CBC_256 and MODP_2048) or `2`
+(enforce AES_CBC_256 and MODP_2048).
 
-An example ike= and esp= entry that will work securely for modern
-clients (iphone, OSX, Linux) and also support weaker algorithms as least
-prefered for Windows is:
+Finally, if you're sure that the system running Libreswan hasn't
+removed support for DH2/MODP_1024 from NSS, you could try rebuilding
+Libreswan with `USE_DH2=true`.  With DH2 enabled, the following
+proposals will try to negotiate more secure algorithms, but fallback
+back to modp1024:
 
     ike=aes_gcm256-sha2,aes_gcm128-sha2,aes256-sha2,aes128-sha2,aes256-sha1,aes128-sha1,aes256-sha2;modp1024
     esp=aes_gcm256-null,aes_gcm128-null,aes256-sha2_512,aes128-sha2_512,aes256-sha1,aes128-sha1,aes_gcm256-null;modp1024
-
-See also [How to configure DH for IKEv2 in
-Windows](https://docs.microsoft.com/en-us/windows/security/identity-protection/vpn/how-to-configure-diffie-hellman-protocol-over-ikev2-vpn-connections?branch=master)
 
 ## iOS (Apple) phone devices trying and failing to rekey in 8 minutes
 
