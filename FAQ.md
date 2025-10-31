@@ -394,10 +394,10 @@ back to modp1024:
 
 ## iOS (Apple) phone devices trying and failing to rekey in 8 minutes
 
-This is a bug in Apple devices. These devices do not use pfs=yes when
-configured via the phone manually (as opposed to via a .mobileconfig
-provisioning profile). Either use pfs=no or enable ms-dh-fallback=yes
-option .
+This is a bug in Apple devices. These devices do not use `pfs=yes`
+when configured via the phone manually (as opposed to via a
+.mobileconfig provisioning profile). Either use `pfs=no` or `enable
+ms-dh-downgrade=yes` option.
 
 ## How do I specify AEAD ciphers like GCM for IKE and IPsec
 
