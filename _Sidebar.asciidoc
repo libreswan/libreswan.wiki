@@ -61,6 +61,7 @@ link:./Support[Support]
 * link:./Testsuite:-KVM[KVM]
 * link:./Testsuite:-Namespace-Magic[Namespace Magic]
 * link:./Testsuite:-Namespace[Namespace]
+* link:./Testsuite:-Network-Topology[Network Topology]
 * link:./Testsuite:-Performance[Performance]
 ====
 
