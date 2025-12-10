@@ -4,7 +4,7 @@ you don't get full logs without disabling rate limiting.
 ## Disable rate limiting in journald
 
 1.  mkdir -p /etc/systemd/journald.conf.d
-2.  vi /etc/systemd/journald.conf.d/local.conf
+2.  vi /etc/systemd/journald.conf.d/override.conf
 
 <!-- -->
 
