@@ -19,40 +19,52 @@ For an overview of the network and testing see
 
 Virtualization needs to be enabled by the BIOS during boot.
 
-` grep -e vmx -e svm /proc/cpuinfo`
+```
+grep -e vmx -e svm /proc/cpuinfo
+```
 
 ### Add yourself to `sudo`
 
 Some of the test scrips need to be run as root. The test environment
 assumes this can be done using `sudo` without a password vis:
 
-`sudo pwd`
+```
+sudo pwd
+```
 
 *XXX: Surely qemu can be driven without root?*
 
 This is setup by adding an entry under /etc/sudoers.d/ specifying that
 your account does not need a password to become root:
 
-`echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)`
+```
+echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)
+```
 
 ### Fight SELinux
 
 SELinux blocks some actions that we need. We have not created any
 SELinux rules to avoid this. To check the current settings:
 
-` getenforce`
+```
+getenforce
+```
 
 The options are:
 
 - set SELinux to permissive (recommended)
 
-`sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=permissive/' /etc/selinux/config`
-`sudo setenforce Permissive`
+```
+sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=permissive/' /etc/selinux/config
+sudo setenforce Permissive
+```
 
 - disable SELinux
 
-`sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config`
-`sudo reboot`
+```
+sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config
+sudo reboot
+```
 
 - (experimental) label source tree for SELinux
 
@@ -60,9 +72,11 @@ The source tree on the host is shared with the virtual machines. SELinux
 considers this a bug unless the tree is labelled with type
 svirt_image_t.
 
-`sudo dnf install policycoreutils-python-utils`
-`sudo semanage fcontext -a -t svirt_image_t "$(pwd)"'(/.*)?'`
-`sudo restorecon -vR /home/build/libreswan`
+```
+sudo dnf install policycoreutils-python-utils
+sudo semanage fcontext -a -t svirt_image_t "$(pwd)"'(/.*)?'
+sudo restorecon -vR /home/build/libreswan
+```
 
 There may be other things that SELinux objects to.
 
@@ -70,7 +84,9 @@ There may be other things that SELinux objects to.
 
 As a rough guide run:
 
-`while true ; do cat /proc/sys/kernel/random/entropy_avail ; sleep 3 ; done`
+```
+while true ; do cat /proc/sys/kernel/random/entropy_avail ; sleep 3 ; done
+```
 
 it should have values in the hundrets if not thousands. If it is in
 the units or tens then see [Entropy matters](./HOWTO:-Entropy-matters)
@@ -96,17 +112,21 @@ to shut down the old daemons.*
 Start the "collection of modular daemons that replace functionality
 previously provided by the monolithic libvirtd daemon":
 
-`for drv in qemu network nodedev nwfilter secret storage interface`
-`do`
-`   sudo systemctl unmask virt${drv}d.service`
-`   sudo systemctl unmask virt${drv}d{,-ro,-admin}.socket`
-`   sudo systemctl enable virt${drv}d.service`
-`   sudo systemctl enable virt${drv}d{,-ro,-admin}.socket`
-`done`
-`for drv in qemu network nodedev nwfilter secret storage`
-`do`
-`   sudo systemctl start virt${drv}d{,-ro,-admin}.socket`
-`done`
+```
+for drv in qemu network nodedev nwfilter secret storage interface
+do
+   sudo systemctl unmask virt${drv}d.service
+   sudo systemctl unmask virt${drv}d{,-ro,-admin}.socket
+   sudo systemctl enable virt${drv}d.service
+   sudo systemctl enable virt${drv}d{,-ro,-admin}.socket
+done
+```
+```
+for drv in qemu network nodedev nwfilter secret storage
+do
+   sudo systemctl start virt${drv}d{,-ro,-admin}.socket
+done
+```
 
 There should be no errors and warnings.
 
@@ -139,9 +159,11 @@ timeout
 Disabling the timeout and just leaving the daemons running seems to
 help. Add the following:
 
-`echo VIRTNETWORKD_ARGS= | sudo dd of=/etc/sysconfig/virtnetworkd`
-`echo VIRTQEMUD_ARGS=    | sudo dd of=/etc/sysconfig/virtqemud`
-`echo VIRTSTORAGED_ARGS= | sudo dd of=/etc/sysconfig/virtstoraged`
+```
+echo VIRTNETWORKD_ARGS= | sudo dd of=/etc/sysconfig/virtnetworkd
+echo VIRTQEMUD_ARGS=    | sudo dd of=/etc/sysconfig/virtqemud
+echo VIRTSTORAGED_ARGS= | sudo dd of=/etc/sysconfig/virtstoraged
+```
 
 the standard libvirt systemd config files read these settings using
 EnvironmentFile=
@@ -152,7 +174,9 @@ You need to add yourself to the group that QEMU/KVM uses when writing to
 /var/lib/libvirt/qemu. On Fedora it is 'qemu', and on Debian it is
 'kvm'. Something like:
 
-`sudo usermod -a -G $(stat --format %G /var/lib/libvirt/qemu) $(id -u -n)`
+```
+sudo usermod -a -G $(stat --format %G /var/lib/libvirt/qemu) $(id -u -n)
+```
 
 After this you will will need to re-login (or run
 `sudo su - $(id -u -n)`
@@ -162,7 +186,9 @@ After this you will will need to re-login (or run
 The path to your build needs to be accessible (executable) by root,
 assuming things are under home:
 
-`chmod a+x $HOME`
+```
+chmod a+x $HOME
+```
 
 ### Fix /var/lib/libvirt/qemu
 
@@ -171,7 +197,9 @@ run as qemu, /var/lib/libvirt/qemu needs to be changed using chmod g+w
 to make it writable for the qemu group. This needs to be repeated if the
 libvirtd package is updated on the system }}
 
-`sudo chmod g+w /var/lib/libvirt/qemu`
+```
+sudo chmod g+w /var/lib/libvirt/qemu
+```
 
 Arguably we should run libvirt as a normal user instead.
 
@@ -179,7 +207,9 @@ Arguably we should run libvirt as a normal user instead.
 
 If this:
 
-`complete -o filenames -C './kvm' ./kvm`
+```
+complete -o filenames -C './kvm' ./kvm
+```
 
 is added to `.bashrc` then tab completion with `./kvm` will include both
 commands and directories.
@@ -194,26 +224,32 @@ See above for dependencies. See below for how to configure libreswan.
 
 To set up the server:
 
-`sudo mkdir /var/www/html/results/`
-`sudo chown $(id -un) /var/www/html/results/`
-`sudo chmod 755 /var/www/html/results/`
-`sudo sh -c 'echo "AddType text/plain .diff" >/etc/httpd/conf.d/diff.conf'`
+```
+sudo mkdir /var/www/html/results/
+sudo chown $(id -un) /var/www/html/results/
+sudo chmod 755 /var/www/html/results/
+sudo sh -c 'echo "AddType text/plain .diff" >/etc/httpd/conf.d/diff.conf'
+```
 
 to run the web server until the next reboot:
 
-`sudo firewall-cmd --add-service=http`
-`sudo systemctl start httpd`
+```
+sudo firewall-cmd --add-service=http
+sudo systemctl start httpd
+```
 
 to make the web server permanent:
 
-`sudo systemctl enable httpd`
-`sudo firewall-cmd --add-service=http --permanent`
+```
+sudo systemctl enable httpd
+sudo firewall-cmd --add-service=http --permanent
+```
 
 If you want it to be the main page of the website, you can create the
 file /var/www/html/index.html containing:
 
-`cat <<EOF`
-
+```
+cat <<EOF
      <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
      <html>
        <head>
@@ -222,9 +258,8 @@ file /var/www/html/index.html containing:
        <BODY>
       </BODY>
      </HTML>
-
-
-`EOF`
+EOF
+```
 
 ### Debian
 
@@ -233,12 +268,16 @@ file /var/www/html/index.html containing:
 On Debian slack based systems (i.e., Linux Mint 20.3), the default
 python is too old. Fortunately python 3.9 is also available vis:
 
-`sudo apt-get install python3.9`
+```
+sudo apt-get install python3.9
+```
 
 in addition, the make variable KVM_PYTHON will need to be added to
 Makefile.inc.local:
 
-`echo KVM_PYTHON=python3.9 >> Makefile.inc.local`
+```
+echo KVM_PYTHON=python3.9 >> Makefile.inc.local
+```
 
 ### BSD
 
@@ -252,13 +291,17 @@ The libreswan source tree includes all the components that are used on
 the host and inside the test VMs. To get the latest source code using
 git:
 
-`git clone `[`https://github.com/libreswan/libreswan`](https://github.com/libreswan/libreswan)
-`cd libreswan`
+```
+git clone https://github.com/libreswan/libreswan
+cd libreswan
+```
 
-Developers can use Makefile.inc.local to override default build
-setttings. Create the file:
+Developers can use `Makefile.inc.local` to override default build
+settings. Create the file:
 
-`touch Makefile.inc.local`
+```
+touch Makefile.inc.local
+```
 
 (packaging systems should not use this, and instead explicitly pass the
 make variables to the make command)
@@ -282,8 +325,10 @@ to your source tree). It will need to be created.
 Alternatively the shared pool directory can be specified explicitly by
 setting the make variable KVM_POOLDIR in Makefile.inc.local vis:
 
-`mkdir KVM_POOLDIR=/home/libreswan/pool`
-`echo KVM_POOLDIR=/home/libreswan/pool >> Makefile.inc.local`
+```
+mkdir KVM_POOLDIR=/home/libreswan/pool
+echo KVM_POOLDIR=/home/libreswan/pool >> Makefile.inc.local
+```
 
 ### Configure \$(KVM_LOCALDIR) to store test domain disks in /tmp/pool (tmpfs) (optional)
 
@@ -292,7 +337,9 @@ Since the test VM disk images do not need long-term storage (i.e.,
 survive a reboot), \$(KVM_LOCALDIR) can be used to specify that test VM
 disk images are stored in /tmp vis:
 
-`echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local`
+```
+echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local
+```
 
 This has the advantage of eliminating physical disk I/O as a bottle neck
 when accessing VM disk images; but the disadvantage of needing to
@@ -311,17 +358,21 @@ same domains and networks.
 The "fix" is to define \$(KVM_PREFIX) in Makefile.inc.local, giving it a
 different value in each build tree. For instance:
 
-`$ cat libreswan-a/Makefile.inc.local`
-`KVM_PREFIX=a.`
-`$ cat libreswan-b/Makefile.inc.local`
-`KVM_PREFIX=b.`
+```
+$ cat libreswan-a/Makefile.inc.local
+KVM_PREFIX=a.
+$ cat libreswan-b/Makefile.inc.local
+KVM_PREFIX=b.
+```
 
 will use names such as a.linux et.al. in the first tree and b.linux
 et.al. in the second tree.
 
 For convenience, commands such as:
 
-`libreswan-a$ ./kvm sh linux`
+```
+libreswan-a$ ./kvm sh linux
+```
 
 will log into the current build tree's domain (here a.linux).
 
@@ -343,8 +394,10 @@ To make running tests in parallel possible \$(KVM_PREFIX) and the
 numbers 1..\$(KVM_WORKERS) are combined to generate unique domain and
 network names. For instance, with:
 
-`KVM_PREFIX=a.`
-`KVM_WORKERS=3`
+```
+KVM_PREFIX=a.
+KVM_WORKERS=3
+```
 
 the prefixes a., a2, a3 are used generating the names a.east, a2east,
 a3east, et.al.
@@ -361,7 +414,9 @@ remotely.
 To initially create the web directory `RESULTS/` and populate it with
 the current test results use:
 
-`make web`
+```
+make web
+```
 
 Further test runs will update the `RESULTS/` directory. The files can
 the be viewed using <http://file>.
@@ -371,7 +426,9 @@ To disable web page generation, delete the directory `RESULTS/`.
 To instead publish the results on the web, point `$(WEB_SUMMARYDIR)` at
 the web directory:
 
-`$ WEB_SUMMARYDIR=/var/www/html/results >> Makefile.inc.local`
+```
+$ WEB_SUMMARYDIR=/var/www/html/results >> Makefile.inc.local
+```
 
 ## Running the testsuite
 
@@ -382,7 +439,9 @@ The testsuite is driven using the top-level script `./kvm`
 To build the VMs, and build and install (or update) libreswan, and then
 run the tests, use:
 
-`./kvm install check`
+```
+./kvm install check
+```
 
 ### Running the testsuite
 
@@ -435,7 +494,9 @@ barf.
 
 To rebuild the certificates:
 
-`./kvm keys`
+```
+./kvm keys
+```
 
 can be used to force the generation of new certificates.
 
@@ -457,32 +518,42 @@ since these domains are transient, they disappear after a reboot
 
 And to clean up everything:
 
-`./kvm clean`
+```
+./kvm clean
+```
 
 Finally, to upgrade the domains:
 
-`./kvm upgrade`
+```
+./kvm upgrade
+```
 
 Per above, these can be combined:
 
-`./kvm test-clean install check`
-`./kvm upgrade install check`
+```
+./kvm test-clean install check
+./kvm upgrade install check
+```
 
 Internally, additional domains are created.
 
 The table below lists all the domains and how to manipulate them.
 There's no need to delete a domain before rebuilding it. For instance:
 
-`./kvm test-clean upgrade install check`
+```
+./kvm test-clean upgrade install check
+```
 
 is equivalent to:
 
-`./kvm test-clean`
-`./kvm downgrade`
-`./kvm upgrade`
-`./kvm transmogrify`
-`./kvm install`
-`./kvm check`
+```
+./kvm test-clean
+./kvm downgrade
+./kvm upgrade
+./kvm transmogrify
+./kvm install
+./kvm check
+```
 
 There are two variants of each command. The first creates all the
 domains, the second only creates the specified domain.
