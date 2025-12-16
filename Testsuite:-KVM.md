@@ -95,13 +95,13 @@ the units or tens then see [Entropy matters](./HOWTO:-Entropy-matters)
 
 | Why                         | Fedora                                                                       | Mint (debian)                                                                                                                                      |
 |-----------------------------|------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Basics                      | sudo dnf install -y make git gitk patch xmlto python3-pexpect curl tar       | sudo apt-get install -y make make-doc git gitk xmlto python3-pexpect curl tar                                                                      |
-| Virtualization              | sudo dnf install -y qemu virt-install libvirt-daemon-kvm libvirt-daemon-qemu | sudo apt install -y qemu virtinst libvirt-clients libvirt-daemon libvirt-daemon-system libvirt-daemon-driver-qemu libosinfo-query qemu-system-x86? |
-| Build BSD Boot CDs          | sudo dnf install -y dvd+rw-tools                                             | sudo apt-get install -y dvd+rw-tools                                                                                                               |
-| Build Web Pages             | sudo dnf install -y jq typescript                                            | sudo apt-get install -y jq node-typescript                                                                                                         |
-| Serve Web Server (optional) | sudo dnf install -y httpd                                                    | sudo apt-get install -y ????                                                                                                                       |
-| NFS                         | sudo dnf install -y nfs-utils \# ???                                         | sudo apt-get install -y nfs-kernel-server rpcbind                                                                                                  |
-| Broken makefiles            | sudo dnf install -y nss-devel \# make file invokes pkg-config nss            |                                                                                                                                                    |
+| Basics                      | `sudo dnf install -y make git gitk patch xmlto python3-pexpect curl tar` | `sudo apt-get install -y make make-doc git gitk xmlto python3-pexpect curl tar`
+| Virtualization              | `sudo dnf install -y qemu virt-install libvirt-daemon-kvm libvirt-daemon-qemu` | `sudo apt install -y qemu virtinst libvirt-clients libvirt-daemon libvirt-daemon-system libvirt-daemon-driver-qemu libosinfo-query qemu-system-x86?`
+| Build BSD Boot CDs | `sudo dnf install -y dvd+rw-tools` | `sudo apt-get install -y dvd+rw-tools`
+| Build Web Pages | `sudo dnf install -y jq typescript` | `sudo apt-get install -y jq node-typescript`
+| Serve Web Server (optional) | `sudo dnf install -y httpd` | `sudo apt-get install -y ????
+| NFS | `sudo dnf install -y nfs-utils` | `sudo apt-get install -y nfs-kernel-server rpcbind`
+| Broken makefiles | `sudo dnf install -y nss-devel`<br>\# make file invokes pkg-config nss
 
 ### Enable libvirt
 
@@ -113,8 +113,7 @@ Start the "collection of modular daemons that replace functionality
 previously provided by the monolithic libvirtd daemon":
 
 ```
-for drv in qemu network nodedev nwfilter secret storage interface
-do
+for drv in qemu network nodedev nwfilter secret storage interface ; do
    sudo systemctl unmask virt${drv}d.service
    sudo systemctl unmask virt${drv}d{,-ro,-admin}.socket
    sudo systemctl enable virt${drv}d.service
@@ -122,8 +121,7 @@ do
 done
 ```
 ```
-for drv in qemu network nodedev nwfilter secret storage
-do
+for drv in qemu network nodedev nwfilter secret storage ; do
    sudo systemctl start virt${drv}d{,-ro,-admin}.socket
 done
 ```
