@@ -58,10 +58,10 @@ link:./Support[Support]
 ====
 * link:./Testsuite:-2017-NG[2017 NG]
 * link:./Testsuite:-Docker[Docker]
-* link:./Testsuite:-KVM:-git-bisect[KVM: git bisect]
 * link:./Testsuite:-KVM[KVM]
-* link:./Testsuite:-Namespace-Magic[Namespace Magic]
+* link:./Testsuite:-KVM:-git-bisect[KVM: git bisect]
 * link:./Testsuite:-Namespace[Namespace]
+* link:./Testsuite:-Namespace-Magic[Namespace Magic]
 * link:./Testsuite:-Network-Topology[Network Topology]
 * link:./Testsuite:-Performance[Performance]
 ====
@@ -96,8 +96,8 @@ link:./Support[Support]
 * link:./Internals:-Travis[Travis]
 * link:./Internals:-Unbound[Unbound]
 * link:./Internals:-Uncrustify[Uncrustify]
-* link:./Internals:-Use-Cases-and-Requirements-document-for-ECC-ECDSA-support[Use Cases and Requirements document for ECC ECDSA support]
 * link:./Internals:-Use-Cases-and-Requirements-document[Use Cases and Requirements document]
+* link:./Internals:-Use-Cases-and-Requirements-document-for-ECC-ECDSA-support[Use Cases and Requirements document for ECC ECDSA support]
 * link:./Internals:-XFRM-Interface-Development-Notes[XFRM Interface Development Notes]
 * link:./Internals:-XFRM-pCPU[XFRM pCPU]
 * link:./Internals:-XFRM-pCPU-RSS[XFRM pCPU RSS]
@@ -138,4 +138,4 @@ link:./Support[Support]
 * link:./Meetup:-2018-Toronto[2018 Toronto]
 ====
 
-_This Sidebar was generated using make._
+_This Sidebar was generated using `make`._

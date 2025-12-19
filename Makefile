@@ -50,14 +50,17 @@ _Sidebar.asciidoc: $(SUBSECTIONS) $(wildcard $(addsuffix .md, $(SECTIONS))) Make
 		if test "$${subsections}" != "$${regex}" ; then \
 			echo '[%collapsible]' ; \
 			echo '====' ; \
-			for subsection in $${section}:*.md ; do \
+			ls $${section}:*.md \
+			| sed -e 's/.md$$//' \
+			| sort \
+			| while read subsection ; do \
 				echo "$${subsection}" | $(ASCIIDOC_TITLE) ; \
 			done ; \
 			echo '====' ; \
 		fi ; \
 		echo ; \
 	done >> $@.tmp
-	echo _This Sidebar was generated using make._ >> $@.tmp
+	echo '_This Sidebar was generated using `make`._' >> $@.tmp
 	mv $@.tmp $@
 
 # see
