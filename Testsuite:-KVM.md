@@ -20,7 +20,7 @@ For an overview of the network and testing see
 Virtualization needs to be enabled by the BIOS during boot.
 
 ```
-grep -e vmx -e svm /proc/cpuinfo
+grep -e vmx -e svm /proc/cpuinfo
 ```
 
 ### Add yourself to `sudo`
@@ -29,7 +29,7 @@ Some of the test scrips need to be run as root. The test environment
 assumes this can be done using `sudo` without a password vis:
 
 ```
-sudo pwd
+sudo pwd
 ```
 
 *XXX: Surely qemu can be driven without root?*
@@ -38,7 +38,7 @@ This is setup by adding an entry under /etc/sudoers.d/ specifying that
 your account does not need a password to become root:
 
 ```
-echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)
+echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)
 ```
 
 ### Fight SELinux
@@ -55,15 +55,15 @@ The options are:
 - set SELinux to permissive (recommended)
 
 ```
-sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=permissive/' /etc/selinux/config
-sudo setenforce Permissive
+sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=permissive/' /etc/selinux/config
+sudo setenforce Permissive
 ```
 
 - disable SELinux
 
 ```
-sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config
-sudo reboot
+sudo sed --in-place=.ORIG -e 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config
+sudo reboot
 ```
 
 - (experimental) label source tree for SELinux
@@ -73,9 +73,9 @@ considers this a bug unless the tree is labelled with type
 svirt_image_t.
 
 ```
-sudo dnf install policycoreutils-python-utils
-sudo semanage fcontext -a -t svirt_image_t "$(pwd)"'(/.*)?'
-sudo restorecon -vR /home/build/libreswan
+sudo dnf install policycoreutils-python-utils
+sudo semanage fcontext -a -t svirt_image_t "$(pwd)"'(/.*)?'
+sudo restorecon -vR /home/build/libreswan
 ```
 
 There may be other things that SELinux objects to.
@@ -85,7 +85,7 @@ There may be other things that SELinux objects to.
 As a rough guide run:
 
 ```
-while true ; do cat /proc/sys/kernel/random/entropy_avail ; sleep 3 ; done
+while true ; do cat /proc/sys/kernel/random/entropy_avail ; sleep 3 ; done
 ```
 
 it should have values in the hundrets if not thousands. If it is in
@@ -113,16 +113,16 @@ Start the "collection of modular daemons that replace functionality
 previously provided by the monolithic libvirtd daemon":
 
 ```
-for drv in qemu network nodedev nwfilter secret storage interface ; do
-   sudo systemctl unmask virt${drv}d.service
-   sudo systemctl unmask virt${drv}d{,-ro,-admin}.socket
-   sudo systemctl enable virt${drv}d.service
-   sudo systemctl enable virt${drv}d{,-ro,-admin}.socket
+for drv in qemu network nodedev nwfilter secret storage interface ; do
+   sudo systemctl unmask virt${drv}d.service
+   sudo systemctl unmask virt${drv}d{,-ro,-admin}.socket
+   sudo systemctl enable virt${drv}d.service
+   sudo systemctl enable virt${drv}d{,-ro,-admin}.socket
 done
 ```
 ```
-for drv in qemu network nodedev nwfilter secret storage ; do
-   sudo systemctl start virt${drv}d{,-ro,-admin}.socket
+for drv in qemu network nodedev nwfilter secret storage ; do
+   sudo systemctl start virt${drv}d{,-ro,-admin}.socket
 done
 ```
 
@@ -158,9 +158,9 @@ Disabling the timeout and just leaving the daemons running seems to
 help. Add the following:
 
 ```
-echo VIRTNETWORKD_ARGS= | sudo dd of=/etc/sysconfig/virtnetworkd
-echo VIRTQEMUD_ARGS=    | sudo dd of=/etc/sysconfig/virtqemud
-echo VIRTSTORAGED_ARGS= | sudo dd of=/etc/sysconfig/virtstoraged
+echo VIRTNETWORKD_ARGS= | sudo dd of=/etc/sysconfig/virtnetworkd
+echo VIRTQEMUD_ARGS=    | sudo dd of=/etc/sysconfig/virtqemud
+echo VIRTSTORAGED_ARGS= | sudo dd of=/etc/sysconfig/virtstoraged
 ```
 
 the standard libvirt systemd config files read these settings using
@@ -173,7 +173,7 @@ You need to add yourself to the group that QEMU/KVM uses when writing to
 'kvm'. Something like:
 
 ```
-sudo usermod -a -G $(stat --format %G /var/lib/libvirt/qemu) $(id -u -n)
+sudo usermod -a -G $(stat --format %G /var/lib/libvirt/qemu) $(id -u -n)
 ```
 
 After this you will will need to re-login (or run
@@ -185,7 +185,7 @@ The path to your build needs to be accessible (executable) by root,
 assuming things are under home:
 
 ```
-chmod a+x $HOME
+chmod a+x $HOME
 ```
 
 ### Fix /var/lib/libvirt/qemu
@@ -196,7 +196,7 @@ to make it writable for the qemu group. This needs to be repeated if the
 libvirtd package is updated on the system }}
 
 ```
-sudo chmod g+w /var/lib/libvirt/qemu
+sudo chmod g+w /var/lib/libvirt/qemu
 ```
 
 Arguably we should run libvirt as a normal user instead.
@@ -206,7 +206,7 @@ Arguably we should run libvirt as a normal user instead.
 If this:
 
 ```
-complete -o filenames -C './kvm' ./kvm
+complete -o filenames -C './kvm' ./kvm
 ```
 
 is added to `.bashrc` then tab completion with `./kvm` will include both
@@ -223,31 +223,31 @@ See above for dependencies. See below for how to configure libreswan.
 To set up the server:
 
 ```
-sudo mkdir /var/www/html/results/
-sudo chown $(id -un) /var/www/html/results/
-sudo chmod 755 /var/www/html/results/
-sudo sh -c 'echo "AddType text/plain .diff" >/etc/httpd/conf.d/diff.conf'
+sudo mkdir /var/www/html/results/
+sudo chown $(id -un) /var/www/html/results/
+sudo chmod 755 /var/www/html/results/
+sudo sh -c 'echo "AddType text/plain .diff" >/etc/httpd/conf.d/diff.conf'
 ```
 
 to run the web server until the next reboot:
 
 ```
-sudo firewall-cmd --add-service=http
-sudo systemctl start httpd
+sudo firewall-cmd --add-service=http
+sudo systemctl start httpd
 ```
 
 to make the web server permanent:
 
 ```
-sudo systemctl enable httpd
-sudo firewall-cmd --add-service=http --permanent
+sudo systemctl enable httpd
+sudo firewall-cmd --add-service=http --permanent
 ```
 
 If you want it to be the main page of the website, you can create the
 file /var/www/html/index.html containing:
 
 ```
-cat <<EOF
+cat <<EOF
      <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
      <html>
        <head>
@@ -267,14 +267,14 @@ On Debian slack based systems (i.e., Linux Mint 20.3), the default
 python is too old. Fortunately python 3.9 is also available vis:
 
 ```
-sudo apt-get install python3.9
+sudo apt-get install python3.9
 ```
 
 in addition, the make variable KVM_PYTHON will need to be added to
 Makefile.inc.local:
 
 ```
-echo KVM_PYTHON=python3.9 >> Makefile.inc.local
+echo KVM_PYTHON=python3.9 >> Makefile.inc.local
 ```
 
 ### BSD
@@ -290,15 +290,15 @@ the host and inside the test VMs. To get the latest source code using
 git:
 
 ```
-git clone https://github.com/libreswan/libreswan
-cd libreswan
+git clone https://github.com/libreswan/libreswan
+cd libreswan
 ```
 
 Developers can use `Makefile.inc.local` to override default build
 settings. Create the file:
 
 ```
-touch Makefile.inc.local
+touch Makefile.inc.local
 ```
 
 (packaging systems should not use this, and instead explicitly pass the
@@ -324,8 +324,8 @@ Alternatively the shared pool directory can be specified explicitly by
 setting the make variable KVM_POOLDIR in Makefile.inc.local vis:
 
 ```
-mkdir KVM_POOLDIR=/home/libreswan/pool
-echo KVM_POOLDIR=/home/libreswan/pool >> Makefile.inc.local
+mkdir KVM_POOLDIR=/home/libreswan/pool
+echo KVM_POOLDIR=/home/libreswan/pool >> Makefile.inc.local
 ```
 
 ### Configure \$(KVM_LOCALDIR) to store test domain disks in /tmp/pool (tmpfs) (optional)
@@ -336,7 +336,7 @@ survive a reboot), \$(KVM_LOCALDIR) can be used to specify that test VM
 disk images are stored in /tmp vis:
 
 ```
-echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local
+echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local
 ```
 
 This has the advantage of eliminating physical disk I/O as a bottle neck
@@ -357,9 +357,9 @@ The "fix" is to define \$(KVM_PREFIX) in Makefile.inc.local, giving it a
 different value in each build tree. For instance:
 
 ```
-$ cat libreswan-a/Makefile.inc.local
+$ cat libreswan-a/Makefile.inc.local
 KVM_PREFIX=a.
-$ cat libreswan-b/Makefile.inc.local
+$ cat libreswan-b/Makefile.inc.local
 KVM_PREFIX=b.
 ```
 
@@ -369,7 +369,7 @@ et.al. in the second tree.
 For convenience, commands such as:
 
 ```
-libreswan-a$ ./kvm sh linux
+libreswan-a$ ./kvm sh linux
 ```
 
 will log into the current build tree's domain (here a.linux).
@@ -413,7 +413,7 @@ To initially create the web directory `RESULTS/` and populate it with
 the current test results use:
 
 ```
-make web
+make web
 ```
 
 Further test runs will update the `RESULTS/` directory. The files can
@@ -425,7 +425,7 @@ To instead publish the results on the web, point `$(WEB_SUMMARYDIR)` at
 the web directory:
 
 ```
-$ WEB_SUMMARYDIR=/var/www/html/results >> Makefile.inc.local
+$ WEB_SUMMARYDIR=/var/www/html/results >> Makefile.inc.local
 ```
 
 ## Running the testsuite
@@ -438,7 +438,7 @@ To build the VMs, and build and install (or update) libreswan, and then
 run the tests, use:
 
 ```
-./kvm install check
+./kvm install check
 ```
 
 ### Running the testsuite
@@ -474,11 +474,11 @@ delete the current test results
 
 the operations can be combined on a single line:
 
-`./kvm test-clean install check recheck diff`
+`./kvm test-clean install check recheck diff`
 
 and individual tests can be selected (see Running a Single Test, below):
 
-`./kvm install check diff testing/pluto/*ikev2*`
+`./kvm install check diff testing/pluto/*ikev2*`
 
 To stop `./kvm` use control-c or `./kvm kill` from another terminal.
 
@@ -493,7 +493,7 @@ barf.
 To rebuild the certificates:
 
 ```
-./kvm keys
+./kvm keys
 ```
 
 can be used to force the generation of new certificates.
@@ -517,20 +517,20 @@ since these domains are transient, they disappear after a reboot
 And to clean up everything:
 
 ```
-./kvm clean
+./kvm clean
 ```
 
 Finally, to upgrade the domains:
 
 ```
-./kvm upgrade
+./kvm upgrade
 ```
 
 Per above, these can be combined:
 
 ```
-./kvm test-clean install check
-./kvm upgrade install check
+./kvm test-clean install check
+./kvm upgrade install check
 ```
 
 Internally, additional domains are created.
@@ -539,18 +539,18 @@ The table below lists all the domains and how to manipulate them.
 There's no need to delete a domain before rebuilding it. For instance:
 
 ```
-./kvm test-clean upgrade install check
+./kvm test-clean upgrade install check
 ```
 
 is equivalent to:
 
 ```
-./kvm test-clean
-./kvm downgrade
-./kvm upgrade
-./kvm transmogrify
-./kvm install
-./kvm check
+./kvm test-clean
+./kvm downgrade
+./kvm upgrade
+./kvm transmogrify
+./kvm install
+./kvm check
 ```
 
 There are two variants of each command. The first creates all the
@@ -672,20 +672,20 @@ disadvantages. For instance:
 things like booting the machine, logging in, and correctly configuring
 the terminal. It's big advantage is that it always works. For instance:
 
-`$ ./testing/utils/kvmsh.py east`
+`$ ./testing/utils/kvmsh.py east`
 `[...]`
-`Escape character is ^]`
-`[root@east ~]# printenv TERM`
+`Escape character is ^]`
+`[root@east ~]# printenv TERM`
 `xterm`
-`[root@east ~]# stty -a`
-`...; rows 52; columns 185; ... `
-`[root@east ~]#`
+`[root@east ~]# stty -a`
+`...; rows 52; columns 185; ... `
+`[root@east ~]#`
 
 The script "kvmsh.py" can also be used directly to invoke commands on a
 guest (this is how `./kvm install` works):
 
-`$ ./testing/utils/kvmsh.py east ls`
-`[root@east ~]# ls`
+`$ ./testing/utils/kvmsh.py east ls`
+`[root@east ~]# ls`
 `anaconda-ks.cfg`
 
 When \$(KVM_PREFIX) (and \$(KVM_WORKERS)) is defined `./kvm sh east` can
@@ -711,17 +711,17 @@ the domains.
 Since you will be using ssh a lot to login to these machines, it is
 recommended to either put their names in /etc/hosts:
 
-`# /etc/hosts entries for libreswan test suite`
-`192.1.2.45 west`
-`192.1.2.23 east`
-`192.0.3.254 north`
-`192.1.3.209 road`
-`192.1.2.254 nic`
+`# /etc/hosts entries for libreswan test suite`
+`192.1.2.45 west`
+`192.1.2.23 east`
+`192.0.3.254 north`
+`192.1.3.209 road`
+`192.1.2.254 nic`
 
 or add entries to .ssh/config such as:
 
-`Host west`
-`       Hostname 192.1.2.45`
+`Host west`
+`       Hostname 192.1.2.45`
 
 If you wish to be able to ssh into all the VMs created without using a
 password, add your ssh public key to
@@ -736,7 +736,7 @@ can put this off until you actually need ssh, at which time the machine
 would need to be up anyway). Remember that the root password on each
 guest machine is "swan".
 
-`ssh-copy-id root@west`
+`ssh-copy-id root@west`
 
 You can use ssh-copy for any VM. Unfortunately, the key is forgotten
 when the VM is restarted.
@@ -800,7 +800,7 @@ attach a debugger to `pluto` before it is shutdown
 
 To instead force post-mortem, add:
 
-`KVMRUNNER_FLAGS += --run-post-mortem`
+`KVMRUNNER_FLAGS += --run-post-mortem`
 
 to `Makefile.inc.local`.
 
@@ -822,48 +822,22 @@ update the modified tests applying the latest output and add them to git
 this workflow comes into its own, when updating tests en-mass using sed,
 for instance:
 
-`sed -i -e 's/PARENT_//' testing/pluto/*/*.console.txt`
-`./kvm modified check`
+`sed -i -e 's/PARENT_//' testing/pluto/*/*.console.txt`
+`./kvm modified check`
 
 ### Controlling a test run remotely
 
 Start the testsuite in the background:
 
-`./kvm nohup check`
+`./kvm nohup check`
 
 To determine if the testsuite is still running:
 
-`./kvm status`
+`./kvm status`
 
 and to stop the running testsuite:
 
-`./kvm kill`
-
-### Debugging inside the VM (pluto on east)
-
-Terminal 1 - east: log into east, start pluto, and attach gdb
-
-`./kvm sh east`
-`east# cd /testing/pluto/basic-pluto-01`
-`east# sh -x ./eastinit.sh`
-`east# gdb /usr/local/libexec/ipsec/pluto $(pidof pluto)`
-`(gdb) c`
-
-If pluto isn't running then gdb will complain with:
-*`--p requires an argument`*
-
-Terminal 2 - west: log into west, start pluto and the test
-
-`./kvm sh west`
-`west# sh -x ./westinit.sh ; sh -x westrun.sh`
-
-When pluto crashes, gdb will show that and await commands. For example,
-the `bt` command will show a backtrace.
-
-TODO:
-
-- stop watchdog eventually killing pluto
-- notes for west
+`./kvm kill`
 
 ### Running a Custom Kernel
 
@@ -912,14 +886,14 @@ Two repositories are used:
 Start by checking out the two repositories (existing repositories can
 also be used, carefully):
 
-`RUTDIR=$PWD/v4_maint ; export RUTDIR`
-`git clone `[`https://github.com/libreswan/libreswan.git`](https://github.com/libreswan/libreswan.git)` -r v4_maint ${RUTDIR}`
-`git clone `[`https://github.com/libreswan/libreswan.git`](https://github.com/libreswan/libreswan.git)` testbench`
+`RUTDIR=$PWD/v4_maint ; export RUTDIR`
+`git clone `[`https://github.com/libreswan/libreswan.git`](https://github.com/libreswan/libreswan.git)` -r v4_maint ${RUTDIR}`
+`git clone `[`https://github.com/libreswan/libreswan.git`](https://github.com/libreswan/libreswan.git)` testbench`
 
 Next, configure `testbench` so that it compiles, installs, and runs
 tests from `${RUTDIR}` by setting the `$(KVM_RUTDIR)` make variable:
 
-`echo KVM_RUTDIR=$(realpath $RUTDIR)           >> testbench/Makefile.inc.local`
+`echo KVM_RUTDIR=$(realpath $RUTDIR)           >> testbench/Makefile.inc.local`
 
 (`$(KVM_SOURCEDIR)` and `$(KVM_TESTINGDIR)` default to `$(KVM_RUTDIR)`;
 you can also set \$(KVM_SOURCEDIR)</tt> and `$(KVM_TESTINGDIR)`
@@ -928,17 +902,17 @@ explicitly).
 Now, (re-)transmogrify the `testbench` so that, within the domains,
 `/source` points at `${RUT}` and `/testing` points at `${RUT}/testing`:
 
-`./testbench/kvm transmogrify`
+`./testbench/kvm transmogrify`
 
 in the command building the fedora domain look for output like:
 
-`--filesystem=target=bench,type=mount,accessmode=squash,source=/.../testbench \`
-`--filesystem=target=source,type=mount,accessmode=squash,source=${RUTDIR} \`
-`--filesystem=target=testing,type=mount,accessmode=squash,source=${RUTDIR}/testing \`
+`--filesystem=target=bench,type=mount,accessmode=squash,source=/.../testbench \`
+`--filesystem=target=source,type=mount,accessmode=squash,source=${RUTDIR} \`
+`--filesystem=target=testing,type=mount,accessmode=squash,source=${RUTDIR}/testing \`
 
 Finally install and then run a test:
 
-`./testbench/kvm install check diff $RUT/testing/pluto/basic-pluto-01`
+`./testbench/kvm install check diff $RUT/testing/pluto/basic-pluto-01`
 
 If you prefer you can run `testbench/kvm`:
 
@@ -951,38 +925,38 @@ just do not run \$RUTDIR/kvm.
 
 Again looking at v4_maint branch. Check it out:
 
-` git checkout ... -b v4_maint`
+` git checkout ... -b v4_maint`
 
 add the following to Makefile.inc.local:
 
-` KVM_PREFIX=v4`
-` KVM_FEDORA_ISO_URL = `[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Server/x86_64/iso/Fedora-Server-dvd-x86_64-35-1.2.iso`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Server/x86_64/iso/Fedora-Server-dvd-x86_64-35-1.2.iso)
+` KVM_PREFIX=v4`
+` KVM_FEDORA_ISO_URL = `[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Server/x86_64/iso/Fedora-Server-dvd-x86_64-35-1.2.iso`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Server/x86_64/iso/Fedora-Server-dvd-x86_64-35-1.2.iso)
 
 build fedora-base:
 
-` ./kvm base-fedora`
+` ./kvm base-fedora`
 
 login to the base domain:
 
-` ./kvm sh fedora-base`
+` ./kvm sh fedora-base`
 
 and edit the repos per:
 
-` /etc/yum.repos.d/fedora.repo:name=Fedora $releasever - $basearch`
-` /etc/yum.repos.d/fedora.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/os`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/os)
-` /etc/yum.repos.d/fedora.repo:name=Fedora $releasever - $basearch - Debug`
-` /etc/yum.repos.d/fedora.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/debug/tree/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/debug/tree/)
-` /etc/yum.repos.d/fedora.repo:name=Fedora $releasever - Source`
-` /etc/yum.repos.d/fedora.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/source/tree/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/source/tree/)
-` /etc/yum.repos.d/fedora-updates.repo:name=Fedora $releasever - $basearch - Updates`
-` /etc/yum.repos.d/fedora-updates.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/)
-` /etc/yum.repos.d/fedora-updates.repo:name=Fedora $releasever - $basearch - Updates - Debug`
-` /etc/yum.repos.d/fedora-updates.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/debug/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/debug/)
-` /etc/yum.repos.d/fedora-updates.repo:name=Fedora $releasever - Updates Source`
-` /etc/yum.repos.d/fedora-updates.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/source/tree/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/source/tree/)
+` /etc/yum.repos.d/fedora.repo:name=Fedora $releasever - $basearch`
+` /etc/yum.repos.d/fedora.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/os`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/os)
+` /etc/yum.repos.d/fedora.repo:name=Fedora $releasever - $basearch - Debug`
+` /etc/yum.repos.d/fedora.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/debug/tree/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/x86_64/debug/tree/)
+` /etc/yum.repos.d/fedora.repo:name=Fedora $releasever - Source`
+` /etc/yum.repos.d/fedora.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/source/tree/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/35/Everything/source/tree/)
+` /etc/yum.repos.d/fedora-updates.repo:name=Fedora $releasever - $basearch - Updates`
+` /etc/yum.repos.d/fedora-updates.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/)
+` /etc/yum.repos.d/fedora-updates.repo:name=Fedora $releasever - $basearch - Updates - Debug`
+` /etc/yum.repos.d/fedora-updates.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/debug/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/x86_64/debug/)
+` /etc/yum.repos.d/fedora-updates.repo:name=Fedora $releasever - Updates Source`
+` /etc/yum.repos.d/fedora-updates.repo:baseurl=`[`https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/source/tree/`](https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/35/Everything/source/tree/)
 
 after that:
 
-` ./kvm install check`
+` ./kvm install check`
 
 might work
