@@ -58,6 +58,7 @@ link:./Support[Support]
 ====
 * link:./Testsuite:-2017-NG[2017 NG]
 * link:./Testsuite:-Docker[Docker]
+* link:./Testsuite:-KVM:-git-bisect[KVM: git bisect]
 * link:./Testsuite:-KVM[KVM]
 * link:./Testsuite:-Namespace-Magic[Namespace Magic]
 * link:./Testsuite:-Namespace[Namespace]
