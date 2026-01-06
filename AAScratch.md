@@ -4,7 +4,7 @@ where is it.
 
 - [XFRM pCPU](./Internals:-XFRM-pCPU)
 - [XFRMi Development Notes 2018-2019](./Internals:-XFRM-Interface-Development-Notes)
-- [Namespace Magic, 2019](./Testsuite:-Namespace-Magic)
+- [Namespace Magic, 2019](./Testing:-Namespace-Magic)
 - [IKEv2 State names proposal 2016 - 2019](./Internals:-IKEv2-Child-SA)
 - [Cloud Opportunistic Encryption(OE)](./Internals:-Cloud-OE-ideas)
 - [Linux Kernel Support related to libreswan](./Internals:-Libreswan-xfrm-kernel-support)

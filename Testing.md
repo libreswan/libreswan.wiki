@@ -18,7 +18,7 @@ To run tests locally, read on.
 The libreswan tests, in testing/pluto, can be run using several
 different mechanisms:
 
-|Framework|[KVM](./Testsuite:-KVM)|[Namespaces](./Testsuite:-Namespaces)|[Docker](./Testsuite:-Docker)|
+|Framework|[KVM](./Testing:-KVM)|[Namespaces](./Testing:-Namespaces)|[Docker](./Testing:-Docker)|
 |-|-|-|-|
 |Speed|slower|fast||
 |Host OS|Fedora, Debian|Linux|Linux|

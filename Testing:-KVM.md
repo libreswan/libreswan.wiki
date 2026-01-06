@@ -10,8 +10,7 @@ To access files on the host file system:
 - Other guests (Alpine, Debian, FreeBSD, NetBSD, OpenBSD) use NFS via
   the NAT interface
 
-For an overview of the network and testing see
-[Testsuite](./Testsuite)
+For an overview of the network see [Topology](./Testing:-Topology).
 
 ## Preparing the host machine
 
