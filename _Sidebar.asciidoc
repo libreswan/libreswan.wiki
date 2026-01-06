@@ -53,18 +53,18 @@ link:./Support[Support]
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
 
-.link:./Testsuite[Testsuite]
+.link:./Testing[Testing]
 [%collapsible]
 ====
-* link:./Testsuite:-2017-NG[2017 NG]
-* link:./Testsuite:-Docker[Docker]
-* link:./Testsuite:-KVM[KVM]
-* link:./Testsuite:-KVM:-Debugging-Pluto[KVM: Debugging Pluto]
-* link:./Testsuite:-KVM:-git-bisect[KVM: git bisect]
-* link:./Testsuite:-Namespace[Namespace]
-* link:./Testsuite:-Namespace-Magic[Namespace Magic]
-* link:./Testsuite:-Network-Topology[Network Topology]
-* link:./Testsuite:-Performance[Performance]
+* link:./Testing:-2017-NG[2017 NG]
+* link:./Testing:-Docker[Docker]
+* link:./Testing:-KVM[KVM]
+* link:./Testing:-KVM:-Debugging-Pluto[KVM: Debugging Pluto]
+* link:./Testing:-KVM:-git-bisect[KVM: git bisect]
+* link:./Testing:-Namespace[Namespace]
+* link:./Testing:-Namespace-Magic[Namespace Magic]
+* link:./Testing:-Performance[Performance]
+* link:./Testing:-Topology[Topology]
 ====
 
 .Internals
