@@ -1,20 +1,3 @@
-# Introduction
-
-The Libreswan Project invites students to work on the libreswan code
-base. It offers to mentor the students. Please contact Sahana Prasad or
-Paul Wouters if you are a student or school that is interested. For
-ideas of items to work on, please see [GSoC](./GSoC).
-
-Below is a list of student projects. If you are interested in
-participating as a student, please contact us.
-
-# Current Projects
-
-- No projects in progress right now, contact team@libreswan.org if you
-  are interested in doing a project.
-
-# Completed Projects
-
 ## Extend RFC 7427 Signature Authentication support to IKEv2 with EDDSA
 
 - Student: Rishabh Kumar - sponsored by Google Summer of Code 2021

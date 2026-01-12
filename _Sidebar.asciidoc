@@ -11,7 +11,7 @@ link:./IRC[IRC]
 .link:./Google-Summer-of-Code[Google Summer of Code]
 [%collapsible]
 ====
-* link:./Google-Summer-of-Code:-Past-Projects[Past Projects]
+* link:./Google-Summer-of-Code:-Completed-Projects[Completed Projects]
 ====
 
 link:./History[History]
