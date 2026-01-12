@@ -1,6 +1,6 @@
 SECTIONS += FAQ
 SECTIONS += IRC
-SECTIONS += Google-Summer-of-Code-2026
+SECTIONS += Google-Summer-of-Code-2026-Project-Ideas
 SECTIONS += Completed-Projects
 SECTIONS += History
 SECTIONS += Support

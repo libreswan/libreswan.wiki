@@ -8,7 +8,7 @@
 
 link:./IRC[IRC]
 
-link:./Google-Summer-of-Code-2026[Google Summer of Code 2026]
+link:./Google-Summer-of-Code-2026-Project-Ideas[Google Summer of Code 2026 Project Ideas]
 
 .link:./Completed-Projects[Completed Projects]
 [%collapsible]
