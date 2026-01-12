@@ -1,49 +1,65 @@
 ## Current Network Topology
 
-- the "linux" domains EAST, WEST, ROAD, NORTH, NIC run a stable Fedora release domains
+### Network:
 
-- EAST, WEST, ROAD, NORTH access host using 9p fs
+Each machine is assigned a number: EAST: 23; WEST: 45; RISE: 12; SET: 15; NORTH: 33; NIC: 254; ROAD: 209
 
-  Attempts to switch to virtio have so far failed.
+The test framework tries to use the benchmarking network 198.18.0.0/15 divided into:
 
-- E, W, RISE, SET access host using NAT+NFS on if0 or 9p fs
+- 198.19.0.0/16 is assigned to swandefault and handed out using DHCP
 
-  Can these switch to 9p fs eliminating need for if0(swandefault)?
+- 198.18.0.0/16 is available for internal networks
 
-  Can't re-order E, W interfaces to align with EAST, WEST during
-  transmogrify as that complicates (breaks?) NFS
+- 198.18.N.N/24 is used for ipsec interfaces
 
-- The BSD domains use NFS, via an extra interface, to access the host.
+Unfortunately it also uses several assigned address ranges (see below) which needs to be fixed.  The suggestion is to use:
+
+- 198.19.128.0/15 for DHCP - that's 32k addresses
+- 198.19.N.N/24 for ipsec interfaces
+- 198.18.N.254 for "private networks" found behind NORTH, EAST, WEST
+
+See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc6890):
+- [IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737) reserves 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24  (TEST-NET-3)
+- [IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849) reserves 2001:DB8::/32
+- [Benchmarking Methodology for Network Interconnect Devices](https://www.rfc-editor.org/rfc/rfc2544) reserves 198.18.0.0/15.
+
+### File access:
+
+- the Linux domains use 9p
+
+- the BSD domains use NFS to access the HOST via an extra bonus interface
+
+### The Diagram
 
 ```
  LEFT                                                              RIGHT
 
- 192.0.3.0/24 -------------------------------------+-- 2001:db8:0:3::/64             (198.18.33)
+ 192.0.3.0/24 -------------------------------------+-- 2001:db8:0:3::/64             owned by elevatedcomputing.com? -> (198.18.33)
                                                    |
                                            2001:db8:0:3::254
                                               192.0.3.254
                                                  (eth0)
-                  ROAD                           NORTH
-                 (eth0)                          (eth1)
+                  ROAD                           NORTH---[(eth2)198.19/16]
+                 (eth0)---[(eth1)198.19/16]      (eth1)
               192.1.3.209                     192.1.3.33
            2001:db8:1:3::209             2001:db8:1:3::33
                    |                               |
- 192.1.3.0/24 -----+----------------+--------------+-- 2001:db8:1:3::/64             (198.18.3)
+ 192.1.3.0/24 -----+----------------+--------------+-- 2001:db8:1:3::/64             owned by raytheon.com -> (198.18.3)
                                     |
                             2001:db8:1:3::254
                                192.1.3.254
                                   (eth2)
-                                   NIC---(eth0)198.19/24
+                                   NIC---(eth0)198.19/16
                                   (eth1)
                              192.1.2.254
                             2001:db8:1:2::254
                                     |
- 192.1.2.0/24 -----------------+----+----------------------+----- 2001:db8:1:2::/64  (198.18.2)
+ 192.1.2.0/24 -----------------+----+----------------------+----- 2001:db8:1:2::/64  owned by raytheon.com -> (198.18.2)
                                |                           |
                                |                   2001:db8:1:2::23
                                |                      192.1.2.23
                                |                         (eth1)
-                               |  198.18.23.23/24(ipsec)--EAST--198.19/24(eth2?)
+                               |  198.18.23.23/24(ipsec)--EAST--[(eth2)198.19/16]
                                |                         (eth0)
                                |                        192.0.2.254
                                |                   2001:db8:0:2::254
@@ -52,13 +68,13 @@
                        2001:db8:1:2::45                    |
                             192.1.2.45                     |
                              (eth1)                        |
-      192.18.45.45/24(ipsec)--WEST--(eth2)198.19/23        |
+      192.18.45.45/24(ipsec)--WEST--[(eth2)198.19/16]      |
                              (eth0)                        |
                             192.0.1.254                    |
                        2001:db8:0:1::254                   |
                                |                           |
                                |                       TEST-NET-1
-                               |       192.0.2.0/24 -------+---+-- 2001:db8:0:2::/64   (198.18.23)
+                               |       192.0.2.0/24 -------+---+-- 2001:db8:0:2::/64   TEST-NET-1 -> (198.18.23)
                                |                               |
                                |                     2001:db8:0:2::12/64
                                |                        192.0.2.12/24
@@ -68,7 +84,7 @@
                                |                       2001:db8:1::12/64
                                |                         198.18.1.12/24
                                |                               |
- 192.0.1.0/24 -----------------+-+---- 2001:db8:0:1::/64       |                       (198.18.45)
+ 192.0.1.0/24 -----------------+-+---- 2001:db8:0:1::/64       |                       owned by elevatedcomputing.com -> (198.18.45)
                                  |                             |
                         001:db8:0:1::15/64                     |
                             192.0.1.15/24                      |
@@ -78,46 +94,8 @@
                          2001:db8:1::15/64                     |
                          198.18.1.15/24                        |
                                  |                             |
- 198.18.1.0/24 ------------------+-----------------------------+----- 2001:db8:1::/64
+ 198.18.1.0/24 ------------------+-----------------------------+----- 2001:db8:1::/64  (test network)
 ```
-
-## Problems with the existing Network
-
-The current network has a number of limitations. This section
-identifies those problems and proposes changes to address them:
-
-
-- public networks are being used:
-
-  192.0.1.0/24 is owned by elevatedcomputing.com
-
-  192.1.2.0/24 is owned by raytheon.com
-
-  192.1.3.0/24 is owned by raytheon.com
-
-- using public interfaces means that they can't be used in
-  documentation
-
-see Ref <https://www.rfc-editor.org/rfc/rfc5737>
-<https://www.rfc-editor.org/rfc/rfc3849>
-<https://www.rfc-editor.org/rfc/rfc6890>
-
-The suggestion is:
-
-- use the benchmarking network 198.18.0.0/15
-
-  aka 198.18.0.0 - 198.19.255.255
-
-- reserve 198.19/16 for the gateway (done)
-
-- reserve a number N for each machine / network:
-
-  EAST: 23; WEST: 45; RISE: 12; SET: 15; NORTH: 33; NIC: 254; ROAD:
-  209
-
-- use 198.18.2N.N/24 for IPsec Interfaces?
-
-- use 192.18.1N.1N/24 for RISE and SET
 
 ## Additional old diagrams
 
