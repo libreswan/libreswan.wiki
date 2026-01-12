@@ -15,8 +15,7 @@ The test framework tries to use the benchmarking network 198.18.0.0/15 divided i
 Unfortunately it also uses several assigned address ranges (see below) which needs to be fixed.  The suggestion is to use:
 
 - 198.19.128.0/15 for DHCP - that's 32k addresses
-- 198.19.N.N/24 for ipsec interfaces
-- 198.18.N.254 for "private networks" found behind NORTH, EAST, WEST
+- 198.19.N.254/24 for "private networks" found behind NORTH, EAST, WEST
 
 See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc6890):
 - [IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737) reserves 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24  (TEST-NET-3)
@@ -34,7 +33,8 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
 ```
  LEFT                                                              RIGHT
 
- 192.0.3.0/24 -------------------------------------+-- 2001:db8:0:3::/64             owned by elevatedcomputing.com? -> (198.18.33)
+ 192.0.3.0/24 -------------------------------------+-- 2001:db8:0:3::/64             elevatedcomputing.com?
+                                                   |                                 -> (198.19.33)
                                                    |
                                            2001:db8:0:3::254
                                               192.0.3.254
@@ -44,7 +44,8 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
               192.1.3.209                     192.1.3.33
            2001:db8:1:3::209             2001:db8:1:3::33
                    |                               |
- 192.1.3.0/24 -----+----------------+--------------+-- 2001:db8:1:3::/64             owned by raytheon.com -> (198.18.3)
+ 192.1.3.0/24 -----+----------------+--------------+-- 2001:db8:1:3::/64             raytheon.com
+                                    |                                                -> (198.18.3)
                                     |
                             2001:db8:1:3::254
                                192.1.3.254
@@ -54,7 +55,8 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
                              192.1.2.254
                             2001:db8:1:2::254
                                     |
- 192.1.2.0/24 -----------------+----+----------------------+----- 2001:db8:1:2::/64  owned by raytheon.com -> (198.18.2)
+ 192.1.2.0/24 -----------------+----+----------------------+----- 2001:db8:1:2::/64  raytheon.com
+                               |                           |                         -> (198.18.2)
                                |                           |
                                |                   2001:db8:1:2::23
                                |                      192.1.2.23
@@ -68,13 +70,13 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
                        2001:db8:1:2::45                    |
                             192.1.2.45                     |
                              (eth1)                        |
-      192.18.45.45/24(ipsec)--WEST--[(eth2)198.19/16]      |
+      198.18.45.45/24(ipsec)--WEST--[(eth2)198.19/16]      |
                              (eth0)                        |
                             192.0.1.254                    |
                        2001:db8:0:1::254                   |
                                |                           |
-                               |                       TEST-NET-1
-                               |       192.0.2.0/24 -------+---+-- 2001:db8:0:2::/64   TEST-NET-1 -> (198.18.23)
+                               |       192.0.2.0/24 -------+---+-- 2001:db8:0:2::/64   TEST-NET-1
+                               |                               |                       -> (198.19.23)
                                |                               |
                                |                     2001:db8:0:2::12/64
                                |                        192.0.2.12/24
@@ -84,17 +86,18 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
                                |                       2001:db8:1::12/64
                                |                         198.18.1.12/24
                                |                               |
- 192.0.1.0/24 -----------------+-+---- 2001:db8:0:1::/64       |                       owned by elevatedcomputing.com -> (198.18.45)
+ 192.0.1.0/24 -----------------+-+---- 2001:db8:0:1::/64       |                       elevatedcomputing.com
+                                 |                             |                       -> (198.19.45)
                                  |                             |
                         001:db8:0:1::15/64                     |
                             192.0.1.15/24                      |
                                (eth1)                          |
-        192.18.15.15/24(ipsec)--SET--(eth2)198.19/16           |
+        198.18.15.15/24(ipsec)--SET--(eth2)198.19/16           |
                                (eth0)                          |
                          2001:db8:1::15/64                     |
                          198.18.1.15/24                        |
                                  |                             |
- 198.18.1.0/24 ------------------+-----------------------------+----- 2001:db8:1::/64  (test network)
+ 198.18.1.0/24 ------------------+-----------------------------+----- 2001:db8:1::/64  (OK)
 ```
 
 ## Additional old diagrams
