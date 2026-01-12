@@ -142,8 +142,8 @@ link:./Support[Support]
 * link:./Meetup:-2018-Toronto[2018 Toronto]
 ====
 
-link:./Google-Summer-of-Code[Google Summer of Code]
+link:./Google-Summer-of-Code-Projects[Google Summer of Code Projects]
 
-link:./Google-Summer-of-Documentation[Google Summer of Documentation]
+link:./Google-Summer-of-Documentation-Projects[Google Summer of Documentation Projects]
 
 _This Sidebar was generated using `make`._

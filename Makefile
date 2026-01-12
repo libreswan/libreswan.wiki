@@ -8,8 +8,8 @@ SECTIONS += Internals
 SECTIONS += GSoC
 SECTIONS += Security
 SECTIONS += Meetup
-SECTIONS += Google-Summer-of-Code
-SECTIONS += Google-Summer-of-Documentation
+SECTIONS += Google-Summer-of-Code-Projects
+SECTIONS += Google-Summer-of-Documentation-Projects
 
 .PHONY: default
 default: _Sidebar.asciidoc
