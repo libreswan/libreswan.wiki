@@ -1,6 +1,7 @@
 SECTIONS += FAQ
 SECTIONS += IRC
 SECTIONS += Google-Summer-of-Code
+SECTIONS += Completed-Projects
 SECTIONS += History
 SECTIONS += Support
 SECTIONS += HOWTO
