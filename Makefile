@@ -1,15 +1,14 @@
 SECTIONS += FAQ
 SECTIONS += IRC
+SECTIONS += Google-Summer-of-Code
 SECTIONS += History
 SECTIONS += Support
 SECTIONS += HOWTO
 SECTIONS += Testing
 SECTIONS += Internals
-SECTIONS += GSoC
 SECTIONS += Security
 SECTIONS += Meetup
-SECTIONS += Google-Summer-of-Code-Projects
-SECTIONS += Google-Summer-of-Documentation-Projects
+# SECTIONS += Google-Summer-of-Documentation
 
 .PHONY: default
 default: _Sidebar.asciidoc
