@@ -1,9 +1,7 @@
-## Projects for the Google Summer of Code (GSoC) 2026
+See [Completed Projects](./Completed-Projects) for a list of
+past projects completed by students (sponsored by GSoC and others).
 
-See [Completed Projects](./Google-Summer-of-Code:-Completed-Projects)
-for completed student projects (sponsored by GSoC and others).
-
-### Proposal submissions
+## Proposal submissions
 
 Submissions must comply to all GSoC rules. We strongly urge any
 interested students to read up on the previous student projects and
@@ -21,7 +19,7 @@ look at our testing/ directory. If you don't have VPN/IPsec
 experience, we are happy to give you a client configuration to gain
 experience using libreswan to a real VPN server.
 
-### Google Summer of Code Ideas Page
+## Google Summer of Code Ideas Page
 
 While IKE and IPsec have been around for almost 20 years, like
 SSL/TLS, the protocols are still evolving and getting new features to
@@ -44,7 +42,7 @@ and there is a [video
 recording](https://www.youtube.com/watch?v=Me_rl6N1m7c&list=PLbzoR-pLrL6pq6qCHZUuhbXsTsyz1N1c0&index=17)
 of the presentation.
 
-#### Implement varlink status reporter
+## Implement varlink status reporter
 
 **Required Skills:** C programming, writing documentation and test cases
 
@@ -54,7 +52,7 @@ of the presentation.
 
 **Difficulty** Medium
 
-**Description**
+### Description
 
 There is a demand to monitor for status changes and reconfiguration
 commands using a [varlink](https://varlink.org/) API. The varlink API
@@ -91,7 +89,7 @@ state, and not on a single connection, can be implemented as well.
 The deliverable would be a varlink enabled libreswan pluto daemon and
 a varlink enabled ipsec whack command.
 
-#### Implement static IP assignments and support for Radius / AAA backend
+## Implement static IP assignments and support for Radius / AAA backend
 
 **Required Skills:** C programming, writing documentation and test cases
 
@@ -101,7 +99,7 @@ a varlink enabled ipsec whack command.
 
 **Difficulty** Easy to Medium
 
-**Description**
+### Description
 
 Currently, the libreswan pluto IKE daemon can only use a builtin
 addresspool= range. There is demand for handing out static leases for
@@ -118,7 +116,7 @@ This solution replaces the addresspool= support entrely.
 The deliverable would be two methods for assigning static IP addresses
 in the libreswan pluto daemon to connecting clients.
 
-#### Improve the ACQUIRE to IKE policy lookup by making use of the reqid
+## Improve the ACQUIRE to IKE policy lookup by making use of the reqid
 
 **Required Skills:** C programming, RFC interpretation
 
@@ -128,7 +126,7 @@ in the libreswan pluto daemon to connecting clients.
 
 **Difficulty** Easy to Medium
 
-**Description**
+### Description
 
 IPsec policies can be installed in the kernel to be "on demand". Once
 a packet hits the IPsec subsystem, if it matches a %trap policy, the
@@ -151,7 +149,7 @@ The deliverable is a pluto daemon that sends and receives unique
 reqids from kernel messages and that uses these reqids for its
 connection matching mechanism.
 
-#### Implement Announcing Supported Authentication Methods in IKEv2
+## Implement Announcing Supported Authentication Methods in IKEv2
 
 **Required Skills:** BSD networking, C, shell scripting, RFC
 interpretation
@@ -162,7 +160,7 @@ interpretation
 
 **Difficulty** Easy
 
-**Description**
+### Description
 
 Implement the IKEv2 extension for multiple supported authentication
 modesls, see
@@ -179,7 +177,7 @@ stage of discussion at the IETF, so someone implementing this might
 find issues with the draft protocol for which they would need to
 communicate with the author of the draft to resolve.
 
-#### Extend MOBIKE support to allow it to be used as server failover mechanism
+## Extend MOBIKE support to allow it to be used as server failover mechanism
 
 **Required Skills:** BSD networking, C, shell scripting, RFC
 interpretation
@@ -190,7 +188,7 @@ interpretation
 
 **Difficulty** Hard
 
-**Description**
+### Description
 
 See [RFC 4555](https://tools.ietf.org/html/rfc4555) and
 <https://www.ietf.org/mail-archive/web/ipsec/current/msg11844.html> on
@@ -203,7 +201,7 @@ The deliverable would be a pluto daemon that can generate and respond
 to MOBIKE requests and a few test cases to show the failover
 procedure.
 
-#### Support for RFC 6290: Quick Crash Recovery
+## Support for RFC 6290: Quick Crash Recovery
 
 **Required Skills:** BSD networking, C, shell scripting, RFC
 interpretation
@@ -214,7 +212,7 @@ interpretation
 
 **Difficulty** Easy
 
-**Description**
+### Description
 
 Add support for [RFC 6290](https://tools.ietf.org/html/rfc6290).
 
@@ -234,7 +232,7 @@ early, the student is expected to start work on another small RFC.
 The deliverable is a test case that demonstrates the implemented RFC
 is working properly.
 
-#### Support for RFC 7670: Generic Raw public key support
+## Support for RFC 7670: Generic Raw public key support
 
 **Required Skills:** BSD networking, C, shell scripting, RFC
 interpretation
@@ -245,7 +243,7 @@ interpretation
 
 **Difficulty** Hard
 
-**Description**
+### Description
 
 Add support for [RFC 7670](https://tools.ietf.org/html/rfc7670).
 
@@ -254,7 +252,7 @@ for raw public keys, but it only supported RSA raw public keys. In
 constrained environments, it is useful to make use of other types of
 public keys, such as those based on Elliptic Curve Cryptography.
 
-#### Extend Libreswan's support for FreeBSD
+## Extend Libreswan's support for FreeBSD
 
 **Required Skills:** BSD networking, C, kernel coding, python, shell
 scripting
@@ -265,7 +263,7 @@ scripting
 
 **Difficulty** Medium
 
-**Description**
+### Description
 
 The goal of this project is to extend Libreswan's support for FreeBSD
 adding missing functionality and tests.
@@ -276,7 +274,7 @@ The deliverable are:
 - modifications to Libreswan adding at least two missing features
 - testsuite additions demonstrating the added features
 
-#### Re-port the libreswan code for Microsoft Windows
+## Re-port the libreswan code for Microsoft Windows
 
 **Required Skills:** Windows / PowerShell, C, python, shell scripting
 
@@ -286,7 +284,7 @@ The deliverable are:
 
 **Difficulty** Medium - Hard
 
-**Description**
+### Description
 
 Re-add the Windows IPsec stack support in libreswan using the Windows
 "native" powershell ipsec commands, such as Set-VpnServerConfiguration
@@ -298,7 +296,7 @@ commands from a libreswan Windows binary.
 The deliverable is a compile of libreswan that can be used to setup VPN
 connections that runs on Windows
 
-#### Cleanup / maintenance / code deduplication
+## Cleanup / maintenance / code deduplication
 
 **Required Skills:** Windows / PowerShell, C, python, shell scripting
 
@@ -308,7 +306,7 @@ connections that runs on Windows
 
 **Difficulty** Easy
 
-**Description**
+### Description
 
 Everyone wants features, no one wants maintenance :)
 
@@ -326,7 +324,7 @@ Similarly, a code cleanup could be started to remove KLIPS support
 The deliverable here are a number of commits that clean up various
 items in our code base
 
-#### Use of a VPNonly namespace
+## Use of a VPNonly namespace
 
 **Required Skills:** systemd, kernel name-spaces, podman/toolbox, C,
 python, shell scripting
@@ -337,7 +335,7 @@ python, shell scripting
 
 **Difficulty** Hard
 
-**Description**
+### Description
 
 A fedora or debian/ubuntu based proof of concept to run applications
 in a VPNonly namespace, which only allows those applications network
@@ -357,7 +355,7 @@ lot of knowledge on systemd and virtualization.
 The deliverable is a Linux desktop where an application such as
 firefox can be started in a vpnonly namespace.
 
-#### Integrate libreswan into OSS-Fuzz project
+## Integrate libreswan into OSS-Fuzz project
 
 **Required Skills:** C, code reading
 
@@ -367,7 +365,7 @@ firefox can be started in a vpnonly namespace.
 
 **Difficulty** Hard
 
-**Description**
+### Description
 
 [OSS-Fuzz](https://google.github.io/oss-fuzz/) is Google's project for
 fuzz testing the code of various open source projects. In order to
