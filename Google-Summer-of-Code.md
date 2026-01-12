@@ -1,7 +1,7 @@
 ## Projects for the Google Summer of Code (GSoC) 2026
 
-See [Student projects](./GSoC) for completed student projects
-(sponsored by GSoC and others).
+See [Completed Projects](./Google-Summer-of-Code:-Completed-Prjects)
+for completed student projects (sponsored by GSoC and others).
 
 ### Proposal submissions
 
