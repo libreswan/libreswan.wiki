@@ -50,8 +50,6 @@
 
 link:./GSoC-2026-Code-Project-Ideas[GSoC 2026 Code Project Ideas]
 
-link:./IRC[IRC]
-
 .link:./Completed-Projects[Completed Projects]
 [%collapsible]
 ====
@@ -68,6 +66,8 @@ link:./IRC[IRC]
 * link:./Completed-Projects:-Session-Resumption[Session Resumption]
 * link:./Completed-Projects:-TCP-encapsulation-of-IKE-and-IPsec[TCP encapsulation of IKE and IPsec]
 ====
+
+link:./IRC[IRC]
 
 link:./History[History]
 
