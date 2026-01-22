@@ -6,31 +6,6 @@
 * link:./FAQ:-Implemented-Standards[Implemented Standards]
 ====
 
-link:./IRC[IRC]
-
-link:./Google-Summer-of-Code-2026-Project-Ideas[Google Summer of Code 2026 Project Ideas]
-
-.link:./Completed-Projects[Completed Projects]
-[%collapsible]
-====
-* link:./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECC-EDDSA-support[Extend RFC 7427 Signature Authentication support to IKEv2 with ECC EDDSA support]
-* link:./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECDSA[Extend RFC 7427 Signature Authentication support to IKEv2 with ECDSA]
-* link:./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-EDDSA[Extend RFC 7427 Signature Authentication support to IKEv2 with EDDSA]
-* link:./Completed-Projects:-IKE-Intermediate-Exchange[IKE Intermediate Exchange]
-* link:./Completed-Projects:-IKEv2-Interop-testing-with-OpenBSD[IKEv2 Interop testing with OpenBSD]
-* link:./Completed-Projects:-Libreswan-Opportunistic-IPsec-using-LetsEncrypt[Libreswan Opportunistic IPsec using LetsEncrypt]
-* link:./Completed-Projects:-Managing-Interface[Managing Interface]
-* link:./Completed-Projects:-Postquantum-Preshared-Keys[Postquantum Preshared Keys]
-* link:./Completed-Projects:-RFC-5685---Redirect-Mechanism[RFC 5685   Redirect Mechanism]
-* link:./Completed-Projects:-RSA-PSS-Support-in-compliance-with-RFC-7427-and-RFC-8247[RSA PSS Support in compliance with RFC 7427 and RFC 8247]
-* link:./Completed-Projects:-Session-Resumption[Session Resumption]
-* link:./Completed-Projects:-TCP-encapsulation-of-IKE-and-IPsec[TCP encapsulation of IKE and IPsec]
-====
-
-link:./History[History]
-
-link:./Support[Support]
-
 .HOWTO
 [%collapsible]
 ====
@@ -72,6 +47,29 @@ link:./Support[Support]
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2[VPN server for remote clients using IKEv2]
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
+
+link:./GSoC-2026-Code-Project-Ideas[GSoC 2026 Code Project Ideas]
+
+link:./IRC[IRC]
+
+.link:./Completed-Projects[Completed Projects]
+[%collapsible]
+====
+* link:./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECC-EDDSA-support[Extend RFC 7427 Signature Authentication support to IKEv2 with ECC EDDSA support]
+* link:./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECDSA[Extend RFC 7427 Signature Authentication support to IKEv2 with ECDSA]
+* link:./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-EDDSA[Extend RFC 7427 Signature Authentication support to IKEv2 with EDDSA]
+* link:./Completed-Projects:-IKE-Intermediate-Exchange[IKE Intermediate Exchange]
+* link:./Completed-Projects:-IKEv2-Interop-testing-with-OpenBSD[IKEv2 Interop testing with OpenBSD]
+* link:./Completed-Projects:-Libreswan-Opportunistic-IPsec-using-LetsEncrypt[Libreswan Opportunistic IPsec using LetsEncrypt]
+* link:./Completed-Projects:-Managing-Interface[Managing Interface]
+* link:./Completed-Projects:-Postquantum-Preshared-Keys[Postquantum Preshared Keys]
+* link:./Completed-Projects:-RFC-5685---Redirect-Mechanism[RFC 5685   Redirect Mechanism]
+* link:./Completed-Projects:-RSA-PSS-Support-in-compliance-with-RFC-7427-and-RFC-8247[RSA PSS Support in compliance with RFC 7427 and RFC 8247]
+* link:./Completed-Projects:-Session-Resumption[Session Resumption]
+* link:./Completed-Projects:-TCP-encapsulation-of-IKE-and-IPsec[TCP encapsulation of IKE and IPsec]
+====
+
+link:./History[History]
 
 .link:./Testing[Testing]
 [%collapsible]
@@ -143,5 +141,7 @@ link:./Support[Support]
 * link:./Meetup:-2014-Toronto[2014 Toronto]
 * link:./Meetup:-2018-Toronto[2018 Toronto]
 ====
+
+link:./Support[Support]
 
 _This Sidebar was generated using `make`._
