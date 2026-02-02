@@ -48,6 +48,8 @@
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
 
+link:./GSoC-Submission-Guidelines[GSoC Submission Guidelines]
+
 link:./GSoC-2026-Code-Project-Ideas[GSoC 2026 Code Project Ideas]
 
 .link:./Completed-Projects[Completed Projects]
