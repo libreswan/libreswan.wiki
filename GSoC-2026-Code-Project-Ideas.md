@@ -117,7 +117,7 @@ The proposal should address each of these areas.
 
 **Required Skills:** C, UNIX programming
 
-**Preferred Skills:** Network Protocols, BSD internals, PF_KEY v2
+**Preferred Skills:** Network protocols, BSD networking, PFKEY_V2
 
 **Mentors:** Andrew Cagney
 
