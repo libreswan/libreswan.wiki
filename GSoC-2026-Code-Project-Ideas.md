@@ -33,7 +33,7 @@ _For some background on Libreswan check the [History](./History) page._
 **Required Skills:** BSD networking, C, shell scripting, RFC
 interpretation, cryptography
 
-**Libreswan Mentors:** Andrew Cagney
+**Libreswan Mentors:** Andrew Cagney, Paul Wouters
 
 **Project size:** 175 hours
 
@@ -75,7 +75,7 @@ The proposal should address each of these areas.
 **Required Skills:** BSD networking, C, kernel coding, python, shell
 scripting, cryptography, RFC interpretation
 
-**Libreswan Mentors:** Andrew Cagney
+**Libreswan Mentors:** Andrew Cagney, Paul Wouters
 
 **Project size:** 175 hours
 
