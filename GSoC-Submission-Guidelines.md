@@ -20,9 +20,21 @@ look at our [test framework](./Testing).  If you don't have VPN/IPsec
 experience, we are happy to give you a client configuration to gain
 experience using libreswan to a real VPN server.
 
-For deliverables, in addition to code and documentation changes,
-projects expect additions to the testsuite that demonstrate the new
-feature.  This includes failure modes.  In preparing a submission it's
-good to keep this in mind.
+**Recommended and Required Skills**
+
+Here's some guidance on what we mean by skills
+
+_C_: in addition to writing new code, you should have some experience understanding and modifying existing code
+
+_UNIX programming_: you should be comfortable developing software on, and targeted at, UNIX like systems (Linux, *BSD); for instance, Make, /bin/sh, the C library, text editors; experience with pthreads also helps
+
+_Network protocols_: the IKE protocol is built on IP; we're looking for familiarity with networking concepts in general, and specific protocols such as UDP (often covered by a Networking course)
+
+_Cryptographic fundamentals_: the IKE protocol relies on cryptography; we're looking for familiarity with principals such as Integrity, Security, and Authentication (often covered by an Introduction to Cryptography course)
+
+_RFC interpretation_: RFCs (Request For Comment) documents are both low-level and technically detailed; we're looking for experience understanding and implementing code using technical specification as the reference
+
+_BSD/Linux networking_: familiarity with using command line networking tools, for instance to configure network interfaces and manage routes
+
 
 Finally, good luck, and happy coding.
