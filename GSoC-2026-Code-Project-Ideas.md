@@ -1,76 +1,102 @@
-_For a list of past projects completed by students (sponsored by GSoC
-and others) see [Completed Projects](./Completed-Projects)._
+_If you're interested in past projects completed by students
+(sponsored by GSoC and others) see [Completed
+Projects](./Completed-Projects)._
 
 _For pointers what we're looking for in applications see [Submission
 Guidelines](./GSoC-Submission-Guidelines)._
 
-## Implement RFC draft [Announcing Supported Authentication Methods in IKEv2](https://tools.ietf.org/html/draft-smyslov-ipsecme-ikev2-auth-announce)
+## Add Support For Announcing Authentication Methods To Libreswan
 
 **Required Skills:** BSD networking, C, shell scripting, RFC
-interpretation
+interpretation, cryptography
 
 **Libreswan Mentors:** Andrew Cagney
 
-**Project size** 170 hours
+**Project size:** 170 hours
 
-**Difficulty** Medium
+**Difficulty:** Hard
+
+**Draft RFC:** [Announcing Supported Authentication Methods in IKEv2](https://tools.ietf.org/html/draft-smyslov-ipsecme-ikev2-auth-announce)
 
 ### Description
 
-Implement the IKEv2 extension for multiple supported authentication
-modes.
+Currently, during an IKEv2 negotiation, both peers will select the
+peer's authentication method independently.  These authentication
+methods might not be the same.  Depending on the authentication method
+support received from the peer, adjust the authentication if multiple
+are supported.  Additionally, if the authentication method uses
+certificates, filter the allowed authentication methods based on the
+algorithms used in the certificate chain.
 
-Currently, both peers will present their authentication method
-independently.  These authentication methods might not be the same.
-Depending on the received authentication method support received from
-the peer, adjust the authentication if multiple are supported.
-Additionally, if the authentication method uses certificates, filter
-the allowed authentication methods based on the algorithms used in the
-certificate chain. The internet standards draft is still in the early
-stage of discussion at the IETF, so someone implementing this might
-find issues with the draft protocol for which they would need to
-communicate with the author of the draft to resolve.
+Please note that this is an internet standards draft.  Someone
+implementing this might find issues with the draft protocol for which
+they would need to communicate with the author of the draft to
+resolve.
 
 The deliverables are:
 
-- a test demonstrating an auth neogitation between two Libreswan peers
+- addition to Libreswan's configuration (ipsec.conf), including
+  documentation (ipsec.conf.8)
 
-- (if time permits) a test demonstrating auth negotiation between an
-  alternative IKE daemon
+- modifications to negotiate the new mechanism
 
-## Implement RFC draft [Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2)](./https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention)
+- modifications to select the applicable authentication method
+
+- additions to the testsuite
+
+The proposal should address each of these areas.
+
+
+## Use all exchanged messages when computing the authentication MAC
 
 **Required Skills:** BSD networking, C, kernel coding, python, shell
-scripting
+scripting, cryptography, RFC interpretation
 
-**Libreswan Mentors**: Andrew Cagney
+**Libreswan Mentors:** Andrew Cagney
 
-**Project size** 120 hours
+**Project size:** 120 hours
 
-**Difficulty** Medium
+**Difficulty:** Medium
+
+**Draft RFC:** [Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2)](./https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention)
 
 ### Description
 
-IKEv2, when authenticating a peer, uses only two of the four messages
-that have been exchanged during the IKE negotation when computing the
-MAC that is signed.  This proposed RFC adds an extension so that an
-authenticated peer uses all four of the exchanged messages in the MAC
-calculation.
+IKEv2, when authenticating a peer, computes the MAC (message
+authentication code) using only two of the four messages that have
+been exchanged during the IKE negotation.  This proposed RFC adds an
+extension so that an authenticated peer uses all four of the exchanged
+messages in the MAC calculation.
+
+Please note that this is an internet standards draft.  Someone
+implementing this might find issues with the draft protocol for which
+they would need to communicate with the author of the draft to
+resolve.
 
 The deliverables are:
 
-- test demonstrating an exchange using the new authentication method
+- addition to Libreswan's configuration (ipsec.conf), including
+  documentation (ipsec.conf.8)
+
+- modifications to negotiate the new mechanism
+
+- modifications to (conditionally) compute the new MAC
+
+- additions to the testsuite
+
+The proposal should address each of these areas.
+
 
 ## Add HOST-TO-HOST support on BSD
 
 **Required Skills:** BSD networking, C, kernel coding, python, shell
 scripting
 
-**Libreswan Mentors**: Andrew Cagney
+**Mentors:** Andrew Cagney
 
-**Project size** 120 hours
+**Project size:** 120 hours
 
-**Difficulty** Medium
+**Difficulty:** Medium
 
 ### Description
 
@@ -82,7 +108,12 @@ Libreswan on the BSDs (FreeBSD, NetBSD, and OpenBSD).
 
 The deliverable are:
 
-- a test case demonstrating host-to-host communication on a BSD system
+- modification to the PFKEY V2 code to support host-to-host
+  connections on at least one of FreeBSD or NetBSD
 
-- (if time permits) test case demonstrating support on other BSD
-  systems
+- additions to the testsuite
+
+- (if time permits) modifications and testsuite additions for the
+  remaining BSDs.
+
+The proposal should address each of these areas.
