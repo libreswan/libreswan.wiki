@@ -35,9 +35,9 @@ interpretation, cryptography
 
 **Libreswan Mentors:** Andrew Cagney
 
-**Project size:** 170 hours
+**Project size:** 175 hours
 
-**Difficulty:** Hard
+**Difficulty:** Medium
 
 **Draft RFC:** [Announcing Supported Authentication Methods in IKEv2](https://tools.ietf.org/html/draft-smyslov-ipsecme-ikev2-auth-announce)
 
@@ -77,7 +77,7 @@ scripting, cryptography, RFC interpretation
 
 **Libreswan Mentors:** Andrew Cagney
 
-**Project size:** 120 hours
+**Project size:** 175 hours
 
 **Difficulty:** Medium
 
@@ -117,7 +117,7 @@ scripting
 
 **Mentors:** Andrew Cagney
 
-**Project size:** 120 hours
+**Project size:** 90 hours
 
 **Difficulty:** Medium
 
