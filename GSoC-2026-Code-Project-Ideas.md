@@ -1,9 +1,33 @@
-_If you're interested in past projects completed by students
-(sponsored by GSoC and others) see [Completed
-Projects](./Completed-Projects)._
+Libreswan is an
+[Internet Key Exchange](https://www.rfc-editor.org/rfc/rfc7296.html)
+(IKE) implementation for Linux, FreeBSD, NetBSD and OpenBSD.
 
-_For pointers what we're looking for in applications see [Submission
-Guidelines](./GSoC-Submission-Guidelines)._
+While the original IKE and IPsec protocols were drafted in 1998,
+the need to deal with an ever changing and increasingly hostile world,
+drives the continuous evolution of these standards.  New features, such as
+hybrid post-quantum key exchange,
+are being added; while old features, such as support for weak cryptograhic
+algorithms have been removed.
+
+The Project Ideas listed below have been selected by Libreswan's core
+developers has they provide both a technical challenge, and a way to
+participate in the Internet's evolution.
+The mentors also have a personal interest in seeing these projects through to completion.
+
+If any of these projects look interesting to you, feel
+free to contact the developers either on the [developer
+mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or
+the **\#libreswan** channel on the **LiberaChat IRC** network.  You can
+also email **gsoc@libreswan.org** with any questions you have or if you
+would like to introduce yourself.
+
+_If you're interested in past projects completed by students see
+[Completed Projects](./Completed-Projects)._
+
+_For pointers what we're looking for in applications see
+[Submission Guidelines](./GSoC-Submission-Guidelines)._
+
+_For some background on Libreswan check the [History](./History) page._
 
 ## Add Support For Announcing Authentication Methods To Libreswan
 
