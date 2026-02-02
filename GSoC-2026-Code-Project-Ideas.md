@@ -31,9 +31,9 @@ _For some background on Libreswan check the [History](./History) page._
 
 ## Add Support For Announcing Authentication Methods To Libreswan
 
-**Required Skills:** C, UNIX (Linux, BSD) systems programming
+**Required Skills:** C, UNIX (Linux, BSD)
 
-**Preferred Skills:** Cryptographic fundamentals, RFC interpretation
+**Preferred Skills:** Network protocols, Cryptographic fundamentals, RFC interpretation
 
 **Libreswan Mentors:** Andrew Cagney, Paul Wouters
 
@@ -74,9 +74,9 @@ The proposal should address each of these areas.
 
 ## Use all exchanged messages when computing the authentication MAC
 
-**Required Skills:** C, UNIX (Linux, BSD) systems programming
+**Required Skills:** C, UNIX
 
-**Preferred Skills:** Cryptographic fundamentals, RFC interpretation
+**Preferred Skills:** Network protocols, Cryptographic fundamentals, RFC interpretation
 
 **Libreswan Mentors:** Andrew Cagney, Paul Wouters
 
@@ -115,9 +115,9 @@ The proposal should address each of these areas.
 
 ## Add HOST-TO-HOST support on BSD
 
-**Required Skills:** C, UNIX (Linux, BSD) systems programming
+**Required Skills:** C, UNIX
 
-**Preferred Skills:** BSD kernel, PF_KEY v2
+**Preferred Skills:** Network Protocols, BSD internals, PF_KEY v2
 
 **Mentors:** Andrew Cagney
 
