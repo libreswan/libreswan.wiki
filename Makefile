@@ -1,6 +1,6 @@
 SECTIONS += FAQ
 SECTIONS += HOWTO
-SECTIONS += GSoC-Submission-Guidelines
+SECTIONS += GSoC-Contributor-Guidance
 SECTIONS += GSoC-2026-Code-Project-Ideas
 SECTIONS += Completed-Projects
 # SECTIONS += GSoD-Documentation-Project-Ideas

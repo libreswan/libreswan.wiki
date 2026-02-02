@@ -21,10 +21,12 @@ the **\#libreswan** channel on the **LiberaChat IRC** network.  You can
 also email **gsoc@libreswan.org** with any questions you have or if you
 would like to introduce yourself.
 
-_We encourage you to look through [past projects](./Completed-Projects) completed by students._
+_We encourage you to look through [past
+projects](./Completed-Projects) completed by students._
 
-_For pointers what we're looking for in applications see
-[Submission Guidelines](./GSoC-Submission-Guidelines)._
+_Our [Contributor Guidance](./GSoC-Contributor-Guidance) page has
+pointers on what we're looking for in a submission (and a brief
+explanation of our Skills).
 
 _For some background on Libreswan check the [History](./History) page._
 
