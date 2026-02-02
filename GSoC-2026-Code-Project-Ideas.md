@@ -10,8 +10,8 @@ are being added; while old features, such as support for weak cryptograhic
 algorithms have been removed.
 
 The Project Ideas listed below have been selected by Libreswan's core
-developers has they provide both a technical challenge, and a way to
-participate in the Internet's evolution.
+developers with this evolution in mind.  They provide both a technical challenge,
+and a way toparticipate in The Internet's development.
 The mentors also have a personal interest in seeing these projects through to completion.
 
 If any of these projects look interesting to you, feel
