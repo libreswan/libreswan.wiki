@@ -26,7 +26,7 @@ projects](./Completed-Projects) completed by students._
 
 _Our [Contributor Guidance](./GSoC-Contributor-Guidance) page has
 pointers on what we're looking for in a submission (and a brief
-explanation of our Skills).
+explanation of our Skills)._
 
 _For some background on Libreswan check the [History](./History) page._
 
