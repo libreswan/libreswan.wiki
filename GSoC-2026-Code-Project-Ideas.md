@@ -14,22 +14,24 @@ developers with this evolution in mind.  They provide both a technical challenge
 and a way to participate in The Internet's development.
 The mentors also have a personal interest in seeing these projects through to completion.
 
-If any of these projects look interesting to you, feel
-free to contact the developers either on the [developer
+If you have any questions on a project,
+please feel free to contact us; either on the [developer
 mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or
 the **\#libreswan** channel on the **LiberaChat IRC** network.  You can
-also email **gsoc@libreswan.org** with any questions you have or if you
-would like to introduce yourself.
+also email **gsoc@libreswan.org** which is not public.
 
-_We encourage you to look through [past
+_If you haven't already, we encourage you to look through [past
 projects](./Completed-Projects) completed by students._
 
-_Our [Contributor Guidance](./GSoC-Contributor-Guidance) page has
-pointers on what we're looking for in a submission (and a brief
-explanation of our Skills)._
+Once you've found a project that seems interesting, then please see our
+[Contributor Guidance](./GSoC-Contributor-Guidance) for next steps.
 
-_For some background on Libreswan check the [History](./History) page._
+It isn't a requirement at you pick one of the ideas below - we also welcome new ideas.
+For instance, additional draft RFCs that could form the basis of a project are found
+[here](https://datatracker.ietf.org/wg/ipsecme/documents/))!  See above for how to
+contact us with your idea.
 
+_For some background on Libreswan see the [History](./History) page._
 
 ## Add Support For Announcing Authentication Methods To Libreswan
 
