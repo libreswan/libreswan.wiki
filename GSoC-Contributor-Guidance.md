@@ -8,6 +8,7 @@ Here are our suggested next steps for submitting a proposal:
 - send us an e-mail at **gsoc at libreswan.org** (it's not public)
 
   Let us know who you are and the project that has caught your eye.
+
   If you have questions, please feel free to ask.
 
   We can also be contacted on the [developer mailing
@@ -32,14 +33,14 @@ Here are our suggested next steps for submitting a proposal:
 
   You could even look through the bug database (it's on github)
 
-- read up on the Preferred Skills
+- review the Preferred Skills
 
   The Prefered Skills list is a good starting point for further
   reading.
 
 - prepare your submission
 
-  Please address the required an prefered skills.
+  Please address the required an preferred skills.
 
   Please include a weekly schedule with clear milestones and
   deliverables.
