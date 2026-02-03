@@ -3,21 +3,58 @@ Submissions must comply to all GSoC rules.
 We strongly urge you to read up on the [previous student
 projects](./Completed-Projects).
 
+Here are our suggested next steps for submitting a proposal:
+
+- send us an e-mail at **gsoc at libreswan.org** (it's not public)
+
+  Let us know who you are and the project that has caught your eye.
+  If you have questions, please feel free to ask.
+
+  We can also be contacted on the [developer mailing
+  list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or the
+  **\#libreswan** channel on the **LiberaChat IRC** network.
+
+- see if you can get Libreswan working on your machine
+
+  Most Linux distros, and FreeBSD, provide a libreswan package.  On
+  NetBSD see wip/libreswan-5.  On OpenBSD you'll need to build from
+  source.
+
+  If you don't have VPN/IPsec experience, we are happy to give you a
+  client configuration to gain experience using libreswan to a real
+  VPN server.
+
+- have a look at the [code
+  base](https://github.com/libreswan/libreswan) and [test
+  framework](./Testing).
+
+  Create a github account, clone the project, and try building.
+
+  You could even look through the bug database (it's on github)
+
+- read up on the Preferred Skills
+
+  The Prefered Skills list is a good starting point for further
+  reading.
+
+- prepare your submission
+
+  Please address the required an prefered skills.
+
+  Please include a weekly schedule with clear milestones and
+  deliverables.
+
 Submissions that tend to be accepted and successful are those that
 show from the start that the student is putting in the time to
-understand the concepts.  You don't have to be an expert already, and
-you can contact us at gsoc at libreswan dot org for questions.
+understand the concepts (you don't have to be an expert already).
 Mentors like to see students that have put in some work to understand
 and try things.  It is the only reliable metric we have for new people
 to indicate how serious they are to take on a project for the summer.
 If implementing an RFC, read the RFC and ask us any questions you
-have.  Have a look at the [code
-base](https://github.com/libreswan/libreswan) structure in general,
-look at our [test framework](./Testing).  If you don't have VPN/IPsec
-experience, we are happy to give you a client configuration to gain
-experience using libreswan to a real VPN server.
+have.
 
-### Understanding the Project Ideas
+
+### Glossary
 
 #### What do we mean by Difficulty?
 
@@ -55,8 +92,8 @@ a broad understanding of the technical area, they are looking for you
 to flesh out the details, come up with working and tested code, and
 provide recommended next steps.
 
-Since a successful project may identify needed changes to Libreswan
-(pluto), merging may not be straight forward.
+Since a successful project may identify additional changes to
+Libreswan (pluto), merging may not be straight forward.
 
 For instance, before merging the [Session
 Resumption](./Completed-Projects:-Session-Resumption) project we
@@ -86,14 +123,18 @@ is useful
 
 ##### Recommended Skills
 
+We're looking for some familarity.  More importantly we're looking for
+a willingness to learn.
+
 _Network protocols_: the IKE protocol is built on IP; we're looking
 for familiarity with networking concepts in general, and specific
 protocols such as UDP (often covered by a Networking course)
 
 _Cryptographic fundamentals_: the IKE protocol relies on cryptography;
-we're looking for familiarity with principals such as Integrity,
-Security, and Authentication (often covered by an Introduction to
-Cryptography course).  Libreswan uses the NSS library from Mozilla.
+we're looking for familiarity with basic concepts such as Integrity,
+Security, and Authentication (if you've completed an _Introduction to
+Cryptography_ course then you're more than qualified).  Libreswan uses
+the NSS library from Mozilla.
 
 _RFC interpretation_: RFCs (Request For Comment) documents are both
 low-level and technically detailed; we're looking for experience
