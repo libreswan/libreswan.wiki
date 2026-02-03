@@ -29,10 +29,6 @@ welcome new ideas.  For instance, additional draft RFCs that could
 form the basis of a project can be found
 [here](https://datatracker.ietf.org/wg/ipsecme/documents/))!
 
-_If you haven't already, we encourage you to look through [past
-projects](./Completed-Projects) completed by students._
-
-
 ## Add Support For Announcing Authentication Methods To Libreswan
 
 **Required Skills:** C, UNIX programming
@@ -148,3 +144,56 @@ The deliverable are:
   remaining BSDs.
 
 The proposal should address each of these areas.
+
+
+## Improve the ACQUIRE to IKE policy lookup by making use of the `policy.index`
+
+**Required Skills:** C, UNIX programming
+
+**Preferred Skills:** Network protocols, Linux networking, XFRM
+
+**Mentors:** Andrew Cagney, Paul Wouters, Tuomo Soini
+
+**Project size** 175 hours
+
+**Difficulty** Medium
+
+### Description
+
+IPsec policies can be installed in the kernel to be "on demand".  When
+a packet hits the IPsec subsystem and it matches an "on demand"
+policy, the user-land IKE daemon is notified by the kernel so it can
+initiate an IKE connection to the target destination.  The
+notification, which is called an `acquire`, contains the protocol, and
+source and destination addresses.
+
+The `acquire` notification contains an additional field called
+`policy.index`.  Currently, when an "on demand" policy is installed in
+the kernel, this field is set to `0`.  This means that when the IKE
+daemon receives an `acquire` from the kernel, it has to do its own
+source/dest based lookup to determine which connection should be
+initiated.  The goal of this project is to change this by assigning a
+unique `policy.index` number to each connection with an "on demand"
+policy, and install that in the kernel.
+
+One complication is with connections that are part of an
+(opportunistic) group.  As part of handling the `acquire` these
+connections clone themselves into new connections.  Since these clones
+cannot share the `policy.index` these policies need to be modified
+before being resend to the kernel.
+
+The deliverables are:
+
+- modify the XFRM code to specify a unique policy.index in the kernel,
+  and use the policy.index value when looking for connections
+
+  the `reqid` may be a useful unique value
+
+- modify commands to display this unique value
+
+  and as needed, update the test-suite
+
+- produce a test result with the change showing no regressions
+
+  Since the change is under the hood, and affects all Linux tests,
+  specific test cases may not be needed.
