@@ -17,27 +17,96 @@ look at our [test framework](./Testing).  If you don't have VPN/IPsec
 experience, we are happy to give you a client configuration to gain
 experience using libreswan to a real VPN server.
 
+### Understanding the Project Ideas
+
+#### What do we mean by Difficulty?
+
+##### Easy (90 hours)
+
+There's a narrow skill set, and the project is relatively self
+contained.
+
+For instance, a project modifying the build system, has no expectation
+that you come up-to-speed with the internals of Libreswan.
+
+Except for Proof-Of-Concepts, we don't anticipate problems when
+merging the completed project into mainline.
+
+##### Medium (175 hours)
+
+The project is technical.
+
+We assume time will be spent coming up to speed both with Libreswan's
+code and, where needed, concepts from Recommended Skills list.  For
+the most part, the work should be able to leverage existing code (and
+not involve major internal changes).  Since the mentors have a good
+grasp of the work involved, they can provide plenty of guidance.
+
+Except for Proof-Of-Concepts, we don't anticipate significant problems
+when merging the completed project into mainline.
+
+##### Hard (350 hours)
+
+The project is technically challenging.
+
+The work will involve research, design, and significant changes to
+Libreswan (and potentially, other libraries).  While the mentors have
+a broad understanding of the technical area, they are looking for you
+to flesh out the details, come up with working and tested code, and
+provide recommended next steps.
+
+Since a successful project may identify needed changes to Libreswan
+(pluto), merging may not be straight forward.
+
+For instance, before merging the [Session
+Resumption](./Completed-Projects:-Session-Resumption) project we
+changed the way Libreswan (pluto) implements an exchange, and before
+merging [Extend RFC-7427 Signature Authentication support to IKEv2
+with
+EDDSA](./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-EDDSA)
+we changed the way Signature Message Authentication Code (MAC) is
+computed.
+
+
 #### What do we mean by Skills?
 
-Each project lists both required and recommended skills.  If you're wondering what we mean, see below.
+Each project lists both required and recommended skills.  If you're
+wondering what we mean, see below.
 
 ##### Required Skills
 
-_C_: in addition to writing new code, you should have some experience understanding and modifying existing code
+_C_: in addition to writing new code, we're looking for experience
+understanding and modifying existing code
 
-_UNIX programming_: you should have some experience with developing software on, and targeted at, UNIX like systems (Linux, *BSD); for instance, any of Make, /bin/sh, the C library, text editors, git, pthreads
+_UNIX programming_: we're looking for experience with developing
+software on, and targeted at, UNIX like systems (Linux, *BSD); some of
+the tools we use are Make, /bin/sh, the C library, text editors, git,
+pthreads, libevent, libnss (mozilla), so any familiarity in these areas
+is useful
 
 ##### Recommended Skills
 
-_Network protocols_: the IKE protocol is built on IP; we're looking for familiarity with networking concepts in general, and specific protocols such as UDP (often covered by a Networking course)
+_Network protocols_: the IKE protocol is built on IP; we're looking
+for familiarity with networking concepts in general, and specific
+protocols such as UDP (often covered by a Networking course)
 
-_Cryptographic fundamentals_: the IKE protocol relies on cryptography; we're looking for familiarity with principals such as Integrity, Security, and Authentication (often covered by an Introduction to Cryptography course)
+_Cryptographic fundamentals_: the IKE protocol relies on cryptography;
+we're looking for familiarity with principals such as Integrity,
+Security, and Authentication (often covered by an Introduction to
+Cryptography course).  Libreswan uses the NSS library from Mozilla.
 
-_RFC interpretation_: RFCs (Request For Comment) documents are both low-level and technically detailed; we're looking for experience understanding and implementing code using technical specification as the reference
+_RFC interpretation_: RFCs (Request For Comment) documents are both
+low-level and technically detailed; we're looking for experience
+understanding and implementing code using technical specification as
+the reference
 
-_BSD networking_, _Linux networking_: familiarity with using command line networking tools, for instance to configure network interfaces and manage routes
+_BSD networking_, _Linux networking_: familiarity with using command
+line networking tools, for instance to configure network interfaces
+and manage routes
 
-_PFKEY_V2_: this is the kernel interface that Libreswan uses on BSD; FreeBSD, NetBSD, and OpenBSD all have their differences which is why we suggest focusing on one of the BSDs initially
+_PFKEY_V2_: this is the kernel interface that Libreswan uses on BSD;
+FreeBSD, NetBSD, and OpenBSD all have their differences which is why
+we suggest focusing on one of the BSDs initially
 
 _XFRM_: this is the kernel interface that Libreswan uses on Linux
 

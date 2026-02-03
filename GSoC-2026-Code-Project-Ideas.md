@@ -1,37 +1,37 @@
-Libreswan is an
-[Internet Key Exchange](https://www.rfc-editor.org/rfc/rfc7296.html)
-(IKE) implementation for Linux, FreeBSD, NetBSD and OpenBSD.
+[Libreswan](http://github.com/libreswan) is an [Internet Key
+Exchange](https://www.rfc-editor.org/rfc/rfc7296.html) (IKE)
+implementation that runs on Linux, FreeBSD, NetBSD and OpenBSD.
 
-While the original IKE and IPsec protocols were drafted in 1998,
-the need to deal with an ever changing and increasingly hostile world,
-drives the continuous evolution of these standards.  New features, such as
-hybrid post-quantum key exchange,
-are being added; while old features, such as support for weak cryptographic
-algorithms have been removed.
+While the original IKE and IPsec protocols were drafted in 1998, the
+need to deal with an ever changing and increasingly hostile world,
+drives the continuous evolution of these standards.  New features,
+such as hybrid post-quantum key exchange, are being added; while old
+features, such as support for weak cryptographic algorithms are been
+removed.  For more background on Libreswan see the [History
+Page](./History).
 
 The Project Ideas listed below have been selected by Libreswan's core
-developers with this evolution in mind.  They provide both a technical challenge,
-and a way to participate in The Internet's development.
-The mentors also have a personal interest in seeing these projects through to completion.
+developers with this evolution in mind.  They provide both a technical
+challenge, and a way to participate in The Internet's development.
+The mentors also have a personal interest in seeing these projects
+through to completion.
 
-If you have any questions on a project,
-please feel free to contact us; either on the [developer
-mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or
-the **\#libreswan** channel on the **LiberaChat IRC** network.  You can
-also email **gsoc@libreswan.org** which is not public.
+If you see a project that looks interesting then see the [Contributor
+Guidance](./GSoC-Contributor-Guidance) for next steps.  If you just
+have questions, then please feel free to contact us; either on the
+[developer mailing
+list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or the
+**\#libreswan** channel on the **LiberaChat IRC** network.  You can
+also email **gsoc at libreswan.org** which is not public.
+
+It isn't a requirement at you pick one of the ideas below - we also
+welcome new ideas.  For instance, additional draft RFCs that could
+form the basis of a project can be found
+[here](https://datatracker.ietf.org/wg/ipsecme/documents/))!
 
 _If you haven't already, we encourage you to look through [past
 projects](./Completed-Projects) completed by students._
 
-Once you've found a project that seems interesting, then please see our
-[Contributor Guidance](./GSoC-Contributor-Guidance) for next steps.
-
-It isn't a requirement at you pick one of the ideas below - we also welcome new ideas.
-For instance, additional draft RFCs that could form the basis of a project are found
-[here](https://datatracker.ietf.org/wg/ipsecme/documents/))!  See above for how to
-contact us with your idea.
-
-_For some background on Libreswan see the [History](./History) page._
 
 ## Add Support For Announcing Authentication Methods To Libreswan
 
@@ -71,7 +71,7 @@ The deliverables are:
 
 - modifications to select the applicable authentication method
 
-- additions to the testsuite
+- additions to the test-suite
 
 The proposal should address each of these areas.
 
@@ -112,7 +112,7 @@ The deliverables are:
 
 - modifications to (conditionally) compute the new MAC
 
-- additions to the testsuite
+- additions to the test-suite
 
 The proposal should address each of these areas.
 
@@ -142,9 +142,9 @@ The deliverable are:
 - modification to the PFKEY V2 code to support host-to-host
   connections on at least one of FreeBSD or NetBSD
 
-- additions to the testsuite
+- additions to the test-suite
 
-- (if time permits) modifications and testsuite additions for the
+- (if time permits) modifications and test-suite additions for the
   remaining BSDs.
 
 The proposal should address each of these areas.
