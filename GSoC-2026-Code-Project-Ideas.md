@@ -6,12 +6,12 @@ While the original IKE and IPsec protocols were drafted in 1998,
 the need to deal with an ever changing and increasingly hostile world,
 drives the continuous evolution of these standards.  New features, such as
 hybrid post-quantum key exchange,
-are being added; while old features, such as support for weak cryptograhic
+are being added; while old features, such as support for weak cryptographic
 algorithms have been removed.
 
 The Project Ideas listed below have been selected by Libreswan's core
 developers with this evolution in mind.  They provide both a technical challenge,
-and a way toparticipate in The Internet's development.
+and a way to participate in The Internet's development.
 The mentors also have a personal interest in seeing these projects through to completion.
 
 If any of these projects look interesting to you, feel
@@ -92,7 +92,7 @@ The proposal should address each of these areas.
 
 IKEv2, when authenticating a peer, computes the MAC (message
 authentication code) using only two of the four messages that have
-been exchanged during the IKE negotation.  This proposed RFC adds an
+been exchanged during the IKE negotiation.  This proposed RFC adds an
 extension so that an authenticated peer uses all four of the exchanged
 messages in the MAC calculation.
 
