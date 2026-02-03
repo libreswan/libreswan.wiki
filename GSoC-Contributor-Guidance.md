@@ -1,10 +1,7 @@
-Submissions must comply to all GSoC rules.  We strongly urge any
-interested students to read up on the [previous student
-projects](./Completed-Projects) and the [project
-ideas](./GSoC-2026-Project-Ideas).  In addition we welcome new ideas
-too (it is not required to pick one of these ideas) (for instance,
-other draft RFCs can be found
-[here](https://datatracker.ietf.org/wg/ipsecme/documents/))!
+Submissions must comply to all GSoC rules.
+
+We strongly urge you to read up on the [previous student
+projects](./Completed-Projects).
 
 Submissions that tend to be accepted and successful are those that
 show from the start that the student is putting in the time to
