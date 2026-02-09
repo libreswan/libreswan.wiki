@@ -113,44 +113,58 @@ wondering what we mean, see below.
 
 ##### Required Skills
 
-_C_: in addition to writing new code, we're looking for experience
-understanding and modifying existing code
+###### C
 
-_UNIX programming_: we're looking for experience with developing
-software on, and targeted at, UNIX like systems (Linux, *BSD); some of
-the tools we use are Make, /bin/sh, the C library, text editors, git,
-pthreads, libevent, libnss (mozilla), so any familiarity in these areas
-is useful
+In addition to writing new code, we're looking for experience
+understanding and modifying existing code.
+
+###### UNIX programming
+
+We're looking for experience with developing software on, and targeted
+at, UNIX like systems (Linux, *BSD); some of the tools we use are
+Make, /bin/sh, the C library, text editors, git, pthreads, libevent,
+libnss (mozilla), so any familiarity in these areas is useful.
 
 ##### Recommended Skills
 
 We're looking for some familarity.  More importantly we're looking for
 a willingness to learn.
 
-_Network protocols_: the IKE protocol is built on IP; we're looking
-for familiarity with networking concepts in general, and specific
-protocols such as UDP (often covered by a Networking course)
+###### Network protocols
 
-_Cryptographic fundamentals_: the IKE protocol relies on cryptography;
-we're looking for familiarity with basic concepts such as Integrity,
-Security, and Authentication (if you've completed an _Introduction to
-Cryptography_ course then you're more than qualified).  Libreswan uses
-the NSS library from Mozilla.
+The IKE protocol is built on IP; we're looking for familiarity with
+networking concepts in general, and specific protocols such as UDP
+(often covered by a Networking course)
 
-_RFC interpretation_: RFCs (Request For Comment) documents are both
-low-level and technically detailed; we're looking for experience
-understanding and implementing code using technical specification as
-the reference
+###### Cryptographic fundamentals
 
-_BSD networking_, _Linux networking_: familiarity with using command
-line networking tools, for instance to configure network interfaces
-and manage routes
+The IKE protocol relies on cryptography; we're looking for familiarity
+with basic concepts such as Integrity, Security, and Authentication
+(if you've completed an _Introduction to Cryptography_ course then
+you're more than qualified).  Libreswan uses the NSS library from
+Mozilla.
 
-_PFKEY_V2_: this is the kernel interface that Libreswan uses on BSD;
-FreeBSD, NetBSD, and OpenBSD all have their differences which is why
-we suggest focusing on one of the BSDs initially
+###### RFC interpretation
 
-_XFRM_: this is the kernel interface that Libreswan uses on Linux
+RFCs (Request For Comment) documents are both low-level and
+technically detailed; we're looking for experience understanding and
+implementing code using technical specification as the reference
+
+###### BSD networking
+###### Linux networking
+
+Familiarity with using command line networking tools, for instance to
+configure network interfaces and manage routes.
+
+###### PFKEY_V2
+
+This is the kernel interface that Libreswan uses on BSD; FreeBSD,
+NetBSD, and OpenBSD all have their differences which is why we suggest
+focusing on one of the BSDs initially
+
+###### XFRM
+
+This is the kernel interface that Libreswan uses on Linux.
 
 
 Finally, good luck, and happy coding.
