@@ -5,15 +5,19 @@ projects](./Completed-Projects).
 
 Here are our suggested next steps for submitting a proposal:
 
-- send us an e-mail at **gsoc at libreswan.org** (it's not public)
+- send us an e-mail at **gsoc at libreswan.org** (the archives are not
+  public)
 
   Let us know who you are and the project that has caught your eye.
 
-  If you have questions, please feel free to ask.
+  If you have questions, please feel free to send them to **gsoc@**.
 
   We can also be contacted on the [developer mailing
   list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or the
   **\#libreswan** channel on the **LiberaChat IRC** network.
+
+  Please resist the temptation to contact individual developers
+  directly.
 
 - see if you can get Libreswan working on your machine
 
@@ -25,13 +29,26 @@ Here are our suggested next steps for submitting a proposal:
   client configuration to gain experience using libreswan to a real
   VPN server.
 
-- have a look at the [code
-  base](https://github.com/libreswan/libreswan) and [test
+- have a look at the [source
+  code](https://github.com/libreswan/libreswan) and [test
   framework](./Testing).
 
-  Create a github account, clone the project, and try building.
+  Create a local copy and try building.
 
-  You could even look through the bug database (it's on github)
+  One way to get more familiar with the source code is to, using the
+  log messages from Libreswan establishing a connection as a point,
+  try tracing how Libreswan works.
+
+  Another way is to look through Libreswan's bug database for a task
+  or bug to dig into.  Just remember: tasks are often heavy on assumed
+  context (if prompted we can provide details); and seemingly trivial
+  tasks (such as output tweaks) can require a deceptive amount of work
+  (such as testsuite updates).
+
+- get yourself setup on github
+
+  We're assuming development will happen on github.  If that isn't
+  going to be possible, let us know and we'll make other arangements.
 
 - review the Preferred Skills
 
