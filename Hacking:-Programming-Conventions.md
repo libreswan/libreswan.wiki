@@ -1,6 +1,3 @@
-Notes on Pluto Conventions
-==========================
-
 Pluto previously had its own stylistic conventions but they were
 abandoned and starting from Libreswan 3.4 only Linux Kernel coding style
 is accepted.
@@ -15,63 +12,57 @@ https://www.kernel.org/doc/Documentation/CodingStyle
   git diff | checkpatch.pl --no-tree --no-signoff -
 
 - sample formatting:
-
-void fun(char *s) {
+```
+void fun(char *s)
+{
 	if (s == NULL) {
 		return "";
-	} else {
-		switch (*s) {
-		default:
-			s++;
-			/* fall through */
-		case '\0':
-			return s;
-		}
+        }
+
+	switch (*s) {
+	default:
+		s++;
+                return s;
+	case '\0':
+		return s;
 	}
 }
+```
 
 - try to keep lines shorter than 80 columns
 
 - space should be canonical:
   + no line should have trailing whitespace
-  + leading whitespace should use tabs where possible
+  + leading whitespace should use spaces
   + indentation should be precise
   + there should be no empty lines at the end of a file.
   + a single space separates a control flow reserved word and its operand.
   + no space follows a function name
 
-- if a case falls through, say so explicitly.  See example above.
+- don't use case fall-through
 
-- the operand of return need not be parenthesized
+- the operand of return need not be parenthesised
 
-- be careful with types.  For example, use size_t and ssize_t.
-  Use const wherever possible.  Avoid casts.
+- be careful with types.  For example, use `size_t` and `ssize_t`.
+  Use `const` wherever possible.  Avoid casts.
 
-- we pretend that C has a strong boolean type.
-  We define type bool with constants TRUE and FALSE.
+- we assume and use `<stdbool.h>`
 
-  Other types should not be used where a boolean is natural: as the
-  complete expression in a test or as an operand of ||, &&, or !.
-  Hence:
-    if (s == NULL)
-  One exception: lset_t values may be treated as booleans
-  (technically they are, in the original sense of the word)
+- we like enums (they help the compiler check parameters)
 
-  It rarely makes sense to compare a boolean value with TRUE or FALSE.
-
-- don't use malloc/free -- use the wrappers (see defs.h)
+- don't use malloc()/free() -- use `lswalloc.h`)
   They guarantee allocation or death.
+
+  + NSS can be an exception
+  + some libraries are also exceptions
 
 - streq(a,b) is clearer than strcmp(a,b) == 0.
   memeq is clearer than memcmp.
   zero is clearer than memset (but zero(&array) not zero(array)!).
 
-- use passert, not assert.
+- to initialise a structure use `{0}`
 
-- memset/calloc/alloc_thing can set memory to zero but a pointer set
-  to zero is not guaranteed be NULL (surprising feature of the C
-  language).  What makes this insidious is that on most systems
-  the result will be NULL.
+- use passert() and pexpect(), not assert.
 
 - side-effects of expressions are to be avoided.
   BAD:  if (i++ == 9)
@@ -79,15 +70,8 @@ void fun(char *s) {
 
 - variables are to have as small a scope as is possible.
   Move definitions into inner blocks whenever possible.
-  Often initializing definitions become possible and are clearer.
+  Often initialising definitions become possible and are clearer.
   User "static" to limit a variable or function scope to a file.
-
-- within a block that has declarations, separate the declarations from
-  the other statements with a blank line.
-
-- Modern C allows declarations and statements to be mingled.  We have
-  avoided doing this but there are times where declaring in the middle
-  of a block is clearer.
 
 - all functions and variables that are exported from a .c file should
   be declared in that file's corresponding header file.  Make sure
@@ -97,7 +81,7 @@ void fun(char *s) {
   There is almost no excuse for the "extern" keyword in a .c file.
 
   There is almost no excuse for the declaration of an object within a
-  .h file to NOT have the "extern" keyword.  We are a bit lax about
+  .h file to NOT have the "extern" keyword.  We are a lax about
   this for function declarations (because a definition is clearly
   marked by the presence of the function body).
 
@@ -113,7 +97,7 @@ void fun(char *s) {
 
   It is especially bad if the same number appears in two places in a way
   that requires both to be changed together (eg. an array bound and
-  a loop bound).  Often sizeof or ELEMSOF can help.
+  a loop bound).  Often sizeof or elemsof() can help.
 
 - Conditional compilation is to be avoided.  It makes testing hard.
 
@@ -143,7 +127,7 @@ void fun(char *s) {
 	{ int r = (f); if (r != NOTHING_WRONG) return STF_FAIL + r; }
 
   Note: to make a macro body behave as a statement, some conventions
-  wrap the whole body with do { } while (0) (eg. the Linux Kernel Style).
+  wrap the whole body with { } (eg. the Linux Kernel Style).
   This makes a difference only in this case, where a such a macro is used
   unbraced in the then part of an if with an else.
 	if (test)
@@ -154,3 +138,27 @@ void fun(char *s) {
   If the macro body were only wrapped in braces, the result would be a
   syntax error (automatically detected and easily fixed).  This
   tradeoff favours simple braces.
+
+## Logging
+
+Most objects include a logger (`state->logger`, `md->logger`, ...) that contains context (prefix) for the message; removing the need to include context in the message.
+
+Log messages are not complete sentences, i.e., they don't start with a capital or end in a full stop, use `;` to break long messages.
+
+There are two ways to emit log messages:
+
+- llog() and family
+  short and sharp
+- LLOG_JAMBUF() and family
+  for when constructing the log message requires code
+
+oh, and two more:
+
+- show
+  wrapper around llog that emits line breaks between text blocks (see whack_status)
+- verbose
+  wrapper around llog that indents debug messages; and can have optional messages
+
+
+
+
