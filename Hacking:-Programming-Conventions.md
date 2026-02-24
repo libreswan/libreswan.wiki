@@ -50,12 +50,6 @@ void fun(char *s)
 
 - we like enums (they help the compiler check parameters)
 
-- don't use malloc()/free() -- use `lswalloc.h`)
-  They guarantee allocation or death.
-
-  + NSS can be an exception
-  + some libraries are also exceptions
-
 - streq(a,b) is clearer than strcmp(a,b) == 0.
   memeq is clearer than memcmp.
   zero is clearer than memset (but zero(&array) not zero(array)!).
@@ -138,6 +132,24 @@ void fun(char *s)
   If the macro body were only wrapped in braces, the result would be a
   syntax error (automatically detected and easily fixed).  This
   tradeoff favours simple braces.
+
+## Memory Management
+
+- we use custom wrappers around malloc() and free(); see `lswalloc.h`
+
+  + it guarantees zero on allocate, and scrambled on free
+
+  + it includes macros to overallocate buffers and allocate arrays
+
+  + if you mix it with malloc() et.al., pluto will core dump
+
+  + it detects unreleased memory
+
+- in addition, many structures are reference counted; see `refcnt.h`
+
+- calls to NSS often require the use of the NSS allocator
+
+- we do not use alloca() nor dynamic arrays
 
 ## Logging
 
