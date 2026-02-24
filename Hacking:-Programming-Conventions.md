@@ -176,28 +176,29 @@ oh, and two more:
 - when manipulating bytes and string we use hunk like objects; they contain a `.ptr` (or buffer) and a `.len` field
 
 - for raw bytes, such as received over the wire, we use the predefined chunk_t type
+
+  + Functions and macros to manipulate byte buffers can be found in `chunk.h` and `hunk.h`.
+
+  + To detect an empty buffer test `.len==0` and not `.ptr=NULL`.
 ```
 struct {
   unsigned len;
   uint8_t *ptr;
 }
 ```
-  Functions and macros to manipulate byte buffers can be found in `chunk.h` and `hunk.h`.
-
-  To detect an empty buffer test `.len==0` and not `.ptr=NULL`.
-
 - for strings, such as when processing config files, we strongly prefer the predefined `shunk_t` type
+
+  + Unlike C's traditional `const char *` it has a bound.
+
+  + Functions and macros to manipulate string buffers can be found in `shunk.h` and `hunk.h`.
+
+  + To detect an empty buffer test `.len==0` and not `.ptr=NULL`.
 ```
 struct {
   unsigned len;
   const void *ptr;
 }
 ```
-  Unlike C's traditional `const char *` it has a bound.
-
-  Functions and macros to manipulate string buffers can be found in `shunk.h` and `hunk.h`.
-
-  To detect an empty buffer test `.len==0` and not `.ptr=NULL`.
 
 - finally other structures can contain .ptr and .len making them hunk like
 
