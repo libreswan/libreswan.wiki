@@ -171,23 +171,41 @@ oh, and two more:
 - verbose
   wrapper around llog that indents debug messages; and can have optional messages
 
-## Hunks, chunk_t, and shunk_t
+## Byte and String Buffers - chunk_t, and shunk_t, and hunk like objects
 
-Libreswan manages byte buffers using hunk like objects that contain the two fields:
+- when manipulating bytes and string we use hunk like objects; they contain a `.ptr` (or buffer) and a `.len` field
+
+- for raw bytes, such as received over the wire, we use the predefined chunk_t type
 ```
 struct {
   unsigned len;
-  void *ptr;
+  uint8_t *ptr;
 }
 ```
-but sometimes, the `ptr` is embedded in the structure vis:
+  Functions and macros to manipulate byte buffers can be found in `chunk.h` and `hunk.h`.
+
+  To detect an empty buffer test `.len==0` and not `.ptr=NULL`.
+
+- for strings, such as when processing config files, we strongly prefer the predefined `shunk_t` type
 ```
 struct {
-   ...
-   unsigned len;
-   uint8_t ptr[MAX_STRUCT_SIZE];
+  unsigned len;
+  const void *ptr;
 }
 ```
+  Unlike C's traditional `const char *` it has a bound.
+
+  Functions and macros to manipulate string buffers can be found in `shunk.h` and `hunk.h`.
+
+  To detect an empty buffer test `.len==0` and not `.ptr=NULL`.
+
+- finally other structures can contain .ptr and .len making them hunk like
+
+  + DANGER: some hunk like objects declare ptr as an array
+
+- NSS has a similar, but annoyingly different, SECItem
+
+  (chunk_t predates Libreswan using NSS, hence the difference)
 
 ## Names
 
