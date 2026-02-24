@@ -159,6 +159,24 @@ oh, and two more:
 - verbose
   wrapper around llog that indents debug messages; and can have optional messages
 
+## Hunks, chunk_t, and shunk_t
 
+Libreswan manages byte buffers using hunk like objects that contain the two fields:
+```
+struct {
+  unsigned len;
+  void *ptr;
+}
+```
+but sometimes, the `ptr` is embedded in the structure vis:
+```
+struct {
+   ...
+   unsigned len;
+   uint8_t ptr[MAX_STRUCT_SIZE];
+}
+```
 
+## Names
 
+Libreswan has two types of name tables for converting between names an numeric values: `enum_names` and `sparse_names`.  The former is good for enums where values are consecutive; the latter where values are discontinuous.
