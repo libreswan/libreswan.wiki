@@ -89,6 +89,12 @@ link:./History[History]
 * link:./Testing:-Topology[Topology]
 ====
 
+.Hacking
+[%collapsible]
+====
+* link:./Hacking:-Documentation[Documentation]
+====
+
 .Internals
 [%collapsible]
 ====

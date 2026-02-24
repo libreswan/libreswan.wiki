@@ -7,6 +7,7 @@ SECTIONS += Completed-Projects
 SECTIONS += IRC
 SECTIONS += History
 SECTIONS += Testing
+SECTIONS += Hacking
 SECTIONS += Internals
 SECTIONS += Security
 SECTIONS += Meetup
