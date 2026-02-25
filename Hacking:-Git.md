@@ -35,18 +35,18 @@
   the example being GSoC branches; but only sparingly)
 
 - commit messages look something like:
-
+```
      subject: summary
 
      Why is this being changed.
 
      close #BUG1 bug subject line
      see #BUG2 other bug subject line
-
+```
   but there's really no formal style
 
 - merges use --no-ff (unless they are trivial)
 
-- know that testing.libreswan.org doesn't test branches
+- know that testing.libreswan.org (and whoever does a merge) doesn't test branches
 
   it just tests branch points and merge points
