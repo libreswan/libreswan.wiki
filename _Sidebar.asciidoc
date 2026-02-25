@@ -93,6 +93,7 @@ link:./History[History]
 [%collapsible]
 ====
 * link:./Hacking:-Documentation[Documentation]
+* link:./Hacking:-Git[Git]
 * link:./Hacking:-Programming-Conventions[Programming Conventions]
 ====
 
