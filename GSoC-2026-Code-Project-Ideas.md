@@ -40,7 +40,8 @@ form the basis of a project can be found
 
 **Difficulty:** Medium
 
-**Draft RFC:** [Announcing Supported Authentication Methods in IKEv2](https://datatracker.ietf.org/doc/html/draft-ietf-ipsecme-ikev2-auth-announce)
+**RFC:** 9593[Announcing Supported Authentication Methods in
+the Internet Key Exchange Protocol Version 2 (IKEv2)](https://datatracker.ietf.org/doc/html/rfc9593)
 
 ### Description
 
