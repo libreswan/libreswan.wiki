@@ -83,7 +83,7 @@ The proposal should address each of these areas.
 
 **Difficulty:** Medium
 
-**Draft RFC:** [Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2)](./https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention)
+**Draft RFC:** [Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2)](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention)
 
 ### Description
 
