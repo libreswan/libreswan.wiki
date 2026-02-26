@@ -40,7 +40,7 @@ form the basis of a project can be found
 
 **Difficulty:** Medium
 
-**RFC:** 9593[Announcing Supported Authentication Methods in
+**RFC 9593:** [Announcing Supported Authentication Methods in
 the Internet Key Exchange Protocol Version 2 (IKEv2)](https://datatracker.ietf.org/doc/html/rfc9593)
 
 ### Description
