@@ -6,7 +6,9 @@
   IKEv2 with
   EDDSA](./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-EDDSA)
 
-- Status: merged in Libreswan 5.4
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/fac37d7ed8ea0d1e67290739e95127ad833b215d)
+  in Libreswan 5.4
 
 ## draft-ietf-ipsecme-ikev2-intermediate-04 Intermediate Exchange for IKEv2
 
@@ -15,7 +17,11 @@
 - Project Page: [Intermediate
   Exchange](./Completed-Projects:-IKE-Intermediate-Exchange)
 
-- Status: merged in libreswan 4.0
+- Status: merged
+  [code](https://github.com/libreswan/libreswan/commit/6b3b669ef08793ef7ea1a6b4e483d78bd5e97bfc)
+  and
+  [tests](https://github.com/libreswan/libreswan/commit/d609e4aaeabdb59d5df1c608cb45da565f380e4a)
+  in libreswan 4.0
 
 ## Interop testing using OpenBSD
 
@@ -24,7 +30,9 @@
 - Project Page:
   [IKEv2_Interop_testing_with_OpenBSD](./Completed-Projects:-IKEv2-Interop-testing-with-OpenBSD)
 
-- Status: merged in libreswan 4.0
+- Status: merged in Libreswan 4.0;
+  [from](https://github.com/libreswan/libreswan/commit/c8f24944ff34f023623fe6b3f1a313107827030e)
+  [to](https://github.com/libreswan/libreswan/commit/f77fd4a5085f2c10acee82f782a97f08fef774d2).
 
 ## IKEv2 Session Resumption
 
@@ -32,7 +40,9 @@
 
 - Project Page: [Session Resumption](./Completed-Projects:-Session-Resumption)
 
-- Status: merged in Libreswan 5.2
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/8c7726812ad1be28467b120af1e43c0ef51ff39e)
+  in Libreswan 5.2
 
 ## Libreswan Opportunistic IPsec using LetsEncrypt
 
@@ -44,7 +54,9 @@
 - Documentation page: [Documentation: Libreswan Opportunistic IPsec
   using LetsEncrypt](./HOWTO:-Opportunistic-IPsec-using-LetsEncrypt)
 
-- Status: merged in Libreswan 3.30
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/fac37d7ed8ea0d1e67290739e95127ad833b215d)
+  in Libreswan 3.30
 
 ## RSA-PSS Support in compliance with RFC 7427 and RFC 8247
 
@@ -53,7 +65,9 @@
 - Project page: [RSA-PSS Support in compliance with RFC 7427 and RFC
   8247](./Completed-Projects:-RSA-PSS_Support_in_compliance_with_RFC_7427_and_RFC_8247)
 
-- Status: merged in Libreswan 3.25
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/fd547b0ffa5ec14b50bd25a71d5c220f2e532ed2)
+  in Libreswan 3.25
 
 ## Extend RFC 7427 Signature Authentication support to IKEv2 with ECDSA
 
@@ -63,7 +77,9 @@
   IKEv2 with
   ECDSA](./Completed-Projects:-Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA)
 
-- Status: merged in libreswan 3.27
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/12f2f1a03de214e1e3ecf5cfa84950f09a8d35c4)
+  in libreswan 3.27
 
 ## RFC 5685 IKEv2 Redirect Mechanism
 
@@ -72,7 +88,9 @@
 - Project Page: [RFC 5685 - Redirect
   Mechanism](./Completed-Projects:-RFC-5685---Redirect-Mechanism)
 
-- Status: merged in libreswan 3.28
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/5ec7800b8faf4e476da0012d401d3f96ab4744b4)
+  in libreswan 3.28
 
 ## Libreswan Managing Interface
 
@@ -90,8 +108,9 @@
 - Project page: [Compliance of RFC 7427 - Signature Authentication in
   IKEv2](./Completed-Projects:-RSA-PSS-Support-in-compliance-with-RFC-7427-and-RFC-8247)
 
-- Status: merged in Libreswan 3.22, extended for authby=rsa-sha2 and
-  RSA-PKK in 3.23
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/14c76638612226ab87f8fe14cb8b94282f729651)
+  in Libreswan 3.22, extended for authby=rsa-sha2 and RSA-PKK in 3.23
 
 ## RFC 8229 TCP Encapsulation of IKE and IPsec Packets
 
@@ -101,7 +120,9 @@
   IPsec Packets" for
   Libreswan](./Completed-Projects:-TCP-encapsulation-of-IKE-and-IPsec)
 
-- Status: merged in libreswan 4.0
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/49146d7f227cb570f020fdd2c9100a6fa0675b7a)
+  in libreswan 4.0
 
 ## RFC 8784 Postquantum Preshared Keys for IKEv2
 
@@ -109,4 +130,6 @@
 
 - Project Page: [Postquantum Preshared Keys](./Completed-Projects:-Postquantum-Preshared-Keys)
 
-- Status: merged in libreswan 3.23
+- Status:
+  [merged](https://github.com/libreswan/libreswan/commit/93fcc167a963858f067f1254d2f31626966914b0)
+  in libreswan 3.23
