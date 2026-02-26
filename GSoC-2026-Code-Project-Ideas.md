@@ -40,7 +40,7 @@ form the basis of a project can be found
 
 **Difficulty:** Medium
 
-**Draft RFC:** [Announcing Supported Authentication Methods in IKEv2](https://tools.ietf.org/html/draft-smyslov-ipsecme-ikev2-auth-announce)
+**Draft RFC:** [Announcing Supported Authentication Methods in IKEv2](https://datatracker.ietf.org/doc/html/draft-ietf-ipsecme-ikev2-auth-announce)
 
 ### Description
 
