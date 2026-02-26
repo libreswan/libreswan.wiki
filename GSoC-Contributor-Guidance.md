@@ -22,18 +22,27 @@ Here are our suggested next steps for submitting a proposal:
 - see if you can get Libreswan working on your machine
 
   Most Linux distros, and FreeBSD, provide a libreswan package.  On
-  NetBSD see wip/libreswan-5.  On OpenBSD you'll need to build from
-  source.
+  NetBSD see pkgsrc/wip/libreswan-5.  On OpenBSD you'll need to build
+  from source.
 
   If you don't have VPN/IPsec experience, we are happy to give you a
   client configuration to gain experience using libreswan to a real
   VPN server.
 
-- have a look at the [source
+- look through the [IKEv2
+  RFC](https://datatracker.ietf.org/doc/html/rfc7296)
+
+  To make the reading less dry, you could try aligning Libreswan's
+  console log messages with the RFC.  For instance, in
+  [ikev2-04-basic-x509](https://testing.libreswan.org/v5.3-1946-gf60e40255a/ikev2-04-basic-x509/)
+  look at the lines that follow `initiating IKEv2 connection to
+  192.1.2.23 using UDP`.
+
+- look through the [source
   code](https://github.com/libreswan/libreswan) and [test
   framework](./Testing).
 
-  Create a local copy and try building.
+  (if you haven't already) Create a local copy and try building.
 
   One way to get more familiar with the source code is to, using the
   log messages from Libreswan establishing a connection as a point,
@@ -165,7 +174,7 @@ Mozilla.
 
 RFCs (Request For Comment) documents are both low-level and
 technically detailed; we're looking for experience understanding and
-implementing code using technical specification as the reference
+implementing code using technical specification as the reference.
 
 ###### BSD networking
 ###### Linux networking
