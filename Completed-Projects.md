@@ -63,7 +63,7 @@
 - Student: Sahana Prasad - sponsored by Google summer of code 2018
 
 - Project page: [RSA-PSS Support in compliance with RFC 7427 and RFC
-  8247](./Completed-Projects:-RSA-PSS_Support_in_compliance_with_RFC_7427_and_RFC_8247)
+  8247](./Completed-Projects:-RSA-PSS-Support-in-compliance-with-RFC-7427-and-RFC-8247)
 
 - Status:
   [merged](https://github.com/libreswan/libreswan/commit/fd547b0ffa5ec14b50bd25a71d5c220f2e532ed2)
@@ -75,7 +75,7 @@
 
 - Project page: [Extend RFC-7427 Signature Authentication support to
   IKEv2 with
-  ECDSA](./Completed-Projects:-Extend_RFC-7427_Signature_Authentication_support_to_IKEv2_with_ECDSA)
+  ECDSA](./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECDSA)
 
 - Status:
   [merged](https://github.com/libreswan/libreswan/commit/12f2f1a03de214e1e3ecf5cfa84950f09a8d35c4)
@@ -106,7 +106,7 @@
 - Student: Sahana Prasad - sponsored by Google Summer of Code 2017
 
 - Project page: [Compliance of RFC 7427 - Signature Authentication in
-  IKEv2](./Completed-Projects:-RSA-PSS-Support-in-compliance-with-RFC-7427-and-RFC-8247)
+  IKEv2](Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECC-EDDSA-support)
 
 - Status:
   [merged](https://github.com/libreswan/libreswan/commit/14c76638612226ab87f8fe14cb8b94282f729651)
