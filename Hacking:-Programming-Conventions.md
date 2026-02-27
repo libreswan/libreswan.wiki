@@ -6,6 +6,8 @@ Please read the [Coding Style](https://www.kernel.org/doc/Documentation/CodingSt
 
 If your editor has `linux` style, use it.
 
+#### The following is work-in-progress
+
 - you can use checkpatch.pl utility from kernel to check your patches
   before committing.
 
