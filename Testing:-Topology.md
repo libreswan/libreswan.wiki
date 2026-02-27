@@ -104,14 +104,16 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
 
 #### Hand sketch of network
 
-![Hand Sketch of the Test Network](./images/Networksketch.png)
+![Hand Sketch of the Test Network](./images/Testnet-sketch.png)
 
 #### Older diagram
 
-![Network Diagram](./images/Testnet.png)
+![Network Diagram](./images/Testnet-20201027.png)
 
-#### FreeSWAN's diagram
+![Also](./images/Testnet-20240524.png)
 
-![FreeSWAN Network Diagram](./images/FreeSWAN-Testnet.png)
+#### FreeSWAN's Test Network
 
-[FreeSWAN Network FIG](./images/FreeSWAN-Testnet.fig)
+![FreeSWAN Network Diagram](./images/Testnet-FreeSWAN.png)
+
+[FreeSWAN Network FIG](./images/Testnet-FreeSWAN.fig)
