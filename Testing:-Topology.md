@@ -32,10 +32,10 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
 
 ```
  LEFT                                                              RIGHT
-
- 192.0.3.0/24 -------------------------------------+-- 2001:db8:0:3::/64             elevatedcomputing.com?
-                                                   |                                 -> (198.19.33)
-                                                   |
+ 
+ 192.0.3.0/24 -------------------------------------+-- 2001:db8:0:3::/64             owned by:
+                                                   |                                   elevatedcomputing.com?
+                                                   |                                 rename to 198.19.33
                                            2001:db8:0:3::254
                                               192.0.3.254
                                                  (eth0)
@@ -44,9 +44,9 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
               192.1.3.209                     192.1.3.33
            2001:db8:1:3::209             2001:db8:1:3::33
                    |                               |
- 192.1.3.0/24 -----+----------------+--------------+-- 2001:db8:1:3::/64             raytheon.com
-                                    |                                                -> (198.18.3)
-                                    |
+ 192.1.3.0/24 -----+----------------+--------------+-- 2001:db8:1:3::/64             owned by:
+                                    |                                                  raytheon.com
+                                    |                                                rename to 198.18.3
                             2001:db8:1:3::254
                                192.1.3.254
                                   (eth2)
@@ -55,9 +55,9 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
                              192.1.2.254
                             2001:db8:1:2::254
                                     |
- 192.1.2.0/24 -----------------+----+----------------------+----- 2001:db8:1:2::/64  raytheon.com
-                               |                           |                         -> (198.18.2)
-                               |                           |
+ 192.1.2.0/24 -----------------+----+----------------------+----- 2001:db8:1:2::/64  owned by:
+                               |                           |                           raytheon.com
+                               |                           |                         rename to 198.18.2
                                |                   2001:db8:1:2::23
                                |                      192.1.2.23
                                |                         (eth1)
@@ -76,7 +76,7 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
                        2001:db8:0:1::254                   |
                                |                           |
                                |       192.0.2.0/24 -------+---+-- 2001:db8:0:2::/64   TEST-NET-1
-                               |                               |                       -> (198.19.23)
+                               |                               |                       rename to 198.19.23
                                |                               |
                                |                     2001:db8:0:2::12/64
                                |                        192.0.2.12/24
@@ -86,9 +86,9 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
                                |                       2001:db8:1::12/64
                                |                         198.18.1.12/24
                                |                               |
- 192.0.1.0/24 -----------------+-+---- 2001:db8:0:1::/64       |                       elevatedcomputing.com
-                                 |                             |                       -> (198.19.45)
-                                 |                             |
+ 192.0.1.0/24 -----------------+-+---- 2001:db8:0:1::/64       |                       owned by:
+                                 |                             |                         elevatedcomputing.com
+                                 |                             |                       rename to 198.19.45
                         001:db8:0:1::15/64                     |
                             192.0.1.15/24                      |
                                (eth1)                          |
