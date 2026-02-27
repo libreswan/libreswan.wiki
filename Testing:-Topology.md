@@ -106,6 +106,10 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
 
 ![Hand Sketch of the Test Network](./images/Networksketch.png)
 
-### Much older diagram
+### Older diagram
 
-![Original Network Diagram](./images/Testnet.png)
+![Network Diagram](./images/Testnet.png)
+
+### Even older diagram
+
+![FreeSWAN Network Diagram](./images/FreeSWAN-Testnet.png) ![FreeSWAN Network FIG](./images/FreeSWAN-Testnet.fig)
