@@ -1,24 +1,42 @@
 Libreswan accepts patches using [Pull
 Requests](https://github.com/libreswan/libreswan/pulls) on
-[GitHub](https://www.github.com/libreswan/libreswan/) (but we don't
+[GitHub](https://www.github.com/libreswan/libreswan/) (however, we don't
 use GitHub to perform the merge).
 
 Below are some hints on how to manage the commits.
 
-- please keep testsuite and code changes in separate commits
+- run gitk and have a look at the history
 
-  we don't care about the order (one reason is that changes to the
-  testsuite can overwelm the code changes)
+  Notice all the little branches containing a code change and a test-suite update?
+  That's the norm.
+
+- please keep test-suite and code changes in separate commits
+
+  We don't care about the order.
+
+  One reason for the separation is that
+  test-suite changes can overwhelm change to the code.
+
+  Functional changes tend to need a test case, non-functional
+  changes do not.
 
 - smaller commits are nice
 
-- all branch commits should build
+- we suggest keeping the branch building during development
 
-  it makes bisect easier
+  If nothing else, for your on sanity, as it will make bisecting easier.
 
-- the final commit should be tested
+- we suggest testing the branch during development
 
-  The merge, using --no-ff, will create:
+  Specifically, the tests affected by the changes.
+
+  If nothing else, for your own sanity, as it will make bisecting easier.
+
+- smaller commits are your friend
+
+- the final commit should be put through the test-suite
+
+  The merge (assuming --no-ff) will result in:
 
   + a branch point
   + final commit
@@ -27,20 +45,13 @@ Below are some hints on how to manage the commits.
   All three should have consistent test results (and
   testing.libreswan.org targets these).
 
-  During development, we suggest at least running the tests being
-  worked on (so that there's something to bisect).
+- you can rebase your branch during development
 
-- don't rebase **after** the final test run
+  Just remember that, for shared branches, that's shared decision.
 
-  it invalidates the test results
+- you can rewrite history during development
 
-  During development, use your judgment.
-
-- don't rewrite history after the final test run
-
-  it invalidates the test results
-
-  During development, use your judgment.
+  Just remember that, for shared branches, that's shared decision.
 
 - learn about the
   [Foxtrot](https://www.atlassian.com/blog/it-teams/stop-foxtrots-now)
@@ -54,12 +65,16 @@ Below are some hints on how to manage the commits.
 
   it just creates confusion
 
-  (there are probably exceptions such as when a branch is very long
-  lived; the example being GSoC branches; but only sparingly)
+  There are probably exceptions, such as when a branch is very long
+  lived; but that's not the rule.
+
+- smaller commits are, sometimes, just not possible
+
+  Sigh.
 
 - commit messages look something like:
 ```
-     area: summary
+     ikev2: reworded ...
 
      Why is this being changed.
 
