@@ -100,16 +100,16 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
  198.18.1.0/24 ------------------+-----------------------------+----- 2001:db8:1::/64  (OK)
 ```
 
-## Additional old diagrams
+### Additional old diagrams
 
-### Hand sketch of network
+#### Hand sketch of network
 
 ![Hand Sketch of the Test Network](./images/Networksketch.png)
 
-### Older diagram
+#### Older diagram
 
 ![Network Diagram](./images/Testnet.png)
 
-### Even older diagram
+#### FreeSWAN's diagram
 
-![FreeSWAN Network Diagram](./images/FreeSWAN-Testnet.png) ![FreeSWAN Network FIG](./images/FreeSWAN-Testnet.fig)
+![FreeSWAN Network Diagram](./images/FreeSWAN-Testnet.png) [FreeSWAN Network FIG](./images/FreeSWAN-Testnet.fig)
