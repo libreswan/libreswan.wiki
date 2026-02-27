@@ -112,4 +112,6 @@ See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc68
 
 #### FreeSWAN's diagram
 
-![FreeSWAN Network Diagram](./images/FreeSWAN-Testnet.png) [FreeSWAN Network FIG](./images/FreeSWAN-Testnet.fig)
+![FreeSWAN Network Diagram](./images/FreeSWAN-Testnet.png)
+
+[FreeSWAN Network FIG](./images/FreeSWAN-Testnet.fig)
