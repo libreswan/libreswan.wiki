@@ -15,36 +15,39 @@ https://www.kernel.org/doc/Documentation/CodingStyle
 ```
 void fun(char *s)
 {
-	if (s == NULL) {
-		return "";
+        if (s == NULL) {
+                return "";
         }
 
-	switch (*s) {
-	default:
-		s++;
+        switch (*s) {
+        default:
+                s++;
                 return s;
-	case '\0':
-		return s;
-	}
+        case '\0':
+                return s;
+        }
 }
 ```
 
-- try to keep lines shorter than 80 columns
-
-- space should be canonical:
+- notice:
   + no line should have trailing whitespace
-  + leading whitespace should use spaces
+  + leading whitespace should use spaces, not tabs
   + indentation should be precise
   + there should be no empty lines at the end of a file.
   + a single space separates a control flow reserved word and its operand.
   + no space follows a function name
+  + opening braces are not on their own line (switch-case being an exception)
+
+- try to keep lines shorter than 80 columns
 
 - don't use case fall-through
 
 - the operand of return need not be parenthesised
 
 - be careful with types.  For example, use `size_t` and `ssize_t`.
-  Use `const` wherever possible.  Avoid casts.
+  Use `const` wherever possible.
+
+- really really avoid casts
 
 - we assume and use `<stdbool.h>`
 
@@ -72,7 +75,7 @@ void fun(char *s)
   that the .c file includes the header so that the declaration and the
   definition will be checked for consistency by the compiler.
 
-  There is almost no excuse for the "extern" keyword in a .c file.
+  There is no excuse for the "extern" keyword in a .c file.
 
   There is almost no excuse for the declaration of an object within a
   .h file to NOT have the "extern" keyword.  We are a lax about
@@ -109,29 +112,23 @@ void fun(char *s)
 
 - Never put two statements on one line.  Especially empty statements.
   REALLY BAD: if (cat);
+
   Exception: some macro definitions.
+  Exception; jam_string(buf, sep); sep = ","
 
-- C preprocessor macros are implemented by a kind of textual substitution.
-  Be sure to put parentheses around references to macro arguments and
-  around the whole macro body.
+- don't micro-optimise with `inline` functions in headers
 
-  If the body is meant to be a statement, put braces around it instead.
+  ditto macros
 
-    #define RETURN_STF_FAILURE(f) \
-	{ int r = (f); if (r != NOTHING_WRONG) return STF_FAIL + r; }
+  Just put them in .[hc]:
+  + the LTO compiler will inline them anyway
+  + the performance bottle neck is elsewhere
 
-  Note: to make a macro body behave as a statement, some conventions
-  wrap the whole body with { } (eg. the Linux Kernel Style).
-  This makes a difference only in this case, where a such a macro is used
-  unbraced in the then part of an if with an else.
-	if (test)
-		MACRO();
-	else
-		whatever;
+- macros are used as a poor-developer alternative to templates et.al.
 
-  If the macro body were only wrapped in braces, the result would be a
-  syntax error (automatically detected and easily fixed).  This
-  tradeoff favours simple braces.
+- you can use __STD_ARGS__ in macros
+
+- you can use ({}) in macros
 
 ## Memory Management
 
