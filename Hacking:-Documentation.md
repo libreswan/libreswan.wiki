@@ -1,4 +1,4 @@
-## Background
+### Background
 
 Yes, it's DocBook!
 
@@ -13,7 +13,7 @@ Since then, there's been a slow effort to clean things up.
 
 So here we are.
 
-## Entities
+### Entities
 
 The documentation makes use of entities.  For instance, instead of
 writing:
@@ -31,19 +31,15 @@ just
 can be used.  The list so-far is in mk/entities.xml, but plenty are
 missing.
 
-## Historic Notes
+### Add Historic Notes
 
-Some ipsec.conf option descriptions include notes about their history.  For instance:
+Distros with old releases are, unfortunately, common.  Having documentation on when
+features are added will help the reader (and a provide a reason to update). For instance:
 
 _The option ... was added in Libreswan 4.3_
 
 _The option ... was deprecated in Libreswan 5.2_.
 
-Old releases are, unfortunately, common.  Having documentation on when
-features are added is always helpful (and a hint to update).
+### Be Cautious with experimental features
 
-## There be dragons!
-
-When a new feature is added it's often a good idea to, for the first
-release, include a `<caution>` that it is still considered
-experimental.
+Documenting a new experimental feature consider adding <caution> to the documentation.
