@@ -2,9 +2,9 @@ Pluto previously had its own stylistic conventions but they were
 abandoned and starting from Libreswan 3.4 only Linux Kernel coding style
 is accepted.
 
-Please read the Coding Style document thoroughly.
+Please read the [Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle) document thoroughly.
 
-https://www.kernel.org/doc/Documentation/CodingStyle
+If your editor has `linux` style, use it.
 
 - you can use checkpatch.pl utility from kernel to check your patches
   before committing.
