@@ -3,25 +3,34 @@ Submissions must comply to all GSoC rules.
 We strongly urge you to read up on the [previous student
 projects](./Completed-Projects).
 
-Here are our suggested next steps for submitting a proposal:
+### First Step
 
-- send us an e-mail at **gsoc at libreswan.org** (the archives are not
-  public)
+- send a brief e-mail to **gsoc at libreswan.org**
+  <br>(the archives are not public)
 
-  Let us know who you are and the project that has caught your eye.
+  Please include:
 
-  If you have questions, please feel free to send them to **gsoc@**.
+  + a very brief introduction
+  + the project(s) that caught your eye
+    <br>Include questions if you have them.
+  + your GitHub handle
+    <br>If you don't have a GitHub account, please create one.
+    <br>If using GitHub isn't possible please let us know.
 
-  We can also be contacted on the [developer mailing
-  list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or the
-  **\#libreswan** channel on the **LiberaChat IRC** network.
+  If you have additional questions, definitely include those.
+
+  This is important.  It helps us know that we're interacting with
+  a GSoC candidate, and not a
+  [Jia Tan](https://en.wikipedia.org/wiki/XZ_Utils_backdoor) clone.
 
   Please resist the temptation to contact individual developers
-  directly.
+  directly or via social media.
+
+### Next steps
 
 - see if you can get Libreswan working on your machine
 
-  Most Linux distros, and FreeBSD, provide a libreswan package.  On
+  Most Linux distros, and FreeBSD, provide a Libreswan package.  On
   NetBSD see pkgsrc/wip/libreswan-5.  On OpenBSD you'll need to build
   from source.
 
@@ -43,25 +52,27 @@ Here are our suggested next steps for submitting a proposal:
   framework](./Testing).
 
   (if you haven't already) Create a local copy and try building.
+  If you're more ambitious, try running a test.
 
-  One way to get more familiar with the source code is to, using the
-  log messages from Libreswan establishing a connection as a point,
-  try tracing how Libreswan works.
+  One way to get familiar with the source code is, using the
+  log messages from Libreswan establishing a connection as a pointer,
+  trace how Libreswan works.
 
-  Another way is to look through Libreswan's bug database for a task
-  or bug to dig into.  Just remember: tasks are often heavy on assumed
+- look through Libreswan's [bug database](https://github.com/libreswan/libreswan/issues)
+
+  If a task or bug looks interesting and you'd like to work on it (submit a Pull Request),
+  either drop an e-mail to gsoc@ or add a note to the bug asking about it.
+
+  Just remember that tasks are often heavy on assumed
   context (if prompted we can provide details); and seemingly trivial
   tasks (such as output tweaks) can require a deceptive amount of work
-  (such as testsuite updates).
+  (such as test-suite updates).
 
-- get yourself setup on github
-
-  We're assuming development will happen on github.  If that isn't
-  going to be possible, let us know and we'll make other arangements.
+  **Do not "claim" bugs.**
 
 - review the Preferred Skills
 
-  The Prefered Skills list is a good starting point for further
+  The Preferred Skills list is a good starting point for further
   reading.
 
 - prepare your submission
