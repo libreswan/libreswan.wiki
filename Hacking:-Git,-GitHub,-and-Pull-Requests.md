@@ -113,6 +113,10 @@ or even:
 
   Nightly loves to find and test branch and merge points!
 
+### Reverting
+
+Revert (your changes) early.  Revert often.
+
 ### Further reading:
 
 - learn about the
