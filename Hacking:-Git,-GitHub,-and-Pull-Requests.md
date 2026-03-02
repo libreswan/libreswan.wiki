@@ -115,7 +115,7 @@ or even:
 
 ### Reverting
 
-Revert (your changes) early.  Revert often.
+Revert (your changes) early.  Revert (your changes) often.
 
 ### Further reading:
 
