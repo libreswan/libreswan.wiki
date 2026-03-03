@@ -16,12 +16,8 @@ challenge, and a way to participate in The Internet's development.
 The mentors also have a personal interest in seeing these projects
 through to completion.
 
-If you see a project that looks interesting then see the [Contributor
-Guidance](./GSoC-Contributor-Guidance) for next steps.
-
-If you just have questions, then please feel free to contact us; either on the
-[developer mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or [IRC](./IRC).  You can
-also email **gsoc at libreswan.org** which is not publicly archived.
+If you see a project that looks interesting, or you just have questions,
+then see the [Contributor Guidance](./GSoC-Contributor-Guidance) for next steps.
 
 It isn't a requirement at you pick one of the ideas below - we also
 welcome new ideas.  For instance, additional draft RFCs that could
