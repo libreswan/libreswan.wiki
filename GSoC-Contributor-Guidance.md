@@ -40,7 +40,7 @@ Don't be lazy, the result won't impress:
 
   This is important.  It helps us know that we're interacting with
   a GSoC candidate, and not a
-  [Jia Tan](https://en.wikipedia.org/wiki/XZ_Utils_backdoor) clone.
+  [Jia Tan collective](https://en.wikipedia.org/wiki/XZ_Utils_backdoor).
 
   Please resist the temptation to contact individual developers
   directly or via social media.
@@ -91,8 +91,8 @@ Alternatively, if you just have questions, then please feel free to contact us e
   tasks (such as output tweaks) can require a deceptive amount of work
   (such as test-suite updates).
 
-  For some hints on 
-  **Do not "claim" bugs.**
+  Once you've got one bug under your hat, you could consider a second.
+  <br>But please **do not _claim_ or _hog_ bugs**.
 
 - see if you can set things up so you're on [IRC](./IRC)
 
