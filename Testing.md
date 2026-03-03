@@ -30,11 +30,58 @@ different mechanisms:
 
 ## How tests work
 
-All the test cases involving VMs are located in the Libreswan directory
-under `testing/pluto/`, and the lists of tests to run is in `testing/pluto/TESTLIST`.
+Consider the test:
 
-The most basic test case is called
-basic-pluto-01. Each test case consists of a few files:
+```
+$ ls -1 testing/pluto/ikev2-05-basic-psk
+description.txt
+east.conf
+east.console.txt
+eastinit.sh
+east.secrets
+final.sh
+OUTPUT
+west.conf
+west.console.txt
+westinit.sh
+westrun.sh
+west.secrets
+```
+
+which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`:
+
+- all required domains are booted
+
+  Here `east` and `west`.
+  See [topology](Testing:-Topology) for the test networks layout.
+
+- the commands from the `.sh` scripts are fed to the domain
+
+  Here, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh` (both east and west).
+  Any output is saved in the `OUTPUT/` sub-diretory in the files
+  `east.console.verbose.txt`, `west.console.verbose.txt` and (merged output)
+  `all.console.verbose.txt`.
+
+- run the script `testing/guest/bin/post-mortem.sh`, to extract additional information; when required
+
+  For instance, check `pluto` shuts down; and check for core dumps.
+
+  By default, during a full test run, this operation is always performed; when running an individual test, it is not.
+
+- sanitize the captured output
+
+  For instance, `OUTPUT/east.console.verbose.txt` is stripped of non-deterministic
+  details, creating `OUTPUT/east.console.txt`.
+
+- the sanitized output is compared against the reference output, creating a diff
+
+  i.e., `diff -u east.console.txt OUTPUT/east.console.txt > OUTPUT/east.console.diff`.
+
+- the lack of differences, along with other checks, determine when a test passes
+
+### Test Files
+
+Each test case consists of a few files:
 
 - description.txt to explain what this test case actually tests
 - ipsec.conf files - for host west is called west.conf. This can also
@@ -49,35 +96,43 @@ basic-pluto-01. Each test case consists of a few files:
   east.console.txt)
 - testparams.sh if there are any non-default test parameters
 
-Once the test run has completed, you will see an OUTPUT/ directory in
-the test case directory:
+### Identifying Test Domains and Commands
 
-    $ ls OUTPUT/
-    east.console.diff  east.console.verbose.txt  RESULT       west.console.txt          west.pluto.log
-    east.console.txt   east.pluto.log            swan12.pcap  west.console.diff  west.console.verbose.txt
+The domains to use, and the scripts to run, are determined by the file names in the test directory.
+There's several strategies
 
-- RESULT is a text file (whose format is sure to change in the next few
-  months) stating whether the test succeeded or failed.
-- The diff files show the differences between this testrun and the last
-  known good output.
-- Each VM's serial (sanitized) console log (eg west.console.txt)
-- Each VM's unsanitized verbose console output (eg
-  west.console.verbose.txt)
-- A network capture from the bridge device (eg swan12.pcap)
-- Each VM's pluto log, created with plutodebug=all (eg west.pluto.log)
-- Any core dumps generated if a pluto daemon crashed
+- simple
 
-testing/baseconfigs/
-configuration files installed on guest machines
+  Most often a test involves a simple interop initiated
+  from either `west` or `road` to `east`.
 
-testing/guestbin/
-shell scripts used by tests, and run on the guest
+  The test directory contains scripts matching `*.init.sh`, `*run.sh` and `final.sh`.
+  For instance, `eastinit.sh` and `westrun.sh`.  Its assumed the domains should run `linux`.
+  Commands from the scripts are fed to the domains in the order:
 
-testing/linux-system-roles.vpn/
-???
+  + `{nic,east,...}init.sh`
+  + `{nic,east,...}.sh`
+  + `{nic,east,...}run.sh`
+  + `final.sh` - run on all domains
 
-testing/packaging/
-???
+- complex variant #1; subject to change
+
+  Sometimes more complex interactions are required.
+  For instance, a test needing to initiate both ends (almost) simultaneously.
+  For instance, a test needing to confirm that the peer completed an operation (looking at you IKEv1!).
+
+  The test directory contains `NN-*.sh` scripts.  For  instance `01-east-init.sh`, `03-west-run.sh`.
+  The commands from the scripts are fed to the domains based on lexographic order (as a bonus `final.sh` is also run).
+
+- complex variant #2; subject to change
+
+  Sometimes tests need to run on different platforms (OS, ...).
+  For instance, an interop between `racoon` on `NetBSD` and `Libreswan` on `Linux`.
+  For instance, a sniff test on `Debian`.
+
+  These tests use a file matching `*.in`.  For instance, `linuxeast-netbsdwest.in`.
+
+  The file internally specifies which commands go where.
 
 ## Adding A Test
 
