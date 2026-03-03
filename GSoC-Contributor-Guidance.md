@@ -5,7 +5,11 @@ and is part of the [GSoC Guides](https://developers.google.com/open-source/gsoc/
 We strongly urge you to read up on the [previous student
 projects](./Completed-Projects).
 
-## AI Policy
+But first lets get that gnarly question out the way ...
+
+## A.I. Policy
+
+It's [recommended](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) that we have an A.I. Policy.  So it it is.
 
 Don't be lazy, the result won't impress:
 
@@ -15,8 +19,6 @@ Don't be lazy, the result won't impress:
   <br>You can use AI to help understand the code and find issues; but use human analysis to confirm its correct.
 - don't use AI to write code
   <br>You won’t learn anything, and if you can’t tell if AI did it right, you shouldn’t show it to anyone else either.
-
-You may find [GSoC](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) interesting reading.
 
 ## First Step
 
@@ -28,6 +30,7 @@ You may find [GSoC](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3Qh
   + a very brief introduction
   + the project(s) that caught your eye
     <br>Include questions if you have them.
+    <br>If you don't yet have a specific project in mind, just questions, ask them instead.
   + your GitHub handle
     <br>If you don't have a GitHub account, please create one.
     <br>If using GitHub isn't possible please let us know.
@@ -41,12 +44,17 @@ You may find [GSoC](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3Qh
   Please resist the temptation to contact individual developers
   directly or via social media.
 
+Alternatively, if you just have questions, then please feel free to contact us either on the
+[developer mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or [IRC](./IRC).
+
 ## Next steps
 
-- see if you can get Libreswan working on your machine
+- see if you can set things up so you're on [IRC](./IRC)
 
-  Most Linux distros, and FreeBSD, provide a Libreswan package.  On
-  NetBSD see pkgsrc/wip/libreswan-5.  On OpenBSD you'll need to build
+- get Libreswan working on your machine
+
+  Most Linux distros and FreeBSD provide a prebuilt Libreswan package.
+  On NetBSD see pkgsrc/wip/libreswan-5.  On OpenBSD you'll need to build
   from source.
 
   If you don't have VPN/IPsec experience, we are happy to give you a
