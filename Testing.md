@@ -30,8 +30,8 @@ different mechanisms:
 
 ## How tests work
 
-All the test cases involving VMs are located in the libreswan directory
-under `testing/pluto/`. The most basic test case is called
+All the test cases involving VMs are located in the Libreswan directory
+under `testing/pluto/`.  The most basic test case is called
 basic-pluto-01. Each test case consists of a few files:
 
 - description.txt to explain what this test case actually tests
@@ -77,20 +77,17 @@ testing/linux-system-roles.vpn/
 testing/packaging/
 ???
 
-testing/pluto/TESTLIST
-list of tests, and their expected outcome
+## Adding A Test
 
-testing/pluto/\*/
-individual test directories
+There are several steps to adding a test:
 
-testing/programs/
-executables used by tests, and run on the guest
+- create, and populate, a new directory under `testing/pluto/`
 
-testing/sanitizers/
-filters for cleaning up the test output
+  While copying a similar looks like a shortcut, it must be updated; here's a check list:
+  + update `description.txt`
+  + update `*.sh` files to use `ipsec ...` and not `ipsec auto --...`
+  + update `{east,west,ipsec}.conf` removing any unnecessary fields
 
-testing/utils/
-test drivers and other host tools
+- add an entry to `testing/pluto/TESTLIST`
 
-testing/x509/
-certificates, scripts are run on a guest
+With KVM, the test can then be run using `./kvm install check diff testing/pluto/new-test`.  And the results can be updated using `./kvm patch testing/pluto/new-test`.  See also `./kvm modified`.
