@@ -31,7 +31,9 @@ different mechanisms:
 ## How tests work
 
 All the test cases involving VMs are located in the Libreswan directory
-under `testing/pluto/`.  The most basic test case is called
+under `testing/pluto/`, and the lists of tests to run is in `testing/pluto/TESTLIST`.
+
+The most basic test case is called
 basic-pluto-01. Each test case consists of a few files:
 
 - description.txt to explain what this test case actually tests
@@ -90,4 +92,15 @@ There are several steps to adding a test:
 
 - add an entry to `testing/pluto/TESTLIST`
 
-With KVM, the test can then be run using `./kvm install check diff testing/pluto/new-test`.  And the results can be updated using `./kvm patch testing/pluto/new-test`.  See also `./kvm modified`.
+  + while the test is being developed it should be marked as `wip`
+
+    A `wip` test can be run manually using `./kvm check testing/pluto/new-test`
+
+  + once the test has become stable, change that to `good`
+
+    All good tests are run by default with `./kvm check`;
+    and we like to keep all good tests passing.
+
+- the expected test output can be update using `./kvm patch testing/pluto/new-test`
+
+  See also `./kvm modified`.
