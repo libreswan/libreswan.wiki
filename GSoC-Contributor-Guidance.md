@@ -10,7 +10,7 @@ But first lets get that gnarly question out the way ...
 
 ## A.I. Policy
 
-It's [recommended](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) that we have an A.I. Policy.  So it it is.
+It's [recommended](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) that we have an A.I. Policy.  So this it is.
 
 Don't be lazy, the result won't impress:
 
