@@ -1,7 +1,7 @@
 Libreswan accepts patches using [Pull
 Requests](https://github.com/libreswan/libreswan/pulls) on
 [GitHub](https://www.github.com/libreswan/libreswan/)
-(note that the real action happens elsewhere).
+(the real action happens elsewhere).
 
 This is an overview of how we're expecting the process to work.
 
