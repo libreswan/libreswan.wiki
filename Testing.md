@@ -104,3 +104,11 @@ There are several steps to adding a test:
 - the expected test output can be update using `./kvm patch testing/pluto/new-test`
 
   See also `./kvm modified`.
+
+## Sanitizers
+
+The raw output from each domain is sanitized (removing non-deterministic output such as NONCES and timers) before being compared to the expected output.
+
+For instance, the raw output from `east` is written to `new-test/OUTPUT/east.console.verbose.txt`.  It is then sanitized creating `new-test/OUTPUT/east.console.txt` and finally it is compared against the reference output `new-test/east.console.txt`.
+
+Occasionally new sanitizers need
