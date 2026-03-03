@@ -4,8 +4,8 @@ Requests](https://github.com/libreswan/libreswan/pulls) on
 (note that the real action happens elsewhere).
 
 This is an overview of how we're expecting the process to work.
-It's assumed you're already familiar with the basics of GIT.
 
+It's assumed you're already familiar with the basics of GIT.
 _If you're just looking for a GIT crib-sheet then this is the wrong place._
 
 - set yourself up on
@@ -16,10 +16,9 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   at both `libreswan` and your local clone.  It makes pulling in
   upstream changes easier (and avoids a fight with GitHub).
 
-  Branches are your call.  We find having a separate local build tree
-  for each problem is easier then a single build tree with lots of
-  branches; however that does require more disk space.  Either way, the
-  the build trees should point into your clone of libreswan on github.
+  Branches are your call.  We find creating separate local build tree
+  and branch for each problem is easier then a single build tree with lots of
+  branches.  Either way, the the build trees your common upstream GIT repo.
 
 - hack away
 
