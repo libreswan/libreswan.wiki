@@ -16,9 +16,9 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   at both `libreswan` and your local clone.  It makes pulling in
   upstream changes easier (and avoids a fight with GitHub).
 
-  Branches are your call.  We find creating separate local build tree
+  Branches are _your call_.  We find creating separate local build tree
   and branch for each problem is easier then a single build tree with lots of
-  branches.  Either way, the the build trees your common upstream GIT repo.
+  branches.  Either way, the the build trees all point back to your common upstream GIT repo.
 
 - hack away
 
