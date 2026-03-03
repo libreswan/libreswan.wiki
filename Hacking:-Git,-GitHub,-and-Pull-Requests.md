@@ -1,22 +1,29 @@
 Libreswan accepts patches using [Pull
 Requests](https://github.com/libreswan/libreswan/pulls) on
-[GitHub](https://www.github.com/libreswan/libreswan/).
+[GitHub](https://www.github.com/libreswan/libreswan/)
+(note that the real action happens elsewhere).
 
-Here're are some suggestions on making it work smoothly for a small
-change (but I'm sure you know all this):
+This is an overview of how we're expecting the process to work.
+It's assumed you're already familiar with the basics of GIT.
+
+_If you're just looking for a GIT crib-sheet then this is the wrong place._
 
 - set yourself up on
-  [GitHub](https://www.github.com/libreswan/libreswan/)
+  [GitHub](https://www.github.com/libreswan/libreswan/) and create a clone of
+  [Libreswan](https://github.com/libreswan/libreswan/pulls) and then clone this locally.
 
-  + clone
-  [Libreswan](https://github.com/libreswan/libreswan/pulls).
+  When setting up your local repo, its a good idea to point a remote
+  at both `libreswan` and your local clone.  It makes pulling in
+  upstream changes easier (and avoids a fight with GitHub).
+
+  Branches are your call.  We find having a separate build tree
+  for each problem is easier then a single build tree with lots of
+  branches; however that does require more disk space.
 
 - hack away
 
   At this point, the number of commits doesn't matter; things will be
   cleaned up later.
-
-- you could create a branch now, or wait until the Pull Request
 
 - commit messages look something like:
 ```
@@ -33,7 +40,7 @@ The result looks like:
 ```
   .---MAIN-
    \
-    `-CODE-TEST-TEST-CODE-... <- your branch
+    `-CODE-TEST-TEST-CODE-... <- your local changes
 ```
 
 Now editorialize your work (aka rewrite your own history):
@@ -62,9 +69,9 @@ Now editorialize your work (aka rewrite your own history):
 
 And check it is ready:
 
-- confirm the commits all build
+- confirm all the commits build
 
-  If it isn't possible (sometimes that's the case), explain that in
+  Of course, it isn't always possible, explain that in
   the Pull Request.
 
 - test the final commit
@@ -79,6 +86,8 @@ Creating a Pull Request:
 - the subject will likely be copy/pasted into the Merge line
 
 - that final commit was tested, right?
+
+- GitHub probably wants a branch
 
 Things will now look something like:
 
