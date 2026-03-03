@@ -5,11 +5,12 @@ Libreswan's testsuite is run nightly. The results are published
 [here](https://testing.libreswan.org/current). The tests are categorized
 as:
 
-- good: these tests are expected to pass (unfortunately, some still have
-  timing problems and occasionally fail)
-- wip: these tests require further work, for instance the result may not
-  be deterministic, or the bug they demonstrate hasn't yet been fixed
-- skiptest: these tests require manual intervention to run
+- `good`: these tests are expected to pass
+  <br>Unfortunately, some still have timing problems and occasionally fail; something to work on?
+- `wip`: these tests require further work
+  <br>For instance the result may not be deterministic, or the bug they demonstrate hasn't yet been fixed
+- `skiptest`: these tests require manual intervention to run
+  <br>For instance, a test requiring a custom NSS build.
 
 To run tests locally, read on.
 
@@ -51,31 +52,25 @@ west.secrets
 which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`:
 
 - all required domains are booted
-
-  Here `east` and `west`.
-  See [topology](Testing:-Topology) for the test networks layout.
+  <br>Here the domains `east` and `west` will be used.
+  <br>For a diagram of the test network, see [topology](Testing:-Topology).
 
 - the commands from the `.sh` scripts are fed to the domain
-
-  Here, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh` (both east and west).
-  Any output is saved in the `OUTPUT/` sub-diretory in the files
+  <br>Here, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh` (both east and west).
+  <br>Any output is saved in the `OUTPUT/` sub-diretory in the files
   `east.console.verbose.txt`, `west.console.verbose.txt` and (merged output)
   `all.console.verbose.txt`.
 
 - run the script `testing/guest/bin/post-mortem.sh`, to extract additional information; when required
-
-  For instance, check `pluto` shuts down; and check for core dumps.
-
-  By default, during a full test run, this operation is always performed; when running an individual test, it is not.
+  <br>For instance, check `pluto` shuts down; and check for core dumps.
+  <br>By default, during a full test run, this operation is always performed; when running an individual test, it is not.
 
 - sanitize the captured output
-
-  For instance, `OUTPUT/east.console.verbose.txt` is stripped of non-deterministic
+  <br>For instance, `OUTPUT/east.console.verbose.txt` is stripped of non-deterministic
   details, creating `OUTPUT/east.console.txt`.
 
-- the sanitized output is compared against the reference output, creating a diff
-
-  i.e., `diff -u east.console.txt OUTPUT/east.console.txt > OUTPUT/east.console.diff`.
+- compare the sanitized and reference output, creating a diff
+  <br>i.e., `diff -u east.console.txt OUTPUT/east.console.txt > OUTPUT/east.console.diff`.
 
 - the lack of differences, along with other checks, determine when a test passes
 
@@ -107,7 +102,7 @@ There's several strategies
   from either `west` or `road` to `east`.
 
   The test directory contains scripts matching `*.init.sh`, `*run.sh` and `final.sh`.
-  For instance, `eastinit.sh` and `westrun.sh`.  Its assumed the domains should run `linux`.
+  <br>For instance, `eastinit.sh` and `westrun.sh`.  Its assumed the domains should run `linux`.
   Commands from the scripts are fed to the domains in the order:
 
   + `{nic,east,...}init.sh`
@@ -115,20 +110,22 @@ There's several strategies
   + `{nic,east,...}run.sh`
   + `final.sh` - run on all domains
 
+  IKEv1 tests aren't typically simple.
+
 - complex variant #1; subject to change
 
-  Sometimes more complex interactions are required.
-  For instance, a test needing to initiate both ends (almost) simultaneously.
-  For instance, a test needing to confirm that the peer completed an operation (looking at you IKEv1!).
+  Sometimes more complex interactions are required.  For instance:
+  + a test needing to initiate both ends (almost) simultaneously.
+  + a test needing to confirm that the peer completed an operation (we're looking at you IKEv1!).
 
   The test directory contains `NN-*.sh` scripts.  For  instance `01-east-init.sh`, `03-west-run.sh`.
-  The commands from the scripts are fed to the domains based on lexographic order (as a bonus `final.sh` is also run).
+  The commands from the scripts are fed to the domains based on lexographic order of the files (as a bonus `final.sh` is also run).
 
 - complex variant #2; subject to change
 
-  Sometimes tests need to run on different platforms (OS, ...).
-  For instance, an interop between `racoon` on `NetBSD` and `Libreswan` on `Linux`.
-  For instance, a sniff test on `Debian`.
+  Sometimes tests need to run on different platforms (OS, ...).  For instance:
+  + an interop between `racoon` on `NetBSD` and `Libreswan` on `Linux`.
+  + a sniff test on `Debian`.
 
   These tests use a file matching `*.in`.  For instance, `linuxeast-netbsdwest.in`.
 
