@@ -16,9 +16,10 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   at both `libreswan` and your local clone.  It makes pulling in
   upstream changes easier (and avoids a fight with GitHub).
 
-  Branches are your call.  We find having a separate build tree
+  Branches are your call.  We find having a separate local build tree
   for each problem is easier then a single build tree with lots of
-  branches; however that does require more disk space.
+  branches; however that does require more disk space.  Either way, the
+  the build trees should point into your clone of libreswan on github.
 
 - hack away
 
