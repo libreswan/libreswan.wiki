@@ -1,6 +1,7 @@
 Submissions must comply to all GSoC [rules](https://summerofcode.withgoogle.com/rules).
 <br>The document [What is Google Summer of Code?](https://google.github.io/gsocguides/student/),
-and is part of the [GSoC Guides](https://developers.google.com/open-source/gsoc/resources/guide) is far more digestible.
+which is part of the [GSoC Guides](https://developers.google.com/open-source/gsoc/resources/guide),
+is far more digestible.
 
 We strongly urge you to read up on the [previous student
 projects](./Completed-Projects).
