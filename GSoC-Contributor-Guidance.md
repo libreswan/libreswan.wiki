@@ -3,7 +3,20 @@ Submissions must comply to all GSoC rules.
 We strongly urge you to read up on the [previous student
 projects](./Completed-Projects).
 
-### First Step
+## AI Policy
+
+Don't be lazy, the result won't impress:
+
+- don't use AI to generate your proposal
+  <br>For written English, we strongly prefer your local English dialect and its idioms over AI generated text (we are ok with tools like spell checkers; be sure to set them to your local dialect).
+- don't use AI to estimate your proposal
+  <br>You can use AI to help understand the code and find issues; but use human analysis to confirm its correct.
+- don't use AI to write code
+  <br>You won’t learn anything, and if you can’t tell if AI did it right, you shouldn’t show it to anyone else either.
+
+This is what [GSoC](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) says.
+
+## First Step
 
 - send a brief e-mail to **gsoc at libreswan.org**
   <br>(the archives are not public)
@@ -26,7 +39,7 @@ projects](./Completed-Projects).
   Please resist the temptation to contact individual developers
   directly or via social media.
 
-### Next steps
+## Next steps
 
 - see if you can get Libreswan working on your machine
 
@@ -92,7 +105,7 @@ If implementing an RFC, read the RFC and ask us any questions you
 have.
 
 
-### Glossary
+## Glossary
 
 #### What do we mean by Difficulty?
 
