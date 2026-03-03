@@ -1,4 +1,6 @@
-Submissions must comply to all GSoC rules.
+Submissions must comply to all GSoC [rules](https://summerofcode.withgoogle.com/rules).
+<br>The document [What is Google Summer of Code?](https://google.github.io/gsocguides/student/),
+and is part of the [GSoC Guides](https://developers.google.com/open-source/gsoc/resources/guide) is far more digestible.
 
 We strongly urge you to read up on the [previous student
 projects](./Completed-Projects).
@@ -14,7 +16,7 @@ Don't be lazy, the result won't impress:
 - don't use AI to write code
   <br>You won’t learn anything, and if you can’t tell if AI did it right, you shouldn’t show it to anyone else either.
 
-This is what [GSoC](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) says.
+You may find [GSoC](https://docs.google.com/document/d/1jglptdn_DovOxjwuhzORn3QhYoeBcToS7ymk3IIWHKY/edit?tab=t.0#heading=h.ib59d98mnz6q) interesting reading.
 
 ## First Step
 
