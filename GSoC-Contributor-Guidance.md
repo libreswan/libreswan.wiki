@@ -49,8 +49,6 @@ Alternatively, if you just have questions, then please feel free to contact us e
 
 ## Next steps
 
-- see if you can set things up so you're on [IRC](./IRC)
-
 - get Libreswan working on your machine
 
   Most Linux distros and FreeBSD provide a prebuilt Libreswan package.
@@ -83,7 +81,8 @@ Alternatively, if you just have questions, then please feel free to contact us e
 
 - look through Libreswan's [bug database](https://github.com/libreswan/libreswan/issues)
 
-  If a task or bug looks interesting and you'd like to work on it (submit a Pull Request),
+  If a task or bug looks interesting and you'd like to work on it (i.e.,
+  submit a [Pull Request](./Hacking:-Git,-GitHub,-and-Pull-Requests)),
   either drop an e-mail to gsoc@ or add a note to the bug asking about it.
 
   Just remember that tasks are often heavy on assumed
@@ -91,7 +90,10 @@ Alternatively, if you just have questions, then please feel free to contact us e
   tasks (such as output tweaks) can require a deceptive amount of work
   (such as test-suite updates).
 
+  For some hints on 
   **Do not "claim" bugs.**
+
+- see if you can set things up so you're on [IRC](./IRC)
 
 - review the Preferred Skills
 
