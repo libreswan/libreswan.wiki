@@ -63,10 +63,22 @@ Now editorialize your work (aka rewrite your own history):
   We're telling a story and sometimes the story reads better when
   told a different way.
 
-- maybe, just maybe, consider a rebase
+- should I rebase?
 
-- BUT DO NOT merge mainline into your branch (unless asked)
+  Maybe?
 
+  + it invalidates testing done so far
+  + it can easily go pear shaped - `git rebase --abort` is your friend - but
+  + it's a good way to bring in mainline changes you require
+
+- should I merge mainline into my branch?
+
+  **NO**.
+
+  When we go to merge the pull request into mainline, the result is a tangled mess.
+
+  (There's probably an exception for long lived GSoC branches, which need all changes to be on a single branch, but lets ignore that for now).
+  
 And check it is ready:
 
 - confirm all the commits build
@@ -92,6 +104,8 @@ Creating a Pull Request:
 Things will now look something like:
 
 ```
+         .-FIX-.
+        /       \
   .---MAIN-MAIN-MAIN-...
    \
     `-CODE-TEST-... <- your branch
@@ -100,6 +114,8 @@ Things will now look something like:
 Once it's reviewed and OK, it will be merged as in:
 
 ```
+         .-FIX-.
+        /       \
   .---MAIN-MAIN-MAIN-Merge:
    \                  /
     `-CODE-TEST------'
