@@ -92,9 +92,9 @@ the units or tens then see [Entropy matters](./HOWTO:-Entropy-matters)
 
 ### Install Dependencies
 
-| Why                         | Fedora                                                                       | Mint (debian)                                                                                                                                      |
+| Why                         | Fedora                                                                       | Debian 13                                                                                                                                      |
 |-----------------------------|------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Basics                      | `sudo dnf install -y make git gitk patch xmlto python3-pexpect curl tar` | `sudo apt-get install -y make make-doc git gitk xmlto python3-pexpect curl tar`
+| Basics                      | `sudo dnf install -y make git gitk patch xmlto python3-pexpect curl tar` | `sudo apt-get install -y make git gitk xmlto python3-pexpect curl tar`
 | Virtualization              | `sudo dnf install -y qemu virt-install libvirt-daemon-kvm libvirt-daemon-qemu` | `sudo apt install -y qemu virtinst libvirt-clients libvirt-daemon libvirt-daemon-system libvirt-daemon-driver-qemu libosinfo-query qemu-system-x86?`
 | Build BSD Boot CDs | `sudo dnf install -y dvd+rw-tools` | `sudo apt-get install -y dvd+rw-tools`
 | Build Web Pages | `sudo dnf install -y jq typescript` | `sudo apt-get install -y jq node-typescript`
