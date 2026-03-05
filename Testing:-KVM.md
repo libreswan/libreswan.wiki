@@ -14,10 +14,26 @@ For an overview of the network see [Topology](./Testing:-Topology).
 
 ## TL;DR?
 
-You must set up your host system; then try:
+You must set up your host system.  But then try:
+
 ```
 git clone https://github.com/libreswan/libreswan
-./kvm install check
+cd libreswan
+./kvm install
+./kvm check testing/pluto/my-test
 ```
 
 But we recommend that you go through the numbered steps.
+
+## `./kvm`
+
+The KVM test framework is driven using the top level script `./kvm`.
+
+- it supports tab completion
+
+  Add `complete -o filenames -C './kvm' ./kvm` to `.bashrc`.
+
+- it supports sequences
+
+  For instance `./kvm install check` is short hand for `./kvm install
+  && ./kvm check`
