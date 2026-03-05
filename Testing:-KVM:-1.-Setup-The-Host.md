@@ -32,6 +32,8 @@ echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -
 
 ## Fight SELinux
 
+If you're lucky you don't have SELinux, but if you do ...
+
 SELinux blocks some actions that we need.  We have not created any
 SELinux rules to avoid this.  To check the current settings:
 
@@ -95,6 +97,8 @@ the units or tens then see [Entropy matters](./HOWTO:-Entropy-matters)
 Start the "collection of modular daemons that replace functionality
 previously provided by the monolithic libvirtd daemon":
 
+#### Fedora?
+
 ```
 for drv in qemu network nodedev nwfilter secret storage interface ; do
    sudo systemctl unmask virt${drv}d.service
@@ -109,12 +113,15 @@ for drv in qemu network nodedev nwfilter secret storage ; do
 done
 ```
 
-There should be no errors and warnings.
+#### Debian?
+
+Check qemu documentation.
+
 
 ## Stop libvirt daemons shutting down
 
 By default the libvirt daemons timeout and shutdown after 120 seconds
-(surely systemd will restart them!). It turns out this hasn't worked so
+(surely systemd will restart them!).  It turns out this hasn't worked so
 well:
 
 - [libvirt clients hang because virtnetworkd.service misses when
@@ -152,7 +159,7 @@ EnvironmentFile=
 
 You need to add yourself to the group that QEMU/KVM uses when writing
 to /var/lib/libvirt/qemu.  On Fedora it is 'qemu', and on Debian it is
-'kvm'.  Something like:
+'libvirt-qemu'.
 
 ```
 sudo usermod -a -G $(stat --format %G /var/lib/libvirt/qemu) $(id -u -n)
@@ -192,4 +199,4 @@ complete -o filenames -C './kvm' ./kvm
 ```
 
 is added to `.bashrc` then tab completion with `./kvm` will include both
-commands and directories.
+commands and directories; and using `./kvm` becomes a lot easier.
