@@ -27,7 +27,7 @@ different mechanisms:
 |initsystem testing|yes|no|?|
 |Post-mortem|yes|no|?|core, leaks|?|
 |Interop testing|strongswan (Linux, FreeBSD)<br/>iked (OpenBSD)<br/>racoon (NetBSD)<br/>racoon2 (NetBSD)|Linux strongswan?|?|
-|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)||?|
+|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)|On Windows, creating a Fedora VM then using that to build/test using namespaces may be your only option|?|
 
 ## How tests work
 
