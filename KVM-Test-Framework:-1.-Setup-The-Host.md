@@ -197,13 +197,8 @@ sudo chmod g+w /var/lib/libvirt/qemu
 
 Arguably we should run libvirt as a normal user instead.
 
-## Enable Tab Completion of `./kvm`
-
-If this:
+## Validate things
 
 ```
-complete -o filenames -C './kvm' ./kvm
+virt-host-validate
 ```
-
-is added to `.bashrc` then tab completion with `./kvm` will include both
-commands and directories; and using `./kvm` becomes a lot easier.
