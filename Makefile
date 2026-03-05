@@ -7,6 +7,7 @@ SECTIONS += Completed-Projects
 SECTIONS += IRC
 SECTIONS += History
 SECTIONS += Testing
+SECTIONS += KVM-Test-Framework
 SECTIONS += Hacking
 SECTIONS += Internals
 SECTIONS += Security

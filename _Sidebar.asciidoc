@@ -78,22 +78,26 @@ link:./History[History]
 ====
 * link:./Testing:-2017-NG[2017 NG]
 * link:./Testing:-Docker[Docker]
-* link:./Testing:-KVM[KVM]
-* link:./Testing:-KVM:-1.-Setup-The-Host[KVM: 1. Setup The Host]
-* link:./Testing:-KVM:-2.-Configure-Testing[KVM: 2. Configure Testing]
-* link:./Testing:-KVM:-3.-Compile-Libreswan[KVM: 3. Compile Libreswan]
-* link:./Testing:-KVM:-4.-Test-Libreswan[KVM: 4. Test Libreswan]
-* link:./Testing:-KVM:-5.-Accessing-The-Console[KVM: 5. Accessing The Console]
-* link:./Testing:-KVM:-Bisecting[KVM: Bisecting]
-* link:./Testing:-KVM:-Debugging-Pluto[KVM: Debugging Pluto]
-* link:./Testing:-KVM:-Internals[KVM: Internals]
-* link:./Testing:-KVM:-Logging-In-Using-SSH[KVM: Logging In Using SSH]
-* link:./Testing:-KVM:-Setup-a-Web-Server[KVM: Setup a Web Server]
-* link:./Testing:-KVM:-Workflows[KVM: Workflows]
 * link:./Testing:-Namespace[Namespace]
 * link:./Testing:-Namespace-Magic[Namespace Magic]
 * link:./Testing:-Performance[Performance]
 * link:./Testing:-Topology[Topology]
+====
+
+.link:./KVM-Test-Framework[KVM Test Framework]
+[%collapsible]
+====
+* link:./KVM-Test-Framework:-1.-Setup-The-Host[1. Setup The Host]
+* link:./KVM-Test-Framework:-2.-Configure-Testing[2. Configure Testing]
+* link:./KVM-Test-Framework:-3.-Compile-Libreswan[3. Compile Libreswan]
+* link:./KVM-Test-Framework:-4.-Test-Libreswan[4. Test Libreswan]
+* link:./KVM-Test-Framework:-5.-Accessing-The-Console[5. Accessing The Console]
+* link:./KVM-Test-Framework:-6.-Maintenance-and-Internals[6. Maintenance and Internals]
+* link:./KVM-Test-Framework:-7.-Common-Tasks[7. Common Tasks]
+* link:./KVM-Test-Framework:-Bisecting[Bisecting]
+* link:./KVM-Test-Framework:-Debugging-Pluto[Debugging Pluto]
+* link:./KVM-Test-Framework:-Logging-In-Using-SSH[Logging In Using SSH]
+* link:./KVM-Test-Framework:-Setup-a-Web-Server[Setup a Web Server]
 ====
 
 .Hacking
