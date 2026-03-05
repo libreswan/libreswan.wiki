@@ -4,6 +4,10 @@ specifically Debian and Fedora.
 Running on BSD may be possible with some work; Windows is a total
 unknown.
 
+## TL;DR?
+
+Sorry this one has no shortcut.
+
 ## Check Virtualization is enabled in the BIOS
 
 Virtualization needs to be enabled by the BIOS during boot.
