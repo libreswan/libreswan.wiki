@@ -1,6 +1,4 @@
-## Compiling (and install) Libreswan on the VMs
-
-### TL;DR
+## TL;DR
 
 To compile and install Libreswan on the LINUX VM (the default), run:
 
@@ -11,6 +9,12 @@ To compile and install Libreswan on the LINUX VM (the default), run:
 (By default, Libreswan is only built on the LINUX VM (a stable version
 of Fedora)).
 
+## Compiling Libreswan
+
+To compile libreswan ready for VM testing, use:
+```
+./kvm install
+```
 Should the build fail, the VM's console can be accessed using:
 
 ```
@@ -30,7 +34,7 @@ using:
 
 typically this isn't needed.
 
-### Building On Other Platforms
+## Building On Other Platforms
 
 To compile and install Libreswan on other platform run:
 
