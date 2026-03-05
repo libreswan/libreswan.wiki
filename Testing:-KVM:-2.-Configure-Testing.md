@@ -1,6 +1,16 @@
 The KVM test framework, with a bit of tweaking, supports having
 multiple source trees, each running tests independently.
 
+## TL;DR?
+
+try running:
+```
+./kvm install check
+```
+and fix the messages
+
+## Makefile.inc.local
+
 The file `Makefile.inc.local`, in Libreswan's source tree, can be used
 to configure how KVM is used to run tests.
 
