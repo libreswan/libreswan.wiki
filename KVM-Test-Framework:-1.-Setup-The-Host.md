@@ -168,7 +168,10 @@ to /var/lib/libvirt/qemu.  On Fedora it is 'qemu', and on Debian it is
 ```
 sudo usermod -a -G $(stat --format %G /var/lib/libvirt/qemu) $(id -u -n)
 ```
-
+and possibly:
+```
+sudo usermod -a -G $(stat --format %G /dev/kvm) $(id -u -n)
+```
 After this you will will need to re-login (or run `sudo su - $(id -u
 -n)`.
 
