@@ -3,16 +3,15 @@ multiple source trees, each running tests independently.
 
 ## TL;DR?
 
-try running:
+Try running:
 ```
-./kvm install check
+./kvm install check testing/pluto/ikev2-05-psk
 ```
-and fix the messages
+It will use a very simple configuration; but is likely sufficient for running one or two tests manually.
 
-## Makefile.inc.local
+## Create Makefile.inc.local
 
-The file `Makefile.inc.local`, in Libreswan's source tree, can be used
-to configure how KVM is used to run tests.
+`Make` variables set in the file `Makefile.inc.local` control how KVM is configured to run tests.
 
 If you haven't already, create a local clone of libreswan:
 
@@ -46,56 +45,40 @@ The pool directory is used used to store:
   + VM disk images
   + scratch files
 
-It can get quite large.  It can and should be shared between build
+The directory can get large.  It can and should be shared between build
 trees (this reflects libvirt which has a single name space for
-domains).  \$(KVM_PREFIX) (see further down) addresses the lack of
-name spaces.
+domains).
 
-By default \$(top_srcdir)/../pool (../pool) is used (that is, adjacent
-to your source tree). It will need to be created.
-
-Alternatively the shared pool directory can be specified explicitly by
-setting the make variable KVM_POOLDIR in Makefile.inc.local vis:
+The default is `../pool`.  i.e., adjacent
+to your source tree. It will need to be created:
 
 ```
-mkdir KVM_POOLDIR=/home/libreswan/pool
-echo KVM_POOLDIR=/home/libreswan/pool >> Makefile.inc.local
+cd libreswan
+mkdir -p ../pool
 ```
 
-## Configure \$(KVM_LOCALDIR) to store test domain disks in /tmp/pool (tmpfs) (optional)
+To change the pool directories location, set `$(KVM_POOLDIR)`
+in `Makefile.inc.local`.
 
-By default, disk mages are stored in \$(KVM_POOLDIR) (see above).
-Since the test VM disk images do not need long-term storage (i.e.,
-survive a reboot), \$(KVM_LOCALDIR) can be used to specify that test
-VM disk images are stored in /tmp vis:
-
-```
-echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local
-```
-
-This has the advantage of eliminating physical disk I/O as a bottle
-neck when accessing VM disk images; but the disadvantage of needing to
-re-build the test disk images after a reboot.
-
-## Configure \$(KVM_PREFIX) to allow allow multiple build trees on a machine (optional)
+## Configure $(KVM_PREFIX) to allow allow multiple build trees on a machine (optional)
 
 By default the domains and networks are assigned names such as linux,
 east, 198_18_1, et.al..  The problem is that these names are not
 unique between build trees, and as a result, all build trees try to
 use the same domains and networks.
 
-The "fix" is to define \$(KVM_PREFIX) in Makefile.inc.local, giving it
-a different value in each build tree. For instance:
+The "fix" is to set `$(KVM_PREFIX)` to a unique (but short) value in `Makefile.inc.local`
+in each build tree.  All test specific files will then use that as a prefix, vis:
 
 ```
-$ cat libreswan-a/Makefile.inc.local
+$ cat libreswan-alpha/Makefile.inc.local
 KVM_PREFIX=a.
-$ cat libreswan-b/Makefile.inc.local
+$ cat libreswan-beta/Makefile.inc.local
 KVM_PREFIX=b.
 ```
 
-will use names such as a.linux et.al. in the first tree and b.linux
-et.al. in the second tree.
+The first build tree `libreswan-alpha` will use the prefix `a.`, for instance `a.linux`;
+and the second build tree `libreswan-beta` will use `b.linux` et.al.
 
 For convenience, commands such as:
 
@@ -106,30 +89,47 @@ libreswan-a$ ./kvm sh linux
 will log into the current build tree's domain (here a.linux).
 
 Note: due to limitations in the network stack (interfaces have a limit
-of 16 characters) (the prefix needs to be short).
+of 16 characters) (the prefix needs to be really short).
 
-## Configure \$(KVM_WORKERS) to run things in parallel (Optional)
+## Tuning
+
+The following tweaks, while not necessary, speed up test runs.
+
+### **danger** Point $(KVM_LOCALDIR) at /tmp/pool (tmpfs)
+
+By default, all KVM disk images are stored in $(KVM_POOLDIR)
+which is assumed to be permanent storage.
+
+Since the build and test VMs are transient, their disk images can
+instead be kept in temporary storage, namely `/tmp`.
+
+**DANGER: this assumes you're using a dedicated machine (look up problems with /tmp and security).**
+
+In `Makefile.inc.local`, point the `make` variable `$(KVM_LOCALDIR)` at `/tmp/pool` vis:
+```
+echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local
+```
+
+This has the advantage of eliminating physical disk I/O as a bottle
+neck when accessing VM disk images; but the disadvantage of needing to
+re-build the build and test VM disk images after a reboot.
+
+### Configure \$(KVM_WORKERS) to run things in parallel (Optional)
 
 By default all operations (building and testing) is serialized (even
 the VMs are given only one CPU!). If the host has plenty of cores then
-the parallelism can be increased using \$(KVM_WORKERS). It does the
+the parallelism can be increased using $(KVM_WORKERS).  It does the
 following:
 
-\- assigns \$(KVM_WORKERS) CPUs to the build VMs - runs
-`make -j $(KVM_WORKERS)` when building and installing libreswan - runs
-\$(KVM_WORKERS) tests in parallel
+- assigns `$(KVM_WORKERS)` CPUs to the build VMs
+- builds using `make -j $(KVM_WORKERS)`
+- creates `$(KVM_WORKERS)` instances of the test VMs and runs them in parallel
 
-To make running tests in parallel possible \$(KVM_PREFIX) and the
-numbers 1..\$(KVM_WORKERS) are combined to generate unique domain and
-network names.  For instance, with:
+For instance:
 
 ```
 KVM_PREFIX=a.
 KVM_WORKERS=3
 ```
 
-the prefixes a., a2, a3 are used generating the names a.east, a2east,
-a3east, et.al.
-
-Note: \$(KVM_WORKERS) is ignored when \$(KVM_PREFIX) is not set. This
-might be a bug.
+(the prefixes `a.`, `a2`, `a3` are used to make test VMs unique).
