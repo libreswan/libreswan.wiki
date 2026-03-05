@@ -60,7 +60,9 @@ mkdir -p ../pool
 To change the pool directories location, set `$(KVM_POOLDIR)`
 in `Makefile.inc.local`.
 
-## Configure $(KVM_PREFIX) to allow allow multiple build trees on a machine (optional)
+## Configure $(KVM_PREFIX) to allow allow multiple build trees on a machine
+
+Optional, but highly recommended.
 
 By default the domains and networks are assigned names such as linux,
 east, 198_18_1, et.al..  The problem is that these names are not
@@ -95,15 +97,15 @@ of 16 characters) (the prefix needs to be really short).
 
 The following tweaks, while not necessary, speed up test runs.
 
-### **danger** Point $(KVM_LOCALDIR) at /tmp/pool (tmpfs)
+### Configure $(KVM_LOCALDIR) store disks in tmpfs (`/tmp/pool`)
+
+**DANGER: this assumes you're using a dedicated machine (look up problems with /tmp and security).**
 
 By default, all KVM disk images are stored in $(KVM_POOLDIR)
 which is assumed to be permanent storage.
 
 Since the build and test VMs are transient, their disk images can
 instead be kept in temporary storage, namely `/tmp`.
-
-**DANGER: this assumes you're using a dedicated machine (look up problems with /tmp and security).**
 
 In `Makefile.inc.local`, point the `make` variable `$(KVM_LOCALDIR)` at `/tmp/pool` vis:
 ```
@@ -114,7 +116,7 @@ This has the advantage of eliminating physical disk I/O as a bottle
 neck when accessing VM disk images; but the disadvantage of needing to
 re-build the build and test VM disk images after a reboot.
 
-### Configure \$(KVM_WORKERS) to run things in parallel (Optional)
+### Configure \$(KVM_WORKERS) to run things in parallel
 
 By default all operations (building and testing) is serialized (even
 the VMs are given only one CPU!). If the host has plenty of cores then
