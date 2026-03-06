@@ -1,12 +1,12 @@
-There are two ways to run an individual test:
+There are two ways to run an individual test.  We'll refer to this as single-test mode.
 
-1.  the test to run can be specified on the command line:
+#### specify the test explicitly on the command line:
 
 ```
 kvm check testing/pluto/basic-pluto-01
 ```
 
-2.  the test is implied when running `kvm` from a test directory:
+#### run `./kvm` from the test directory in question
 
 ```
 cd testing/pluto/basic-pluto-01
@@ -14,41 +14,43 @@ cd testing/pluto/basic-pluto-01
 ../../../kvm diff
 ```
 
-But there's a catch:
+## Single-test mode skips post-mortem
 
-  _In single test mode, `./kvm` does not perform a full post-mortem on
-  the run test._
+In normal mode (i.e., running more than one test) `./kvm`
+performs additional post-mortem steps as each test completes.
+These steps helps to flush out common problems such as core dumps
+and memory leaks that often occur while `pluto` is shutting down.
+The steps include:
 
-When running multiple tests, `./kvm` includes the post-mortem steps:
-
-- shutting down pluto
-- checking for core files
+- shutdown down pluto
+- check for core files
 - destroying the VM
 
-Which can flush out some problems.  But single-test mode `./kvm` skips
-this step:
+In single-test mode `./kvm` skips the post-mortem steps, and instead:
 
-- pluto is left running
-- the domains are left up
+- leaves `pluto` running
+- leaves the test domains running
 
-Leaving things running means that, once the test has completed, it is possible to login and have a look around:
+This way, once the test has completed, it is possible to login, look around, and even debug `pluto`:
 
 ```
 ./kvm sh east
 east# ipsec status
-```
-
-and even attach a debugger to `pluto` before it is shutdown:
-
-```
-./kvm sh east
 east# gdb --pid $(pidof pluto)
 (gdb) shell ipsec stop &
 (gdb) continue
 ```
 
-To instead force post-mortem, add:
+## Forcing post-mortem in single-test mode
 
-`KVMRUNNER_FLAGS += --run-post-mortem`
+
+To force single-test mode to include the post-mortem steps, add:
+
+```
+KVMRUNNER_FLAGS += --run-post-mortem
+```
 
 to `Makefile.inc.local`.
+
+
+_Think of having `./kvm` skip post-mortem in single-test mode as the least worst option._
