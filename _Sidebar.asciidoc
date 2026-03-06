@@ -99,6 +99,7 @@ link:./History[History]
 * link:./KVM-Test-Framework:-Bisecting[Bisecting]
 * link:./KVM-Test-Framework:-Debugging-Pluto[Debugging Pluto]
 * link:./KVM-Test-Framework:-Logging-In-Using-SSH[Logging In Using SSH]
+* link:./KVM-Test-Framework:-Running-A-Single-Test[Running A Single Test]
 * link:./KVM-Test-Framework:-Setup-a-Web-Server[Setup a Web Server]
 ====
 

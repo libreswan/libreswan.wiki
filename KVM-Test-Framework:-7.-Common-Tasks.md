@@ -19,41 +19,6 @@ show the status of the currently running testsuite
 ./kvm kill
 kill the currently running testsuite
 
-## Running a single test
-
-There are two ways to run an individual test:
-
-1.  the test to run can be specified on the command line:
-
-    kvm check testing/pluto/basic-pluto-01
-2.  the test is implied when running `kvm` from a test directory:
-
-    cd testing/pluto/basic-pluto-01
-
-    ../../../kvm
-
-    ../../../kvm diff
-
-But there's a catch:
-
-- in batch mode `pluto` is shutdown at the end of the test
-
-
-this way additional post-mortem checks, such as for memory leaks and
-core dumps that rely on `pluto` being stopped, can be performed
-
-- in single test mode the system is left running
-
-
-this way it is possible to log in and look around the running system and
-attach a debugger to `pluto` before it is shutdown
-
-To instead force post-mortem, add:
-
-`KVMRUNNER_FLAGS += --run-post-mortem`
-
-to `Makefile.inc.local`.
-
 ## Working on individual tests
 
 The `modified` command can be used to limit the test run to just tests
