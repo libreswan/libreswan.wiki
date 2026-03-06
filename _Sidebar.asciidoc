@@ -103,7 +103,7 @@ link:./History[History]
 * link:./KVM-Test-Framework:-Running-In-The-Background[Running In The Background]
 * link:./KVM-Test-Framework:-Setup-a-Web-Server[Setup a Web Server]
 * link:./KVM-Test-Framework:-Testing-Old-Branches[Testing Old Branches]
-* link:./KVM-Test-Framework:-Update-Test-Results[Update Test Results]
+* link:./KVM-Test-Framework:-Updating-Test-Results[Updating Test Results]
 ====
 
 .Hacking
