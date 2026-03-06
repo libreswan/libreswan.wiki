@@ -22,7 +22,7 @@ Don't be lazy, the result won't impress:
 - don't use AI to write code
   <br>You won’t learn anything, and if you can’t tell if AI did it right, you shouldn’t show it to anyone else either.
 
-## First Step
+## First Steps
 
 - send a brief e-mail to **gsoc at libreswan.org**
   <br>(the archives are not public)
@@ -46,8 +46,14 @@ Don't be lazy, the result won't impress:
   Please resist the temptation to contact individual developers
   directly or via social media.
 
-Alternatively, if you just have questions, then please feel free to contact us either on the
-[developer mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or [IRC](./IRC).
+- Subscribe to the [developer mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev)
+
+  Don't worry, it is low volume.
+
+  The reason to subscribe is so that you see the occasional heads up
+  on significant internal changes.
+
+  This is also a good place to ask questions, the other is [IRC](./IRC).
 
 ## Next steps
 
