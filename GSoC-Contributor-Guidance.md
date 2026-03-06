@@ -51,14 +51,16 @@ Alternatively, if you just have questions, then please feel free to contact us e
 
 ## Next steps
 
-- get Libreswan working on your machine
+- get Libreswan working on **your** machine
 
   Most Linux distros and FreeBSD provide a prebuilt Libreswan package.
-  On NetBSD see pkgsrc/wip/libreswan-5.  On OpenBSD you'll need to build
-  from source.
+  <b>On NetBSD use `pkgsrc/wip/libreswan-5`; or build from source.
+  <b>On OpenBSD you'll need to build from source.
+  <b>Libreswan does not work on Windows; neither native, nor using
+  the Windows Subsystem for Linux (a Fedora VM might help).
 
   If you don't have VPN/IPsec experience, we are happy to give you a
-  client configuration to gain experience using libreswan to a real
+  client configuration to gain experience using Libreswan to a real
   VPN server.
 
 - look through the [IKEv2
@@ -71,15 +73,20 @@ Alternatively, if you just have questions, then please feel free to contact us e
   192.1.2.23 using UDP`.
 
 - look through the [source
-  code](https://github.com/libreswan/libreswan) and [test
-  framework](./Testing).
+  code](https://github.com/libreswan/libreswan)
 
-  (if you haven't already) Create a local copy and try building.
-  If you're more ambitious, try running a test.
+  (if you haven't already) Create a local copy and build Libreswan.
 
   One way to get familiar with the source code is, using the
   log messages from Libreswan establishing a connection as a pointer,
   trace how Libreswan works.
+
+- see if you can run a test
+
+  The testsuite is found in `testing/pluto/` in the source tree;
+  and [Testing](./Testing) page suggests several ways to get the testsuite running.
+
+  This may be a good point to contact us with questions and problems.
 
 - look through Libreswan's [bug database](https://github.com/libreswan/libreswan/issues)
 
