@@ -3,6 +3,7 @@ SECTIONS += HOWTO
 SECTIONS += GSoC-Contributor-Guidance
 SECTIONS += GSoC-2026-Code-Project-Ideas
 SECTIONS += Completed-Projects
+SECTIONS += GSoC-Contributor-Guidance-pre-2026-AI
 # SECTIONS += GSoD-Documentation-Project-Ideas
 SECTIONS += IRC
 SECTIONS += History
