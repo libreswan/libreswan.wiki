@@ -8,14 +8,22 @@ This is a quick guide to run libreswan tests using namespaces.
   work for basic testing if you know how to install the dependencies.
   And the the exact output may vary slightly.
 
-# Prepare host for libreswan testing
+## Are you running Fedora?
+
+The testsuite's reference output, for the most part, assumes tools from the current Fedora release.
+
+For instance, the output from `ip` will likely be different on Debian, or an old Red Hat release and this will cause failures.
+
+Hence, consider installing Fedora.
+
+## Prepare host for libreswan testing
 
 The namespace based tests can be run on a real machine (server, laptop)
 or in a virtual machine (kvm,libvirt,qemu etc). Since namespace tests
 can run in parallel, having more CPU's will allow you to run more tests
 in parallel.
 
-## sudo without password
+### sudo without password
 
 To run sudo without password, your user needs to be in the wheel group.
 Ensure you have the following line enabled in /etc/sudoers
@@ -29,7 +37,7 @@ Check if you can run sudo without password prompt:
 
 If this command asks for a password, check /etc/sudoers and fix it.
 
-## install test RPM dependencies
+### install test RPM dependencies
 
 On fedora, no additional repositories are needed.
 
@@ -41,7 +49,7 @@ Run the following command to install all dependencies:
 
     sudo make install-testing-rpm-dep
 
-## install libresswan to run tests in namespace
+### install libresswan to run tests in namespace
 
 There are 2 ways to test a specific libreswan build.
 
@@ -65,19 +73,19 @@ using "make rpm" or "make kvm-rpm".
     git clone https://github.com/libreswan/libreswan libreswan.git
     cd libreswan.git
 
-### installing the libreswan rpm to test
+#### installing the libreswan rpm to test
 
 When libreswan is installed from rpm and if you want gdb backtrace
 support in case a test run causes pluto.. to crash, also install the
 source/debuginfo libreswan rpms that belong to the binary rpm.
 
-## testing-rpm package or /usr/local install
+### testing-rpm package or /usr/local install
 
 First, clone the libreswan repository even if you are going to test a
 libreswan rpm. We will use this to get the latest testing infrastructure
 and the latest available tests.
 
-### installing the libreswan from source to test
+#### installing the libreswan from source to test
 
 If you are testing from a libreswan git directory, first ensure no rpm
 is installed, then install libreswan:
@@ -103,7 +111,7 @@ code for a quick test. Note that any changes to code that are not
 committed are still being used when running make install. As opposed to
 "make rpm" or "make kvm-rpm" build from committed code.
 
-### Creating custom libreswan rpm for testing
+#### Creating custom libreswan rpm for testing
 
 You can get the best of both worlds by using the libreswan.git directory
 to write code, and then create and install this code based via an rpm.
@@ -115,7 +123,7 @@ the rpm. You can use one commit and whenever making more changes, run
     # use the rpm version created by the above command
     rpm -Uhv libreswan-3.31rc827_gc9aa82b8a6_master.x86_64.rpm
 
-### Advanced use: Creating custom libreswan rpm on Fedora for debugging
+#### Advanced use: Creating custom libreswan rpm on Fedora for debugging
 
 NOTE : this need a git repository. Any non committed code will be
 ignored.
@@ -147,11 +155,11 @@ Few extra options to help debug add the following to Makefile.inc.local
     ./testing/x509/dist_certs.py
     ./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
 
-# general setup of tests
+## general setup of tests
 
 TODO
 
-# Running a single test
+## Running a single test
 
 All the tests can be found in the testing/pluto directory. Each test has
 its own directory. It will contain ipsec configuration files, shell
@@ -176,7 +184,7 @@ namespace occasionally. If you see a python error about creating a
 namespace, just ignore it and rerun the test. We hope to fix this issue
 in the near future.
 
-# Doing a partial or full test run
+## Doing a partial or full test run
 
 A list of available tests are located in the file
 testing/pluto/TESTLIST. Tests marked with "good" should pass. Tests
@@ -188,14 +196,14 @@ run, issue:
 Note: we are working on extending support to all tests. Some of these
 are not complete yet.
 
-# Test results
+## Test results
 
 When doing a full testrun, the test results can be published on a
 website. This is not yet working for namespace based testing. To see the
 libvirt/kvm based website results of full test runs, see
 \[testing.libreswan.org testing.libreswan.org\].
 
-## unsupported tests
+### unsupported tests
 
 As of 2019 December, several tests are hard to run in namespaces. Some
 can possibly be made to run, with varying amount of effort and
@@ -250,7 +258,7 @@ are working and for others -- Again, patches are welcome :)
 
 - can not run xfrmi and systemd-networkd tests.
 
-## future ideas
+### future ideas
 
 - Tracking coredumps.
 
@@ -278,7 +286,7 @@ core.
   namespace, re-running test won't able to clean up previous run. Is
   there a way to detect this situation?
 
-## Debugging a test
+### Debugging a test
 
 Sometimes it can be useful to have a shell within the namespace to do
 some manual commands, such as "ipsec status". You can enter the
@@ -302,7 +310,7 @@ NOTE: exit the namespace before re-running the test. Otherwise next test
 run will not be able to cleanup. Previous run will consume resources. If
 you are in gdb pluto will not exit..
 
-### attaching gdb inside namespace
+#### attaching gdb inside namespace
 
 e.g
 
@@ -319,7 +327,7 @@ will drop you into the namespace. Inside that name space
 NOTE: "pidof pluto" may return several pids, including pluto running in
 other namesapces
 
-## note well when creating tests
+### note well when creating tests
 
 - Do not create temp files in /tmp. /tmp is shared between testruns
   (sockets..). e.g tpcpdump pid file should be full name. avoid
@@ -330,20 +338,20 @@ other namesapces
 - Do not use pidof pluto in tests. or pidof tcpdump. pidof will return
   processes running in other namespaces too.
 
-## running namespace tests on Debian
+### running namespace tests on Debian
 
 <https://lists.libreswan.org/pipermail/swan-dev/2020-June/003848.html>
 
-### Setup on Debian
+#### Setup on Debian
 
 Testing use a several of packages. To install them
 
     make install-testing-deb-dep
 
-### to be fixed
+#### to be fixed
 
 - Tests with hardcoded /etc/ipsec.d a few certificate tests or crl tests
   may need more work
 - strongswan install would conflict with libreswan /usr/sbin/ipsec
 
-## For more read [Namespace testing details](./Testing:-Namespace-Magic)
+### For more read [Namespace testing details](./Testing:-Namespace-Magic)
