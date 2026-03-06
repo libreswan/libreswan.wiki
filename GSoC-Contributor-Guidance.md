@@ -54,9 +54,9 @@ Alternatively, if you just have questions, then please feel free to contact us e
 - get Libreswan working on **your** machine
 
   Most Linux distros and FreeBSD provide a prebuilt Libreswan package.
-  <b>On NetBSD use `pkgsrc/wip/libreswan-5`; or build from source.
-  <b>On OpenBSD you'll need to build from source.
-  <b>Libreswan does not work on Windows; neither native, nor using
+  <br>On NetBSD use `pkgsrc/wip/libreswan-5`; or build from source.
+  <br>On OpenBSD you'll need to build from source.
+  <br>Libreswan does not work on Windows; neither native, nor using
   the Windows Subsystem for Linux (a Fedora VM might help).
 
   If you don't have VPN/IPsec experience, we are happy to give you a
