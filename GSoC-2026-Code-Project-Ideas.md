@@ -1,6 +1,6 @@
 [Libreswan](http://github.com/libreswan) is an [Internet Key
 Exchange](https://www.rfc-editor.org/rfc/rfc7296.html) (IKE)
-implementation that runs on Linux, FreeBSD, NetBSD and OpenBSD.
+implementation that is developed and runs on Linux, FreeBSD, NetBSD and OpenBSD.
 
 While the original IKE and IPsec protocols were drafted in 1998, the
 need to deal with an ever changing and increasingly hostile world,
