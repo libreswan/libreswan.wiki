@@ -79,14 +79,17 @@ Alternatively, if you just have questions, then please feel free to contact us e
 
   One way to get familiar with the source code is, using the
   log messages from Libreswan establishing a connection as a pointer,
-  trace how Libreswan works.
+  trace how Libreswan works.  To get specific, work out from the function
+  `initiate_v2_IKE_SA_INIT_request()`.
+
+  The wiki also contains notes (some getting old) about Libreswan internals
 
 - see if you can run a test
 
   The testsuite is found in `testing/pluto/` in the source tree;
   and [Testing](./Testing) page suggests several ways to get the testsuite running.
 
-  This may be a good point to contact us with questions and problems.
+  This may also be a good time to contact us with any questions.
 
 - look through Libreswan's [bug database](https://github.com/libreswan/libreswan/issues)
 
