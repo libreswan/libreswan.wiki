@@ -95,12 +95,15 @@ link:./History[History]
 * link:./KVM-Test-Framework:-4.-Test-Libreswan[4. Test Libreswan]
 * link:./KVM-Test-Framework:-5.-Accessing-The-Console[5. Accessing The Console]
 * link:./KVM-Test-Framework:-6.-Maintenance-and-Internals[6. Maintenance and Internals]
-* link:./KVM-Test-Framework:-7.-Common-Tasks[7. Common Tasks]
 * link:./KVM-Test-Framework:-Bisecting[Bisecting]
 * link:./KVM-Test-Framework:-Debugging-Pluto[Debugging Pluto]
 * link:./KVM-Test-Framework:-Logging-In-Using-SSH[Logging In Using SSH]
+* link:./KVM-Test-Framework:-Running-A-Custom-Kernel[Running A Custom Kernel]
 * link:./KVM-Test-Framework:-Running-A-Single-Test[Running A Single Test]
+* link:./KVM-Test-Framework:-Running-In-The-Background[Running In The Background]
 * link:./KVM-Test-Framework:-Setup-a-Web-Server[Setup a Web Server]
+* link:./KVM-Test-Framework:-Testing-Old-Branches[Testing Old Branches]
+* link:./KVM-Test-Framework:-Update-Test-Results[Update Test Results]
 ====
 
 .Hacking
