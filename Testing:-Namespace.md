@@ -340,7 +340,9 @@ other namesapces
 
 ### running namespace tests on Debian
 
-<https://lists.libreswan.org/pipermail/swan-dev/2020-June/003848.html>
+See the June 2020 post [Namespace based testing for Ubuntu/Debian
+mostly working
+now](https://lists.libreswan.org/archives/list/swan-dev@lists.libreswan.org/thread/VDS7S677Q6MRXB6EII2OQ2OK4XMRA3AX/)
 
 #### Setup on Debian
 

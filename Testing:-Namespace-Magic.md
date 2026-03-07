@@ -138,7 +138,9 @@ So mostly it will only run on the initiator.
 
 ## proxy arp route missing on east
 
-<https://lists.libreswan.org/pipermail/swan-dev/2019-September/003434.html>
+See the 20 Sep 2019 post [extract MAC address from "ip -o link sow dev
+eth0" -
+awk](https://lists.libreswan.org/archives/list/swan-dev@lists.libreswan.org/thread/CTUXOYNU4NO5GX4EPH2OZDG7J5HQVKHZ/)?
 
 ## MAC address mismatch
 

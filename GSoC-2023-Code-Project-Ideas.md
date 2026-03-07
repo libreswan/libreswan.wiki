@@ -26,17 +26,18 @@ a real VPN server.
 
 **Google Summer of Code Ideas Page**
 
-While IKE and IPsec have been around for almost 20 years, like SSL/TLS,
-the protocols are still evolving and getting new features to deal with
-an ever changing world. The Libreswan Project's core developers have
-come up with a list of projects that they believe would be interesting
-for students to work on. The mentors have a personal interest in these
-projects as well. If any of these projects look interesting to you, feel
-free to contact the developers either on the [developer
-mailinglist](https://lists.libreswan.org/mailman/listinfo/swan-dev) or
-the **\#libreswan** channel on the **LiberaChat IRC** network. You can
-also email **gsoc@libreswan.org** with any questions you have or if you
-would like to introduce yourself.
+While IKE and IPsec have been around for almost 20 years, like
+SSL/TLS, the protocols are still evolving and getting new features to
+deal with an ever changing world. The Libreswan Project's core
+developers have come up with a list of projects that they believe
+would be interesting for students to work on. The mentors have a
+personal interest in these projects as well. If any of these projects
+look interesting to you, feel free to contact the developers either on
+the [developer
+mailinglist](https://lists.libreswan.org/mailman3/lists/swan-dev.lists.libreswan.org/)
+or the **\#libreswan** channel on the **LiberaChat IRC** network. You
+can also email **gsoc@libreswan.org** with any questions you have or
+if you would like to introduce yourself.
 
 A quick overview and history of The Libreswan Project was presented by
 Paul Wouters as part of the Opportunistic IPsec presentation at the

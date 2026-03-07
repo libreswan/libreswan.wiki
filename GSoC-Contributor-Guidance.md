@@ -46,9 +46,14 @@ Don't be lazy, the result won't impress:
   Please resist the temptation to contact individual developers
   directly or via social media.
 
+  We can also be contacted by sending e-mail to the [developer mailing
+  list](https://lists.libreswan.org/mailman3/lists/swan-dev.lists.libreswan.org/)
+  or on [IRC](./IRC).
+
 ## Next steps
 
-- Subscribe to the [developer mailing list](https://lists.libreswan.org/mailman/listinfo/swan-dev)
+- Subscribe to the [developer mailing
+  list](https://lists.libreswan.org/mailman3/lists/swan-dev.lists.libreswan.org/)
 
   Don't worry, it is low volume.
 

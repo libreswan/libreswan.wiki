@@ -18,8 +18,8 @@ Here are our suggested next steps for submitting a proposal:
   If you have questions, please feel free to ask.
 
   We can also be contacted on the [developer mailing
-  list](https://lists.libreswan.org/mailman/listinfo/swan-dev) or the
-  **\#libreswan** channel on the **LiberaChat IRC** network.
+  list](https://lists.libreswan.org/mailman3/lists/swan-dev.lists.libreswan.org/)
+  or the **\#libreswan** channel on the **LiberaChat IRC** network.
 
 - see if you can get Libreswan working on your machine
 
