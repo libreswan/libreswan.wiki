@@ -40,7 +40,7 @@ Don't be lazy, the result won't impress:
   If you have additional questions, definitely include those.
 
   This is important.  It helps us know that we're interacting with
-  a GSoC candidate, and not a
+  a GSoC candidate, and not another
   [Jia Tan collective](https://en.wikipedia.org/wiki/XZ_Utils_backdoor).
 
   Please resist the temptation to contact individual developers
@@ -52,8 +52,10 @@ Don't be lazy, the result won't impress:
 
   Don't worry, it is low volume.
 
-  The reason to subscribe is so that you see the occasional heads up
-  on significant internal changes.
+  If there's a notable change to the code base, a heads up will be
+  sent here.
+
+  It can also be used as an alternative channel for questions.
 
 - get Libreswan working on **your** machine
 
