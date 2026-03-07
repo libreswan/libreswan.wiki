@@ -12,8 +12,7 @@ You must set up your host system.  But then try:
 ```
 git clone https://github.com/libreswan/libreswan
 cd libreswan
-./kvm install
-./kvm check testing/pluto/my-test
+./kvm install check testing/pluto/my-test
 ```
 
 But we recommend that you go through the numbered steps.
