@@ -8,6 +8,49 @@ unknown.
 
 Sorry this one has no shortcut.
 
+## Minimum Requirements
+
+As with any test framework, the more hardware you throw at it the
+faster it gets.  Here's a suggested bare minimmum:
+
+- 64-bit x86 processor
+
+  Like most of the guests
+
+- Cores? The more the better.
+
+  We've no minimum.  While we can't see why a single core m/c wouldn't
+  work we can't find one to prove it.
+
+  Just note that we're talking real cores, not hyper-threads.  The
+  testsuite is CPU bound, so the more physical cores cores the better.
+
+- GHz?  The more the better.
+
+  Again we've no official minimum.
+
+- at least 4gb RAM
+
+  That's a bare minimum as the m/c is otherwise unuseable.
+
+- Harware Virtualization
+
+  Run `grep -e vmx -e svm /proc/cpuinfo` to see if it enabled.
+
+  To enable it you'll need to play with the BIOS.
+
+- Fedora or Debian host
+
+  Both work and are in use.  However, since the testing m/c runs
+  Fedora, the Fedora notes tend to be up-to-dated more often.
+
+  As for *BSD someone needs to get it working.  Windows, is probably a
+  bridge too far; but in theory.
+
+Some estimates.
+
+Say your m/c has 4-cores, using 
+
 ## Check Virtualization is enabled in the BIOS
 
 Virtualization needs to be enabled by the BIOS during boot.

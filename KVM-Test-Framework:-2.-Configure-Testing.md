@@ -119,9 +119,9 @@ re-build the build and test VM disk images after a reboot.
 ### Configure \$(KVM_WORKERS) to run things in parallel
 
 By default all operations (building and testing) is serialized (even
-the VMs are given only one CPU!). If the host has plenty of cores then
-the parallelism can be increased using $(KVM_WORKERS).  It does the
-following:
+the VMs are given only one CPU!).  If the host has plenty of cores
+then the parallelism can be increased using $(KVM_WORKERS).  It does
+the following:
 
 - assigns `$(KVM_WORKERS)` CPUs to the build VMs
 - builds using `make -j $(KVM_WORKERS)`
@@ -135,3 +135,20 @@ KVM_WORKERS=3
 ```
 
 (the prefixes `a.`, `a2`, `a3` are used to make test VMs unique).
+
+Note that there's a diminishing return on adding cores, a conservative
+rule-of-thumb is two physical-cores and 3gb RAM per worker.
+
+To make this concrete, here are some raw numbers.
+
+year | H/W                        | GHz | cores | RAM | workers | time | notes
+-|-|-|-|-|-|-|-|
+2011 | Intel(R) Xeon(R) E3-1240   | 3.7 |  4 | 64bg |  4 |  4:30  | **inflated; includes extra 237 WIP tests**<br>testing.libreswan.org
+|||||||
+2019 | AMD Ryzen 9 3950X          | 4.1 | 16 | 64gb |  4 |  2:30  | de-tuned; runs multiple builds
+2019 | AMD Ryzen 9 3950X          | 4.1 | 16 | 64gb | 16 |  1:15  | tuned; note the diminishing return
+|||||||
+2017 | Intel(R) Celeron(R) J4105  | 1.5 |  4 | 16gb |  1 | 21:39  | mini-pc
+2017 | Intel(R) Celeron(R) J4105  | 1.5 |  4 | 16gb |  4 |  7:08  | same but more workers
+|||||||
+2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |  2 |  4gb |  1 | 16:00? | laptop
