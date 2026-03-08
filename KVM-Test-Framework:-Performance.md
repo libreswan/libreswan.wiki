@@ -71,7 +71,7 @@ year | H/W                        | GHz | hype/<br>cores/<br>workers | localdir?
 2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/16 | no |  1:15 | 1 | maxed out; note the diminished return
 |||||||
 2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/1  | no | 18:59 | 115 | laptop
-2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/2  | no | - | - | desktop crashed
+2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/2  | no | 10:04 | 194 | can't have desktop running!
 |||||||
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/1 | no   | 21:39 |   ? | mini-pc
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/2 | no   |     ? |   ? | mini-pc

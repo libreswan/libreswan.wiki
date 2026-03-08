@@ -4,14 +4,18 @@ multiple source trees, each running tests independently.
 ## TL;DR?
 
 Try running:
+
 ```
 ./kvm install check testing/pluto/ikev2-05-psk
 ```
-It will use a very simple configuration; but is likely sufficient for running one or two tests manually.
+
+It will use a very simple configuration; but is likely sufficient for
+running one or two tests manually.
 
 ## Create Makefile.inc.local
 
-`Make` variables set in the file `Makefile.inc.local` control how KVM is configured to run tests.
+`Make` variables set in the file `Makefile.inc.local` control how KVM
+is configured to run tests.
 
 If you haven't already, create a local clone of libreswan:
 
@@ -117,9 +121,8 @@ KVM_WORKERS=3
 
 (the prefixes `a.`, `a2`, `a3` are used to make test VMs unique).
 
-**Note: there's a diminishing return on adding cores.  Based on
-performance measurements, two-cores and 3gb per worker is
-recommended.**
+**Note: there's a diminishing return on adding cores.  The
+rule-of-thumb (we do have data) is two-cores and 2gb per worker.**
 
 ### Configure $(KVM_LOCALDIR) store disks in tmpfs (`/tmp/pool`)
 
@@ -140,6 +143,4 @@ In `Makefile.inc.local`, point the `make` variable `$(KVM_LOCALDIR)` at `/tmp/po
 echo KVM_LOCALDIR=/tmp/pool >> Makefile.inc.local
 ```
 
-This has the advantage of eliminating physical disk I/O as a bottle
-neck when accessing VM disk images; but the disadvantage of needing to
-re-build the build and test VM disk images after a reboot.
+This helps eliminate some of the physical disk IO.
