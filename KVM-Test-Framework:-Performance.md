@@ -2,7 +2,36 @@ To make the KVM test framework's performance more concrete, here are
 some numbers.  In each case, the analysis is using the tools of the
 time.
 
+## TL;DR?
+
+Beg, borrow, or re-purpose that old gaming rig running linux+steam.
+
 ## Analysis: 2026
+
+### Things that have changed since 2020
+
+SSDs are common.
+
+CPUs with lots of real and virtual cores are common.
+
+The queue was reimplemented.  There's now a single queue with each
+worker working on a test independently.  Within that test, operations
+such as VMs, are all serialized.  Since a test's VM boots are no
+longer run in parallel, a single test run is slower; however the
+throughput is roughly the same.
+
+Build VMs are assigned `$(KVM_WORKERS)` CPUs; and make is invoked with
+`-j ($(KVM_WORKERS)`.
+
+Test VMs use transient disks (like namespaces, a boot always has a
+clean disk).
+
+Network interfaces are created directly using low-level IP commands;
+this is to avoid virsh wanting to constantly play with the firewall.
+
+(Comming soon: Test VMs changed to be fully transient).
+
+(Comming soon: replace the thread pool with a process pool.)
 
 ### Affect of `$(KVM_WORKERS)` and `$(KVM_LOCALDIR)`
 
@@ -13,12 +42,13 @@ a little ancient:
   impressive.  It's numbers are also inflated by having to run an
   additional 237 WIP tests.
 
-- the second m/c was assembled from what was, at the time, cheaper
-  previous-gen hardware (now it's at least two generations behind)
+- the second m/c was cobbled together using a previous-gen gaming CPU
+  (now it's at least two generations behind)
 
-- the third and forth examples really are ancient.  It would appear
-  that they are so slow that DH takes so long that the peer times out
-  and/or transmits, leading to false fails.
+- the third and forth m/c really are ancient; and even in their
+  hey-day were low end.  It would appear that they are so slow that DH
+  takes so long that the peer times out and/or transmits, leading to
+  false fails.
 
 Note for the following:
 
@@ -37,44 +67,16 @@ year | H/W                        | GHz | hype/<br>cores/<br>workers | localdir?
 2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/1  | no | 11:30 | 2 |
 2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/2  | no |  6:54 | 2 |
 2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/4  | no |  2:30 | 0 | typical
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/8  | no |  2:16<br>2:10 | 0 | hmm
 2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/16 | no |  1:15 | 1 | maxed out; note the diminished return
 |||||||
 2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/1  | no | 18:59 | 115 | laptop
 2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/2  | no | - | - | desktop crashed
 |||||||
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/1 | no   | 21:39 |   ? | mini-pc
+2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/2 | no   |     ? |   ? | mini-pc
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | no   |  7:08 | 298 | + workers==cores
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | /tmp |  7:10 | 282 | + /tmp
-
-### Notable changes between 2020 and 2026
-
-SSDs are common.
-
-CPUs with lots of real and virtual cores are common.
-
-The queue was reimplemented:
-
-- In 2020 there was a pool of workers booting a cluster of VMs ready
-  for a test, and a separate pool of test workers.  Since booting
-  required the most CPU time, most workers were dedicated to that task
-  (testing was littered with timeouts and sleeps).
-
-- By 2026 that had been replaced by a single test queue and test
-  worker pool.  Each test worker boots its VMs and then runs the test
-  serially.  This means a single test run is slower, but multiple
-  tests, when run in parallel, have about the same throughput.
-
-Build VMs are assigned $(KVM_WORKERS) CPUs and a parallel make
-($(KVM_WORKERS) threads) is used.
-
-Test VMs were changed to use transient disks.
-
-Interfaces are created using low-level IP commands; this is to avoid
-virsh wanting to constantly play with the firewall.
-
-(Comming soon: Test VMs changed to be fully transient).
-
-(Comming soon: replace the thread pool with a process pool.)
 
 ## Analysis: 2020
 

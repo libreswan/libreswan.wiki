@@ -117,17 +117,17 @@ KVM_WORKERS=3
 
 (the prefixes `a.`, `a2`, `a3` are used to make test VMs unique).
 
-Note that there's a diminishing return on adding cores, a conservative
-rule-of-thumb is two physical-cores and 3gb RAM per worker.
+**Note: there's a diminishing return on adding cores.  Based on
+performance measurements, two-cores and 3gb per worker is
+recommended.**
 
 ### Configure $(KVM_LOCALDIR) store disks in tmpfs (`/tmp/pool`)
 
 **DANGER: this assumes you're using a dedicated machine (look up
   problems with /tmp and security).**
 
-**In 2020, data showed a performance benefit; but in 2026, a similar
-  analysis shows no such benefit.  Most likely a combination of KVM
-  internal changes, and SSDs.**
+**Note: changes between 2020 and 2026 seem to have rended this option
+  unhelpful; suspect SSDs.**
 
 By default, all KVM disk images are stored in $(KVM_POOLDIR)
 which is assumed to be permanent storage.
