@@ -1,6 +1,50 @@
-# Software - what is run by each test
+## Analysis: 2026
 
-## Boot the VMs
+### Performance Numbers
+
+To make `$(KVM_WORKERS)` and `$(KVM_LOCALDIR)` more concrete, here are
+some raw numbers.
+
+- the first m/c is testing.libreswan.org.  It's acient but still
+  impressive.  It's numbers are also inflated by having to run 237 WIP
+  tests
+
+- the second m/c was assembled from what was, at the time, cheaper
+  previous-gen hardware (now it's at least two generations behind)
+
+- the third and forth m/cs are an acient laptop and an old mini-pc;
+  both clearly underpowered.  It would appear that they are so slow
+  that current DH just takes too long causing lots of false fails.
+
+Look for the following:
+
+- increasing workers has a diminising return
+
+  Which would suggest the bottleneck is else where (mumble something
+  about python threads vs processes).
+
+- what isn't captured is that the low-end CPUs struggle to produce
+  consistent results (races in tests)
+
+year | H/W                        | GHz | hype/<br>cores/<br>workers | localdir? | time | false<br>fails | notes
+-|-|-|-|-|-|-|-|
+2011 | Intel(R) Xeon(R) E3-1240   | 3.7 | 8/4/4 | /tmp | 4:30 | 17 | **inflated; includes extra 237 WIP tests**<br>testing.libreswan.org
+|||||||
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/1  | no | TBD? | 0 |
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/4  | no | 2:30 | 0 | so multiple build trees can be tested
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/16 | no | 1:15 | 1 | maxed out; note the diminished return
+|||||||
+2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/1  | no | 18:59 | 115 | laptop
+|||||||
+2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/1 | no   | 21:39 | ? | mini-pc
+2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | no   |  7:08 | ? | + workers==cores
+2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | /tmp |  7:10 | 282 | + /tmp
+
+## Analysis: 2020
+
+### Software - what is run by each test
+
+#### Boot the VMs
 
 Before a test can be run all the VMs are (re)booted. Consequently one
 obvious way to speed up testing is to reduce the amount of time it takes
@@ -8,14 +52,12 @@ to boot:
 
 - make the boot faster - it should be around 1s
 
-<!-- -->
-
 - boot several machines in parallel - however booting is CPU intensive
   (see below for analysis)
 
 To determine where a VM is spending its time during boot, use
-`systemd-analyze blame` (do several runs, the very first boot does extra
-configuration so is always be slower):
+`systemd-analyze blame` (do several runs, the very first boot does
+extra configuration so is always be slower):
 
     $ date ; ./testing/utils/kvmsh.py --boot cold l.east 'systemd-analyze time ; systemd-analyze critical-chain ; systemd-analyze blame'
     Mon 10 Aug 2020 09:10:06 PM EDT
@@ -72,7 +114,7 @@ configuration so is always be slower):
        6ms sys-kernel-config.mount
     [root@east ~]#
 
-## Run the Test Scripts
+#### Run the Test Scripts
 
 To establish a baseline, `enumcheck-01`, which pretty much nothing,
 takes ~2s to run the test scripts once things are booted:
@@ -96,13 +138,13 @@ which can then be turned into a histogram:
 
 ![Script times](./images/Test-script-time-histogram.jpg)
 
-### sleep
+##### sleep
 
-### ping
+##### ping
 
-### timeout
+##### timeout
 
-## Perform Post-mortem
+#### Perform Post-mortem
 
 This seems to be in the noise vis:
 
@@ -110,27 +152,27 @@ This seems to be in the noise vis:
     m1.runner ipsec-hostkey-ckaid-01 12:44:50.03: ****** ipsec-hostkey-ckaid-01 (test 725 of 739) passed ******
     m1.runner ipsec-hostkey-ckaid-01 12:44:50.03: stop post-mortem ipsec-hostkey-ckaid-01 (test 725 of 739) after 0.2 seconds
 
-# KVM Hardware
+### KVM Hardware
 
 What the test runs on
 
-## Disk I/O
+#### Disk I/O
 
 Something goes here?
 
-## Memory
+#### Memory
 
 How much is needed?
 
-## CPU
+#### CPU
 
 Anything Here? Allowing use of HOST's h/w accelerators?
 
-# Docker Hardware
+### Docker Hardware
 
 ?
 
-# Tuning kvm performance
+### Tuning kvm performance
 
 Internally kvmrunner.py has two work queues:
 
@@ -264,9 +306,9 @@ the option is set:
 
 ![Disk IO OPS per day](./images/Diskstats_iops-day.png)
 
-## Recommendations
+#### Recommendations
 
-### Some Analysis
+##### Some Analysis
 
 The test system:
 
@@ -304,7 +346,7 @@ when the KVM_PREFIX is set so big that the reboot thread pool is kept
 Notice how having more than \#cores/2 KVM_WORKERS (here 2) has little
 benefit and failures edge upwards.
 
-### Desktop Development Directory
+##### Desktop Development Directory
 
 - reduce build/install time - use only one prefix
 - reduce single-test time - boot domains in parallel
@@ -322,7 +364,7 @@ You could also add a second prefix vis:
 
 but that, unfortunately, slows down the the build/install time.
 
-### Desktop Baseline Directory
+##### Desktop Baseline Directory
 
 - do not overload the desktop - reduce CPU load by booting sequentially
 - reduce total testsuite time - run tests in parallel
@@ -333,7 +375,7 @@ Lets assume 4 cores
 - KVM_WORKERS=1
 - KVM_PREFIX= b1. b2.
 
-### Dedicated Test Server
+##### Dedicated Test Server
 
 - minimize total testsuite time
 - maximize CPU use

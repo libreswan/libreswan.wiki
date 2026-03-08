@@ -27,7 +27,9 @@ faster it gets.  Here's a suggested bare minimmum:
 
 - GHz?  The more the better.
 
-  Again we've no official minimum.
+  While we've no recommended minimum, we've data suggesting old slow
+  hardware doesn't have the grunt to get through crypto in a timely
+  manner.  This leads to test-fails due to timeouts and retransmits.
 
 - at least 4gb RAM
 
@@ -39,6 +41,11 @@ faster it gets.  Here's a suggested bare minimmum:
 
   To enable it you'll need to play with the BIOS.
 
+- an SSD
+
+  Although pointing that out in this day and age is probably
+  superfluous.
+
 - Fedora or Debian host
 
   Both work and are in use.  However, since the testing m/c runs
@@ -46,10 +53,6 @@ faster it gets.  Here's a suggested bare minimmum:
 
   As for *BSD someone needs to get it working.  Windows, is probably a
   bridge too far; but in theory.
-
-Some estimates.
-
-Say your m/c has 4-cores, using 
 
 ## Check Virtualization is enabled in the BIOS
 
