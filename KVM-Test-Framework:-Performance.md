@@ -1,22 +1,26 @@
+To make the KVM test framework's performance more concrete, here are
+some numbers.  In each case, the analysis is using the tools of the
+time.
+
 ## Analysis: 2026
 
-### Performance Numbers
+### Affect of `$(KVM_WORKERS)` and `$(KVM_LOCALDIR)`
 
-To make `$(KVM_WORKERS)` and `$(KVM_LOCALDIR)` more concrete, here are
-some raw numbers.
+The full testsuite is run on several pieces of hardware; some looking
+a little ancient:
 
-- the first m/c is testing.libreswan.org.  It's acient but still
-  impressive.  It's numbers are also inflated by having to run 237 WIP
-  tests
+- the first m/c is testing.libreswan.org.  It's ancient but still
+  impressive.  It's numbers are also inflated by having to run an
+  additional 237 WIP tests.
 
 - the second m/c was assembled from what was, at the time, cheaper
   previous-gen hardware (now it's at least two generations behind)
 
-- the third and forth m/cs are an acient laptop and an old mini-pc;
-  both clearly underpowered.  It would appear that they are so slow
-  that current DH just takes too long causing lots of false fails.
+- the third and forth examples really are ancient.  It would appear
+  that they are so slow that DH takes so long that the peer times out
+  and/or transmits, leading to false fails.
 
-Look for the following:
+Note for the following:
 
 - increasing workers has a diminising return
 
@@ -30,15 +34,47 @@ year | H/W                        | GHz | hype/<br>cores/<br>workers | localdir?
 -|-|-|-|-|-|-|-|
 2011 | Intel(R) Xeon(R) E3-1240   | 3.7 | 8/4/4 | /tmp | 4:30 | 17 | **inflated; includes extra 237 WIP tests**<br>testing.libreswan.org
 |||||||
-2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/1  | no | TBD? | 0 |
-2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/4  | no | 2:30 | 0 | so multiple build trees can be tested
-2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/16 | no | 1:15 | 1 | maxed out; note the diminished return
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/1  | no | 11:30 | 2 |
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/2  | no |  6:54 | 2 |
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/4  | no |  2:30 | 0 | typical
+2019 | AMD Ryzen 9 3950X          | 4.1 | 32/16/16 | no |  1:15 | 1 | maxed out; note the diminished return
 |||||||
 2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/1  | no | 18:59 | 115 | laptop
+2012 | Intel(R) CORE(TM) i5-3317U | 1.7 |   4/2/2  | no | - | - | desktop crashed
 |||||||
-2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/1 | no   | 21:39 | ? | mini-pc
-2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | no   |  7:08 | ? | + workers==cores
+2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/1 | no   | 21:39 |   ? | mini-pc
+2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | no   |  7:08 | 298 | + workers==cores
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | /tmp |  7:10 | 282 | + /tmp
+
+### Notable changes between 2020 and 2026
+
+SSDs are common.
+
+CPUs with lots of real and virtual cores are common.
+
+The queue was reimplemented:
+
+- In 2020 there was a pool of workers booting a cluster of VMs ready
+  for a test, and a separate pool of test workers.  Since booting
+  required the most CPU time, most workers were dedicated to that task
+  (testing was littered with timeouts and sleeps).
+
+- By 2026 that had been replaced by a single test queue and test
+  worker pool.  Each test worker boots its VMs and then runs the test
+  serially.  This means a single test run is slower, but multiple
+  tests, when run in parallel, have about the same throughput.
+
+Build VMs are assigned $(KVM_WORKERS) CPUs and a parallel make
+($(KVM_WORKERS) threads) is used.
+
+Test VMs were changed to use transient disks.
+
+Interfaces are created using low-level IP commands; this is to avoid
+virsh wanting to constantly play with the firewall.
+
+(Comming soon: Test VMs changed to be fully transient).
+
+(Comming soon: replace the thread pool with a process pool.)
 
 ## Analysis: 2020
 
