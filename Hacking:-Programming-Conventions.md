@@ -42,6 +42,15 @@ void fun(char *s)
 
 - try to keep lines shorter than 80 columns
 
+- changelogs look something like:
+
+```
+ikev2: implement that missing protocol
+
+See RFC magic description.
+close #555 maybe a bug
+```
+
 - don't use case fall-through
 
 - the operand of return need not be parenthesised
