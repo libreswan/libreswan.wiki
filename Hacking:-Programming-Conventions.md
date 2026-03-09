@@ -4,9 +4,9 @@ is accepted.
 
 Please read the [Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle) document thoroughly.
 
-If your editor has `linux` style, use it.
+Your editor likely has a way to configure this.  In EMACS it's called _linux style_.
 
-#### The following is work-in-progress
+## The following is work-in-progress
 
 - you can use checkpatch.pl utility from kernel to check your patches
   before committing.
@@ -32,7 +32,7 @@ void fun(char *s)
 ```
 
 - notice:
-  + no line should have trailing whitespace
+  + no line should have trailing whitespace<br>emacs: `(setq-default show-trailing-whitespace t)`
   + leading whitespace should use spaces, not tabs
   + indentation should be precise
   + there should be no empty lines at the end of a file.
@@ -49,7 +49,7 @@ void fun(char *s)
 - be careful with types.  For example, use `size_t` and `ssize_t`.
   Use `const` wherever possible.
 
-- really really avoid casts
+- really try to avoid casts
 
 - we assume and use `<stdbool.h>`
 
