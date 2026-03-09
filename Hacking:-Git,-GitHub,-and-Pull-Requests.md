@@ -6,7 +6,10 @@ Requests](https://github.com/libreswan/libreswan/pulls) on
 This is an overview of how we're expecting the process to work.
 
 It's assumed you're already familiar with the basics of GIT.
+
 _If you're just looking for a GIT crib-sheet then this is the wrong place._
+
+## Create the Draft
 
 - set yourself up on
   [GitHub](https://www.github.com/libreswan/libreswan/) and create a clone of
@@ -16,9 +19,11 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   at both `libreswan` and your local clone.  It makes pulling in
   upstream changes easier (and avoids a fight with GitHub).
 
-  Branches are _your call_.  We find creating separate local build tree
+  Branches are _your call_.  We find creating a separate local build tree
   and branch for each problem is easier then a single build tree with lots of
   branches.  Either way, the the build trees all point back to your common upstream GIT repo.
+
+- check the [Programming Conventions](./Hacking:-Programming-Conventions)
 
 - hack away
 
@@ -35,47 +40,55 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
      see #BUG2 other bug subject line
 ```
 
-The result looks like:
+The result may look like:
 
 ```
   .---MAIN-
    \
-    `-CODE-TEST-TEST-CODE-... <- your local changes
+    `-HACK-TEST-TEST-HACK-... <- your local changes
 ```
 
-Now editorialize your work (aka rewrite your own history):
+At this point you could create a draft pull-request to give us a heads up?
 
-- could commits be combined?
+## Now editorialise your work
 
-  For instance, forgetting to add a new test to TESTLIST should be
-  combined with the commit adding the test.
+Something you're proud of; and not a long series of embarrassing changes.  Here are some things to consider:
 
-- could commits be split?
+- should commit messages be reworded?
 
-  For instance, adding code to a library and testing/programs; and
-  then using it.
+- should commit messages be moved to comments?
 
-- could commits be re-ordered?
+- should commits be combined?
 
-  For instance, a series of commits that need testsuite changes should
-  be interspersed with the testsuite changes.
+  For instance: forgetting to add a new test to TESTLIST should be
+  combined with the commit adding the test; code allocating memory,
+  should include the fix to the memory leak that allocate created.
+
+- should commits be split?
+
+  For instance: we like to keep testsuite changes separate to code
+  changes; and library + testing/programs changes separate to
+  programs/pluto changes
+
+- should commits be re-ordered?
+
+  For instance, a series of commits that eacn need testsuite changes
+  could be be interspersed with the testsuite changes.
 
   We're telling a story and sometimes the story reads better when
   told a different way.
 
 - should I rebase?
 
-  Maybe?
+  Perhaps?  Especially when the branch is getting old, or
+  there's stuff in mainline that will affect your code.
 
-  + it invalidates testing done so far
-  + it can easily go pear shaped - `git rebase --abort` is your friend - but
-  + it's a good way to bring in mainline changes you require
+  Just remember that a rebase will invalidate testing;
+  **and a rebase is not a merge**.
 
 - should I merge mainline into my branch?
 
-  **NO**.
-
-  When we go to merge the pull request into mainline, the result is a tangled mess.
+  **Please, no.**. The result is a tangled mess.
 
   (There's probably an exception for long lived GSoC branches, which need all changes to be on a single branch, but lets ignore that for now).
   
