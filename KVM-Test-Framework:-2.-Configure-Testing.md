@@ -33,7 +33,7 @@ touch Makefile.inc.local
 (packaging systems should not use this, and instead explicitly pass
 the make variables to the make command)
 
-## Create \$(KVM_POOLDIR) for storing VM disk images
+## Create `$(KVM_POOLDIR)` for storing VM disk images
 
 The pool directory is used used to store:
 
@@ -124,13 +124,12 @@ KVM_WORKERS=3
 **Note: there's a diminishing return on adding cores.  The
 rule-of-thumb (we do have data) is two-cores and 2gb per worker.**
 
-### Configure $(KVM_LOCALDIR) store disks in tmpfs (`/tmp/pool`)
+### Configure `$(KVM_LOCALDIR)` store disks in tmpfs (`/tmp/pool`)
 
 **DANGER: this assumes you're using a dedicated machine (look up
   problems with /tmp and security).**
 
-**Note: changes between 2020 and 2026 seem to have rended this option
-  unhelpful; suspect SSDs.**
+**Note: it isn't clear if this option improves testsuite performance.**
 
 By default, all KVM disk images are stored in $(KVM_POOLDIR)
 which is assumed to be permanent storage.
