@@ -48,7 +48,7 @@ The result may look like:
     `-HACK-TEST-TEST-HACK-... <- your local changes
 ```
 
-At this point you could create a draft pull-request to give us a heads up?
+If you're looking for early feedback, consider a draft Pull Request.
 
 ## Now editorialise your work
 
@@ -105,13 +105,15 @@ And check it is ready:
 
   Testing earlier commits can also help.
 
-Creating a Pull Request:
+## Create that Pull Request:
 
 - the subject will likely be copy/pasted into the Merge line
 
 - be sure to address the question "how was this tested"
 
 - GitHub probably wants a branch
+
+## What happens next
 
 Things will now look something like:
 
@@ -123,7 +125,7 @@ Things will now look something like:
     `-CODE-TEST-... <- your branch
 ```
 
-Once it's reviewed and OK, it will be merged as in:
+Once it's reviewed and OK, it will be merged using command line tools.  The result is:
 
 ```
          .-FIX-.
