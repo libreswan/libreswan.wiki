@@ -88,8 +88,7 @@ And check it is ready:
 
 - test the final commit
 
-  A full test run is ideal but not always possible; at least try to
-  run the modified tests.
+  We're not asking that you run the full testsuite or even an individual test; however doing that will likely help everyone.
 
   Testing earlier commits can also help.
 
@@ -97,7 +96,7 @@ Creating a Pull Request:
 
 - the subject will likely be copy/pasted into the Merge line
 
-- that final commit was tested, right?
+- be sure to address the question "how was this tested"
 
 - GitHub probably wants a branch
 
