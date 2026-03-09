@@ -130,7 +130,7 @@ Don't be lazy, the result won't impress:
   The Preferred Skills list is a good starting point for further
   reading.
 
-- prepare your submission
+- prepare your (proposal)[https://google.github.io/gsocguides/student/writing-a-proposal]
 
   Please address the required an preferred skills.
 
