@@ -6,7 +6,7 @@ Please read the [Coding Style](https://www.kernel.org/doc/Documentation/CodingSt
 
 Your editor likely has a way to configure this.  In EMACS it's called _linux style_.
 
-## The following is work-in-progress
+## Here are some additional hints
 
 - you can use checkpatch.pl utility from kernel to check your patches
   before committing.
