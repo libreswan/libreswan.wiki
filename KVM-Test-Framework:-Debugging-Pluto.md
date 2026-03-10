@@ -1,30 +1,30 @@
-## Debugging Pluto inside the VM
+It's assumed that the test `basic-pluto-01` is is causing problems on
+`east`.
 
-First, check that `KVM_RUN_POST_MORTEM` is not set.  If it is set to
-`true`, `./kvm`, at the end of a test run, will shut down pluto and
-then shutdown the VMs.
+_First, check that `Makefile.inc.local` **does not** contain
+`KVM_RUN_POST_MORTEM=true`.  If it does, `./kvm` will shutdown `pluto`
+and destroy the VMs._
 
-In all cases, it's assumed that the test `basic-pluto-01` is is
-causing problems.
-
-### Core Dump During A Test
+## Core Dump During A Test
 
 Run the test, then login and use GDB to examine the core dump:
 
 ```
+./kvm install # only when a re-build is needed
 ./kvm check testing/pluto/basic-pluto-01`
 ./kvm sh east
 east# gdb --core /tmp/core.pluto.NNN
 (gdb) bt
 ```
 
-### Core Dump During Shutdown
+## Core Dump During Shutdown
 
-Run the test (remember, with `KVM_RUN_POST_MORTEM` unset, pluto will
-not be shutdown), then login and use GDB to attach to the pluto
-process, and then command Pluto to shutdown:
+Run the test, then login and attach to the running `pluto` process
+using GDB.  Then, from the debugger, run the shutdown command in the
+background:
 
 ```
+./kvm install # only when a re-build is needed
 ./kvm check testing/pluto/basic-pluto-01`
 ./kvm sh east
 east# gdb /usr/local/libexec/ipsec/pluto $(pidof pluto)
@@ -34,18 +34,32 @@ east# gdb /usr/local/libexec/ipsec/pluto $(pidof pluto)
 (gdb) bt
 ```
 
-**Note the `&`. `ipsec shutdown` will be run in the background.
+**Note the `&`. This causes `ipsec shutdown` to be run in the
+background.**
 
-### Running a test with systemd watchdog disabled
+## Disabling `systemd`'s watchdog timer
 
-Two terminals are needed.
+For more longer debugging sessions, where `pluto` may be paused while
+you're pokeing around with the debugger, `systemd`'s watchdog timer
+will need to be.  Otherwise it will fire, killing pluto.
 
-On east, the watchdog timer first needs to be disabled:
+### Temporarily disable `systemd`'s watchdog timer
+
+First boot the test domains used by the test `basic-pluto-01`
+
+```
+./kvm boot testing/pluto/basic-pluto-01
+```
+
+Next modify `ipsec.service` so that the watchdog timer is disabled:
+
 ```
 ./kvm sh east
 east# sed -i -e '/WatchdogSec=/ s/^/#/' /usr/lib/systemd/system/ipsec.service
 ```
-after which the test can be started:
+
+Now the tests can be run manually using `east` and `west`'s consoles:
+
 ```
 east# cd /testing/basic-pluto-01
 east# ./eastinit.sh
@@ -53,7 +67,7 @@ east# gdb /usr/local/libexec/ipsec/pluto $(pidof pluto)
 (gdb) continue
 ....
 ```
-On west, the test is run per normal:
+
 ```
 ./kvm sh west
 east# cd /testing/basic-pluto-01
@@ -61,19 +75,28 @@ east# ./westinit.sh
 east# ./westrun.sh
 ```
 
-Alternatively, systemd's watchdog can be permanently disabled in the
-KVM build by adding `KVM_USE_SYSTEMD_WATCHDOG=false` to
+**Note: because the test domains are transient, shutting down and then
+  booting will loose this change.**
+
+### Permanently disable `systemd`'s watchdog timer
+
+`systemd`'s watchdog timer can be permanently disabled in the KVM
+build by adding `KVM_USE_SYSTEMD_WATCHDOG=false` to
 `Makefile.inc.local`.
 
-### Interactively Debugging A Test
+## Interactively Debugging A Test
 
 This time both `east` and `west` are used.  And pluto is started
 manually (not via systemd).  Two terminals are required.
 
 In the first terminal get pluto started on `east` with `connection`
-loaded. Notice how `ipsec add connection` is invoked by momentarily
+loaded.  Notice how `ipsec add connection` is invoked by momentarily
 halting pluto, running the command in the background, and then
 continuing pluto:
+
+```
+./kvm install # only when a re-build is needed
+```
 
 ```
 ./kvm sh east
@@ -100,4 +123,13 @@ west# gdb /usr/local/libexec/ipsec/pluto --nofork --config /etc/ipsec.conf --std
 (gdb) shell ipsec up connection &
 (gdb) continue
 ...crash...
+```
+
+## Finally
+
+Once things seem to be fixed, be sure to run the test from scratch,
+including post-mortem:
+
+```
+./kvm install check -pm testing/pluto/basic-pluto-01
 ```
