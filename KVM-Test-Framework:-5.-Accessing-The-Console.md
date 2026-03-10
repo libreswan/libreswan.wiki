@@ -1,15 +1,15 @@
 See also [SSH Access](./Testing:-KVM:-Logging-In-Using-SSH) for full
 SSH access.
 
+## Accessing the build domains (`linux`, `fedora`, `debian`, `netbsd`, `openbsd`, `freebsd)
+
 The command
 
 ```
-./kvm sh HOST
+./kvm sh <build-domain>
 ```
 
-can be used to access any domains console.  HOST can be a build domain
-(linux, fedora, netbsd, freebsd, openbsd, alpine, debian) or a test
-domain (east, west, rise, set ...).
+can be used to access any of the build domain consoles.
 
 This command will:
 
@@ -23,14 +23,14 @@ This command will:
 For instance:
 
 ```
-$ ./testing/utils/kvmsh.py east
+$ ./kvm sh linux
 [...]
 Escape character is ^]
-[root@east ~]# printenv TERM
+[linux@linux ~]# printenv TERM
 xterm
-[root@east ~]# stty -a
+[linux@linux ~]# stty -a
 ...; rows 52; columns 185; ... 
-[root@east ~]#
+[linux@linux ~]#
 ```
 
 Limitations:
@@ -39,3 +39,52 @@ Limitations:
   as `/pool`, `/testing`, and `/source`.
 
 - only one terminal per VM
+
+- `./kvm shutdown` may be needed to shutdown any running test domains
+
+### Remember to shutdown
+
+While the build domain is running the test domains can't boot.
+
+### Also apples to `base` and `upgrade` domains
+
+It's possible to log into the base and upgrade domains vis:
+
+```
+./kvm sh linux-base
+./kvm sh fedora-upgrade
+```
+
+## Accessing test domains (`east`, `west`, `rise`, `set`, `road`, `north`, `nic`)
+
+Unlike the build domains, the test domains first need to be booted by
+specifying a test.
+
+_The problem is that the domain `east` could be any of `linuxeast`,
+`debianeast`, et.al..  The test is what specifies this mapping._
+
+To boot the test domains, either:
+
+- run an individual test, for instance:
+
+  `./kvm check testing/pluto/basic-pluto-01`
+
+  Once the test is completed the domains are left running.
+
+- explicitly boot a test case's domains, for instance:
+
+  `./kvm boot testing/pluto/basic-pluto-01`
+
+  It will start the necessary test domains, but not run the test.
+
+  **Note: Trying to `./kvm boot`, login and make changes, and then run
+    `./kvm check` won't work as expected.  The domains are transient
+    (nothing is saved) and `./kvm check` always boots domains from
+    scratch.**
+
+Once the domains are booted they can be accessed like above:
+
+```
+./kvm sh east
+[linux@east ~]#
+```
