@@ -78,6 +78,79 @@ year | H/W                        | GHz | hype/<br>cores/<br>workers | localdir?
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | no   |  7:08 | 298 | + workers==cores
 2017 | Intel(R) Celeron(R) J4105  | 1.5 | 4/4/4 | /tmp |  7:10 | 282 | + /tmp
 
+### SystemD's opinion
+
+```
+[linux@east ~]# systemd-analyze time
+Startup finished in 452ms (kernel) + 1.941s (initrd) + 2.538s (userspace) = 4.932s 
+multi-user.target reached after 1.850s in userspace.
+```
+```
+[linux@east ~]# systemd-analyze critical-chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+multi-user.target @1.850s
+`-systemd-logind.service @1.779s +69ms
+  `-basic.target @1.760s
+    `-dbus-broker.service @1.793s +35ms
+      `-dbus.socket @1.754s +1ms
+        `-sysinit.target @1.753s
+          `-systemd-update-utmp.service @1.737s +12ms
+            `-auditd.service @1.724s +10ms
+              `-systemd-tmpfiles-setup.service @1.637s +85ms
+                `-local-fs.target @1.634s
+                  `-boot.mount @1.618s +16ms
+                    `-dev-vda2.device
+```
+```
+[linux@east ~]# systemd-analyze blame
+2.523s dev-vda2.device
+2.523s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2duuid-e82d1a7b\x2d854b\x2d47a6\x2d8ba7\x2dc7daf8e933dd.device
+2.523s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:07.0\x2dpart2.device
+2.523s dev-disk-by\x2dpartuuid-ac590abe\x2db1a8\x2d4702\x2da88a\x2d5e7167d7d6ba.device
+2.523s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2dpartnum-2.device
+2.523s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart2.device
+2.523s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2dpartuuid-ac590abe\x2db1a8\x2d4702\x2da88a\x2d5e7167d7d6ba.device
+2.523s sys-devices-pci0000:00-0000:00:07.0-virtio5-block-vda-vda2.device
+2.523s dev-disk-by\x2ddiskseq-1\x2dpart2.device
+2.522s dev-disk-by\x2duuid-e82d1a7b\x2d854b\x2d47a6\x2d8ba7\x2dc7daf8e933dd.device
+2.519s sys-devices-pci0000:00-0000:00:07.0-virtio5-block-vda-vda1.device
+2.519s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2dpartnum-1.device
+2.519s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:07.0\x2dpart1.device
+2.519s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2dpartuuid-3dfdf4fe\x2de8a4\x2d45e8\x2db29d\x2d6eaed467100a.device
+2.519s dev-vda1.device
+2.519s dev-disk-by\x2dpartuuid-3dfdf4fe\x2de8a4\x2d45e8\x2db29d\x2d6eaed467100a.device
+2.519s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart1.device
+2.519s dev-disk-by\x2ddiskseq-1\x2dpart1.device
+2.519s dev-vda.device
+2.519s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:07.0.device
+2.519s sys-devices-pci0000:00-0000:00:07.0-virtio5-block-vda.device
+2.519s dev-disk-by\x2dpath-pci\x2d0000:00:07.0.device
+2.519s dev-disk-by\x2ddiskseq-1.device
+2.508s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2dpartuuid-95376c99\x2dc4cb\x2d4fe1\x2daff0\x2dfaeea5efd589.device
+2.508s dev-vda3.device
+2.508s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2duuid-3311ec28\x2d9359\x2d42e3\x2d8c07\x2da313ddadb12c.device
+2.508s dev-disk-by\x2duuid-3311ec28\x2d9359\x2d42e3\x2d8c07\x2da313ddadb12c.device
+2.508s dev-disk-by\x2dpartuuid-95376c99\x2dc4cb\x2d4fe1\x2daff0\x2dfaeea5efd589.device
+2.508s sys-devices-pci0000:00-0000:00:07.0-virtio5-block-vda-vda3.device
+2.508s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:07.0\x2dpart3.device
+2.508s dev-disk-by\x2ddiskseq-1\x2dpart3.device
+2.508s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart3.device
+2.508s dev-disk-by\x2dpath-pci\x2d0000:00:07.0\x2dpart-by\x2dpartnum-3.device
+2.497s dev-ttyS3.device
+2.497s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+2.461s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
+2.461s dev-ttyS2.device
+2.447s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
+2.447s dev-ttyS1.device
+2.393s sys-devices-pnp0-00:00-00:00:0-00:00:0.0-tty-ttyS0.device
+2.393s dev-ttyS0.device
+2.378s sys-module-configfs.device
+1.306s systemd-networkd-wait-online.service
+...
+```
+
 ## Analysis: 2020
 
 ### Software - what is run by each test
