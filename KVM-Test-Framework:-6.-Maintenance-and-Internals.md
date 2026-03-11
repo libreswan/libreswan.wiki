@@ -2,21 +2,21 @@
 
 Run:
 
+- `./kvm clean`
+
+  To start afresh (clean build, new results, new keys).
+
 - `./kvm keys`
 
   The generated X.509 keys have a limited lifetime so occasionally they need to be refreshed.
   (there'll be an error when this needs to happen).
 
-- `./kvm clean`
-
-  To start afresh (clean build, new results, new keys).
-
 - `./kvm upgrade`
 
   To refresh the packages.
 
-  Test output can be sensitive to package versions so, occasionally,
-  a refresh of the packages is needed to keep things in sync.
+  Since test output is sensitive to package versions, an occasional
+  refresh of the packages is needed to keep things in sync.
 
   The upgrade process may also hold back packages, and install
   custom packages.
