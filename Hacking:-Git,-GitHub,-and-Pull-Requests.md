@@ -152,11 +152,42 @@ or even:
 
   Nightly loves to find and test branch and merge points!
 
-### Reverting
+### What really happens next
+
+At the bottom of the pull-request is `Review command line instructions`.  Those instructions say to branch mainline and then pull the changes onto it.  That just creates a dogs breakfast.
+
+A better sequence seems to be:
+
+- fetch (not pull) the changes
+  ```
+  $ git fetch git@github.com:USER/libreswan.git BRANCH
+  From github.com:USER/libreswan
+   * branch                  BRANCH -> FETCH_HEAD
+  ```
+- look around
+  ```
+  $ git log FETCH_HEAD ^main
+  $ git log main ^FETCH_HEAD
+  $ gitk FETCH_HEAD
+  ```
+- consider a re-base; this means creating a temp branch
+- test?
+- merge
+  ```
+  $ git merge --no-ff FETCH_HEAD
+  ```
+  + insert **Merge _meaningful title_ [by _USER_]** at top (steal text from pull request?)
+  + add details (again steal text from pull request?)
+  + list fixed bugs
+  + leave `Merge ...` at bottom?
+  + consider tweaking CHANGES (or as follow up commit)
+- test?
+
+## Reverting
 
 Revert (your changes) early.  Revert (your changes) often.
 
-### Further reading:
+## Further reading:
 
 - learn about the
   [Foxtrot](https://www.atlassian.com/blog/it-teams/stop-foxtrots-now)
