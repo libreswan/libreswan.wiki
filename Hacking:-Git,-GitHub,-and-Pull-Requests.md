@@ -154,9 +154,11 @@ or even:
 
 ### What really happens next
 
-At the bottom of the pull-request is `Review command line instructions`.  Those instructions say to branch mainline and then pull the changes onto it.  That just creates a dogs breakfast.
+At the bottom of the pull-request is `Review command line instructions`.  Those instructions say to branch mainline and then pull the changes onto it.  That just seems to create a mess.
 
 A better sequence seems to be:
+
+- find and log into `botoya`
 
 - fetch (not pull) the changes
   ```
