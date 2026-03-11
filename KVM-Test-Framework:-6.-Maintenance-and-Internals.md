@@ -7,8 +7,6 @@ build domains (linux, netbsd, ...)
 
 to force a scratch build run `./kvm uninstall`
 
-<!-- -->
-
 test domains (east, west, ...)
 `./kvm install` always rebuilds these
 
@@ -33,9 +31,44 @@ Per above, these can be combined:
 ./kvm upgrade install check
 ```
 
-Internally, additional domains are created.
+## Internally, additional domains are created.
 
-The table below lists all the domains and how to manipulate them.
+The KVM domains a built up using several steps.  At each step a clone is created.
+This is so that updating one step (e.g., adding a package dependency) doesn't require a full rebuild of the domain from the ISO.
+
+### Base Domain (linux-base et.al.)
+
+The base domain is is a minimal install from the ISO.
+It has the following tweaked:
+
+- password set to "swan" or just blank
+- prompt modified so that exit status appears
+- mount points for `/pool` and `/bench` added
+- dhcp configured
+
+**It is not upgraded.**
+
+### Upgrade domain (linux-upgrade et.al.)
+
+The base domain is cloned, creating the upgrade domain, all of libreswan's package dependencies (and then some) are installed:
+
+- the packaging system is tweaked so that /pool/??? contains a cache of downloaded packages
+- packages required by libreswan are installed/upgraded
+- where applicable, packages are disabled (e.g., systemd and network manager)
+
+### Build domain (linux, et.al.)
+
+The upgrade domain is cloned creating the build domain.
+The configuration is modified to work as either a build domain or a test domain:
+
+- scripts to detect the network interface and set the hostname are added
+- mounts for /source and /testing are added
+- where needed system config files are changed
+
+this is referred to as transmogrifying.
+
+## Maintenance
+
 There's no need to delete a domain before rebuilding it. For instance:
 
 ```
@@ -58,76 +91,47 @@ domains, the second only creates the specified domain.
 
 <table>
 <tbody>
-<tr class="odd">
-<td><p>step</p></td>
-<td><p>new domain</p></td>
-<td><p>create</p></td>
-<td><p>cloned from</p></td>
-<td><p>mounts</p></td>
-<td><p>networks</p></td>
-<td><p>delete delete</p></td>
-<td><p>notes</p></td>
+<tr>
+<th>common name</th>
+<th>domain name</th>
+<th>create<br/>destroy</th>
+<th>mounts</th>
+<th>networks</th>
 </tr>
-<tr class="even">
-<td><p>base</p></td>
-<td><p><code>linux</code>-base</p></td>
-<td><p>./kvm base<br />
-./kvm base-<code>linux</code></p></td>
-<td><p>ISOs</p></td>
-<td><p>/pool<br />
-/bench</p></td>
-<td><p>gateway</p></td>
-<td><p>./kvm purge<tt>./kvm demolish</p></td>
-<td><p>installs the bare minimum needed to get a domain on the
-network<br />
-root's account is hacked so that exit codes appear in the prompt<br />
-demolish also deletes the gateway</p></td>
+<tr>
+<td></td>
+<td>ISO</td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr class="odd">
-<td><p>upgrade</p></td>
-<td><p><code>linux</code>-upgrade</p></td>
-<td><p>./kvm upgrade<br />
-./kvm upgrade-<code>linux</code></p></td>
-<td><p><code>linux</code>-base</p></td>
-<td><p>/pool<br />
-/bench</p></td>
-<td><p>gateway</p></td>
-<td><p>./kvm downgrade</p></td>
-<td><p>installs and/or upgrades all packages needed to build and test
-libreswan using a local cache</p></td>
+<tr>
+<td>base domain</td>
+<td>linux-base<br>alpine-base<br>...</td>
+<td>./kvm base [linux]<br/><br/>./kvm destroy [linux]</td>
+<td>/pool<br/>/bench</td>
+<td>gateway</td>
 </tr>
-<tr class="even">
-<td><p>transmogrify</p></td>
-<td><p><code>linux</code></p></td>
-<td><p>./kvm transmogrify<br />
-./kvm transmogrify-<code>linux</code></p></td>
-<td><p><code>linux</code>-upgrade</p></td>
-<td><p>/pool<br />
-/bench<br />
-/source<br />
-/testing</p></td>
-<td><p>gateway</p></td>
-<td><p>./kvm uninstall<br />
-./kvm clean</p></td>
-<td><p>transmogrify the domain adding configuration and other files
-needed to build and test<br />
-if necessary install custom kernels and/or save kernels for direct
-boot</p></td>
+<tr>
+<td>upgrade domain</td>
+<td>linux-upgrade<br/>alpine-upgrade<br/>...</td>
+<td>./kvm upgrade [linux]<br/><br/>./kvm downgrade [linux]</td>
+<td>/pool<br/>/bench</td>
+<td>gateway</td>
 </tr>
-<tr class="odd">
-<td><p>install</p></td>
-<td><p>east et.al.</p></td>
-<td><p>./kvm install<br />
-./kvm install-<code>linux</code></p></td>
-<td><p><code>linux</code></p></td>
-<td><p>/source<br />
-/testing</p></td>
-<td><p>test networks<br />
-possibly gateway</p></td>
-<td><p>./kvm uninstall<br />
-./kvm clean</p></td>
-<td><p>install linux and then clone creating test domains<br />
-</p></td>
+<tr>
+<td>build domain</td>
+<td>linux<br/>alpine<br/>...</td>
+<td>./kvm transmogrify [linux]<br/>./kvm install [linux]<br/><br/>./kvm uninstall [linux]<br>./kvm clean</td>
+<td>/pool<br/>/bench<br/>/source<br/>/testing</td>
+<td>gateway</td>
+</tr>
+<tr>
+<td>test domain</td>
+<td>east<br/>west<br/>...</td>
+<td>./kvm install</td>
+<td>/source<br/>/testing<br/>/pool</td>
+<td><p>test networks<br/>gateway?</td>
 </tr>
 </tbody>
 </table>
