@@ -27,14 +27,18 @@ To make maintenance easier, and reduce network requirements, the build VMs are c
 
 - the base domain: `linux-base`
 
-  The base VMs have one disk and one network interface.  The contain a minimal install of the platform, but with the following tweaks:
+  The base VMs have one disk and one network interface.
+
+  It will contain a minimal install using only files from the ISO; but with the following tweaks:
 
   + password set to "swan" or just blank
   + prompt modified so that exit status appears
   + mount points for `/pool` and `/bench` added
   + dhcp configured
 
-  **It is not upgraded.** Should something go wrong when upgrading, things wind back to this domain.
+  **It should not be upgraded.  That's the next step.** If something goes wrong during the upgrade, things are wound back to this domain.
+
+  (yea, debian seems to upgrade some packages; ulgh!)
 
 - the upgrade domain: `linux-upgrade`
 
@@ -47,7 +51,7 @@ To make maintenance easier, and reduce network requirements, the build VMs are c
   _Incremental upgrades are not supported.
   However, if you were to log into this domain,
   make a mess, shut it down, and then run
-  `./kvm transmogrify`, you might end up with the desired result._
+  `./kvm transmogrify`, you might end up with the desired result..._
 
 - the build domain: `linux`
 
