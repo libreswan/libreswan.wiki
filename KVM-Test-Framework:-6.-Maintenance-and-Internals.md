@@ -1,90 +1,71 @@
-### Maintaining (rebuilding and updating) the Domains
+## TL;DR?
 
-In normal operation, the only domains of interest are:
+Run:
 
-build domains (linux, netbsd, ...)
-`./kvm install` uses these for incremental builds
+- `./kvm keys`
 
-to force a scratch build run `./kvm uninstall`
+  To refresh the keys (there'll be an error when this needs to happen).
 
-test domains (east, west, ...)
-`./kvm install` always rebuilds these
+- `./kvm clean`
 
-since these domains are transient, they disappear after a reboot
+  To start afresh (clean build, new results)
 
-And to clean up everything:
+- `./kvm upgrade`
 
-```
-./kvm clean
-```
+  To bring in the latest packages.
 
-Finally, to upgrade the domains:
+## Some Background
 
-```
-./kvm upgrade
-```
+To make maintenance easier, and reduce network requirements, the build VMs are constructed from a sequence of intermediate domains (here, linux is used, same applies to other platforms).
 
-Per above, these can be combined:
+- the base domain: `linux-base`
 
-```
-./kvm test-clean install check
-./kvm upgrade install check
-```
+  The base VMs have one disk and one network interface.  The contain a minimal install of the platform, but with the following tweaks:
 
-## Internally, additional domains are created.
+  + password set to "swan" or just blank
+  + prompt modified so that exit status appears
+  + mount points for `/pool` and `/bench` added
+  + dhcp configured
 
-The KVM domains a built up using several steps.  At each step a clone is created.
-This is so that updating one step (e.g., adding a package dependency) doesn't require a full rebuild of the domain from the ISO.
+  **It is not upgraded.** Should something go wrong when upgrading, things wind back to this domain.
 
-### Base Domain (linux-base et.al.)
+- the upgrade domain: `linux-upgrade`
 
-The base domain is is a minimal install from the ISO.
-It has the following tweaked:
+  This is a shallow clone of `linux-base` with the packages needed to build and install libreswan added:
 
-- password set to "swan" or just blank
-- prompt modified so that exit status appears
-- mount points for `/pool` and `/bench` added
-- dhcp configured
+  + the packaging system is tweaked so that /pool/??? contains a cache of downloaded packages
+  + packages required by libreswan are installed/upgraded
+  + where applicable, packages are disabled (e.g., systemd and network manager)
 
-**It is not upgraded.**
+  _Incremental upgrades are not supported.
+  However, if you were to log into this domain,
+  make a mess, shut it down, and then run
+  `./kvm transmogrify`, you might end up with the desired result._
 
-### Upgrade domain (linux-upgrade et.al.)
+- the build domain: `linux`
 
-The base domain is cloned, creating the upgrade domain, all of libreswan's package dependencies (and then some) are installed:
+  This is a _transmogrified_ shallow clone of `linux-upgrade`.
+  Transmogrification consists of:
 
-- the packaging system is tweaked so that /pool/??? contains a cache of downloaded packages
-- packages required by libreswan are installed/upgraded
-- where applicable, packages are disabled (e.g., systemd and network manager)
+  + add network configuration and scripts to set test hostnames based on network interfaces (ulgh)
+  + add mounts for /source and /testing
+  + populate the /root account
 
-### Build domain (linux, et.al.)
+  It is used to incrementally build libreswan (i.e., no `make clean`) using `/var/tmp`, and installed into `/usr/local`.
+  It is then cloned to create test domains.
 
-The upgrade domain is cloned creating the build domain.
-The configuration is modified to work as either a build domain or a test domain:
+  To force a scratch build, first run either `./kvm uninstall` or `./kvm clean`.
+  It will delete and then rebuild the VM from `linux-upgrade`, so truly from scratch!.
 
-- scripts to detect the network interface and set the hostname are added
-- mounts for /source and /testing are added
-- where needed system config files are changed
+- the test domains: `linuxeast`
 
-this is referred to as transmogrifying.
+  (old) the test domains are defined as transient clone of the build domain
+
+  (new) the transient domains are created on the fly using `linuxeast` et.al. as the xml
 
 ## Maintenance
 
-There's no need to delete a domain before rebuilding it. For instance:
-
-```
-./kvm test-clean upgrade install check
-```
-
-is equivalent to:
-
-```
-./kvm test-clean
-./kvm downgrade
-./kvm upgrade
-./kvm transmogrify
-./kvm install
-./kvm check
-```
+There's no need to delete a domain before rebuilding it. For instance `./kvm upgrade` does not first require `./kvm downgrade`.
 
 There are two variants of each command. The first creates all the
 domains, the second only creates the specified domain.
