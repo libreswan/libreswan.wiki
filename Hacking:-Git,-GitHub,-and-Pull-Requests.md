@@ -50,9 +50,11 @@ The result may look like:
 
 If you're looking for early feedback, consider a draft Pull Request.
 
-## Now editorialise your work
+## Review Your Changes
 
-Something you're proud of; and not a long series of embarrassing changes.  Here are some things to consider:
+Something you're proud of; and not a long series of embarrassing changes.
+
+Here are some things to consider:
 
 - should commit messages be reworded?
 
@@ -86,13 +88,15 @@ Something you're proud of; and not a long series of embarrassing changes.  Here 
   Just remember that a rebase will invalidate testing;
   **and a rebase is not a merge**.
 
-- should I merge mainline into my branch?
+- should mainline be merged into the branch?
 
   **Please, no.**. The result is a tangled mess.
 
   (There's probably an exception for long lived GSoC branches, which need all changes to be on a single branch, but lets ignore that for now).
-  
-And check it is ready:
+
+- should a value statement, framing this "Enterprise Ready" holistic work ensuring an end-to-end mission statement using strategic pillars, be included?
+
+  Er, NO!
 
 - confirm all the commits build
 
