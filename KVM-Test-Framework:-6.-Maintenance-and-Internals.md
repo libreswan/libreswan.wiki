@@ -145,7 +145,7 @@ Internally, the following additional mount points are used:
 | mount    | variable          | default           | use when ...   | notes                                |
 | /testing | \$(KVM_TESTDIR)   | libreswan/testing | running tests  | the tests to run                     |
 | /source  | \$(KVM_SOURCEDIR) | libreswan/        | during install | the source code to build and install |
-| /bench   | \$(KVM_SOURCEDIR) | libreswan/        | building VMs   | the scripts driving the tests        |
+| /bench   | \$(KVM_BENCHDIR)  | libreswan/        | building VMs   | the scripts driving the tests        |
 | /pool    | \$(KVM_POOLDIR)   | pool/             | building VMs   | KVMs and caches                      |
 
 It is possible, although unusual, to point these at different source
