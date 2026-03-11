@@ -1,12 +1,12 @@
 You may want to look up "claytons" in a slang dictionary.
 
-_This is the Blog you have when you **do not have** a Blog_
+# This is the Blog you have when you _do not have_ a Blog
 
 We're really not into blogging or vloging or ...; but we need a page.
 
 To see what's happening, either check the [commits mailing list](https://lists.libreswan.org/archives/list/swan-commit@lists.libreswan.org/) or the equivalent on [github](https://github.com/libreswan/libreswan/commits/main/)
 
-_This is the Google Summer of Code Template you have when you **do not have** a Google Summer of Code template._
+# This is the Google Summer of Code Template you have when you _do not have_ a Google Summer of Code template.
 
 This template is designed to help you [draft a winning GSoC proposal](https://google.github.io/gsocguides/student/writing-a-proposal)
 for Libreswan by blending technical precision with high-impact ["W*nkernomics"](https://wankernomics.com) phrasing to capture mentor attention.
