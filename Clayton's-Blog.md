@@ -9,7 +9,7 @@ To see what's happening, either check the [commits mailing list](https://lists.l
 _This is the Google Summer of Code Template you have when you **do not have** a Google Summer of Code template._
 
 This template is designed to help you [draft a winning GSoC proposal](https://google.github.io/gsocguides/student/writing-a-proposal)
-for Libreswan by blending technical precision with high-impact "W*nkernomics" phrasing to capture mentor attention.
+for Libreswan by blending technical precision with high-impact ["W*nkernomics"](https://wankernomics.com) phrasing to capture mentor attention.
 
 ## [Project Title: Synergizing Next-Gen Security for Libreswan]
 
