@@ -71,7 +71,7 @@ assumes this can be done using `sudo` without a password vis:
 sudo pwd
 ```
 
-*XXX: Surely qemu can be driven without root?*
+_XXX: Surely qemu can be driven without root?_
 
 This is setup by adding an entry under /etc/sudoers.d/ specifying that
 your account does not need a password to become root:
