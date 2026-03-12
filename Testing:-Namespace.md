@@ -14,7 +14,7 @@ The testsuite's reference output, for the most part, assumes tools from the curr
 
 For instance, the output from `ip` will likely be different on Debian, or an old Red Hat release and this will cause failures.
 
-Hence, consider installing Fedora.
+Hence, consider installing Fedora, or running the tests on a Fedora VM.
 
 ## Prepare host for libreswan testing
 
