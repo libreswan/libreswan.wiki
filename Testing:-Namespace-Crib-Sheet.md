@@ -61,9 +61,32 @@ sudo make install
 sudo dnf install -y diffstat
 ```
 
-## Try running a test
+## Try running a single test
 
 ```
 cd testing/pluto/basic-pluto-01
 ../../utils/nsrun --ns
+../../../kvm diff
 ```
+
+Yes, using `./kvm` to get the diff.
+It also 2026-03-12 needed a patch to `setup.in`
+
+## Try running multiple tests
+
+TBP
+
+## Try accessing a terminal
+
+This magic
+```
+NSENTER () {
+    ns=$1;
+    nsargs="--mount=/run/mountns/${ns} --net=/run/netns/${ns} --uts=/run/utsns/${ns}";
+    NSENTER_CMD="/usr/bin/nsenter ${nsargs} ";
+    sudo ${NSENTER_CMD} /bin/bash
+}
+NSENTER east-basic-pluto-01
+```
+
+from [Namespace Testing](./Testing:-Namespace.md)

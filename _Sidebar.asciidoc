@@ -81,6 +81,7 @@ link:./History[History]
 * link:./Testing:-2017-NG[2017 NG]
 * link:./Testing:-Docker[Docker]
 * link:./Testing:-Namespace[Namespace]
+* link:./Testing:-Namespace-Crib-Sheet[Namespace Crib Sheet]
 * link:./Testing:-Namespace-Magic[Namespace Magic]
 * link:./Testing:-Topology[Topology]
 ====
