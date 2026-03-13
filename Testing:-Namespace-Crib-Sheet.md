@@ -100,9 +100,14 @@ Here's a second attempt.  It uses `kvmresults.py` (yes the irony) to limit thing
 ./testing/utils/namespace-runner.py -v $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
 ```
 
-The problem, this time, is that namespaces don't know about the hosts `rise` and `set` (and `kvmresults.py` isn't the fastest)
+The problem, this time, is that namespaces don't know about the hosts `rise` and `set` (and `kvmresults.py` isn't the fastest) and re-runs all tests.
 
-Which leads to possibly the most useful:
+This version skips tests that have passed:
+```
+./testing/utils/namespace-runner.py -v $(./testing/utils/kvmresults.py --quick --test-platform linux --skip passed --test-status good  --print test-name testing/pluto/TESTLIST)
+```
+
+And finally, and possibly the most useful:
 
 ```
 ./testing/utils/namespace-runner.py -v $(./kvm modified | cut -d/ -f3)
@@ -110,12 +115,13 @@ Which leads to possibly the most useful:
 
 which will run just the tests that have uncommitted modifications.
 
-Finally, this:
+Note that this should work:
 
 ```
 ./testing/utils/nsrun --ns
 ```
-should work, but at the time of writing, doesn't.
+
+but at the time of writing, doesn't.
 
 ## Try accessing a terminal
 
