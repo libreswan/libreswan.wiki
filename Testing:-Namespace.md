@@ -151,13 +151,25 @@ Few extra options to help debug add the following to Makefile.inc.local
     rpm -Uhv ~/rpmbuild/RPMS/x86_64/libreswan-debuginfo-3.30_1691_gbbe8ccd4c1_main-1.fc30.x86_64.rpm
     <pre>
 
-    == Generating X.509 certificates and DNSSEC zones ==
+### Generating X.509 certificates and DNSSEC zones
 
-    Some tests use certificates or DNSSEC zones and these must be created once:
+Some tests use certificates or DNSSEC zones and these must be created once:
 
-    <pre>
-    ./testing/x509/dist_certs.py
-    ./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
+**this is out-of-date**
+
+```
+./testing/x509/dist_certs.py
+./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
+```
+
+try
+
+```
+make -C testing/x509
+./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
+```
+
+instead
 
 ## general setup of tests
 
