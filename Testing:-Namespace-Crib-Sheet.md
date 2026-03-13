@@ -87,11 +87,25 @@ It also 2026-03-12 needed a patch to `setup.in`
 
 ## Try running multiple tests
 
-TBP
+This might work:
+
+```
+./testing/utils/namespace-runner.py -v $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
+```
+
+But it's hard to tell as M/C is slow (`kvmresults.py` is generating a list of tests to run)
+
+While this:
+
+```
+./testing/utils/nsrun --ns
+```
+should work, but at the time of writing, doesn't.
 
 ## Try accessing a terminal
 
 This magic
+
 ```
 NSENTER () {
     ns=$1;
@@ -102,4 +116,4 @@ NSENTER () {
 NSENTER east-basic-pluto-01
 ```
 
-from [Namespace Testing](./Testing:-Namespace.md)
+from [Namespace Testing](./Testing:-Namespace.md) works!
