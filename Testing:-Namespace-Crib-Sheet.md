@@ -86,15 +86,31 @@ It also 2026-03-12 needed a patch to `setup.in`
 
 ## Try running multiple tests
 
-This might work:
+Here's a quick and dirty command.  It extracts a list of `good` tests to run from TESTLIST, and then feeds them all to `namespace-runner.py`:
+
+```
+./testing/utils/namespace-runner.py $(awk '/^kvmplutotest.*good/ {print $2}' testing/pluto/TESTLIST )
+```
+
+The problem is that the command assumes namespaces can run all tests.  Which is impossible for tests requiring BSD, say.
+
+Here's a second attempt.  It uses `kvmresults.py` (yes the irony) to limit things to just `linux` tests:
 
 ```
 ./testing/utils/namespace-runner.py -v $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
 ```
 
-But it's hard to tell as M/C is slow (`kvmresults.py` is generating a list of tests to run)
+The problem, this time, is that namespaces don't know about the hosts `rise` and `set` (and `kvmresults.py` isn't the fastest)
 
-While this:
+Which leads to possibly the most useful:
+
+```
+./testing/utils/namespace-runner.py -v $(./kvm modified | cut -d/ -f3)
+```
+
+which will run just the tests that have uncommitted modifications.
+
+Finally, this:
 
 ```
 ./testing/utils/nsrun --ns
