@@ -1,4 +1,4 @@
-# WORK-IN-PROGRESS
+## WORK-IN-PROGRESS
 
 This is a cribsheet for using Namespace testing.
 
@@ -61,10 +61,11 @@ sudo dnf install -y diffstat
 
 ## Generate the keys
 
-_at time of writing this is wip_
+Many tests expect a PKIX X.509 keys i.e., private keys and certificates.  To generate them run:
 
 ```
 make -C testing/x509
+./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
 ```
 
 The commands to generate keys can be heavily dependent on the platform they are run.  This is why `./kvm` runs the commands inside a VM; and here that same platform - Fedora - is recommended.
