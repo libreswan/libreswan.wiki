@@ -7,7 +7,7 @@ feedback, were knocked up during GSoC in 2026
 when it was found the [_just do this_](./Testing:-Namespace) instructions
 were out-of-date, sigh.
 
-The good news is that these notes were put together by cut-pasting commands run on a Fedora VM, so they probably work.
+The good news is that these notes are (i.e., a work-in-progress) being put together by cut-pasting commands from a Fedora VM, so they probably work.
 
 Just remember that the original author **does not use namespaces**.
 
