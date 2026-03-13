@@ -40,10 +40,10 @@ your account does not need a password to become root:
 echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)
 ```
 
-## Add Build dependencies
+## Install Build and Test dependencies
 
 ```
-sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel audit-libs-devel pam-devel libselinux-devel libseccomp-devel ldns-devel xmlto libcurl-devel nss-tools nss-util-devel
+sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel audit-libs-devel pam-devel libselinux-devel libseccomp-devel ldns-devel xmlto libcurl-devel nss-tools nss-util-devel valgrind diffstat git
 ```
 
 ## Download, build, install libreswan
@@ -52,18 +52,10 @@ sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel au
 git clone https://github.com/libreswan/libreswan.git
 cd libreswan
 ```
-```
-make -j
-sudo make install
-```
-
-## Add test dependencies
-
-```
-sudo dnf install -y diffstat
-```
 
 ## Generate the keys
+
+This needs to happen once every few weeks.
 
 Many tests expect a PKIX X.509 keys i.e., private keys and certificates.  To generate them run:
 
@@ -73,6 +65,13 @@ make -C testing/x509
 ```
 
 The commands to generate keys can be heavily dependent on the platform they are run.  This is why `./kvm` runs the commands inside a VM running Fedora; and why the notes say to use Fedora. _Remember, the choice is an historic accident._
+
+## Build and Install Libreswan
+
+```
+make -j
+sudo make install
+```
 
 ## Try running a single test
 
