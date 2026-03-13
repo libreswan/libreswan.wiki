@@ -29,8 +29,6 @@ assumes this can be done using `sudo` without a password vis:
 sudo pwd
 ```
 
-_XXX: Surely qemu can be driven without root?_
-
 This is setup by adding an entry under /etc/sudoers.d/ specifying that
 your account does not need a password to become root:
 
@@ -60,6 +58,16 @@ sudo make install
 ```
 sudo dnf install -y diffstat
 ```
+
+## Generate the keys
+
+_at time of writing this is wip_
+
+```
+make -C testing/x509
+```
+
+The commands to generate keys can be heavily dependent on the platform they are run.  This is why `./kvm` runs the commands inside a VM; and here that same platform - Fedora - is recommended.
 
 ## Try running a single test
 
