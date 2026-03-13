@@ -310,13 +310,17 @@ namespace of a node (east, west, road etc) of a specific test (eg
 basicpluto-01, ikev2-04-basic-x509) using this bash function in your
 .bashrc file:
 
-    NSENTER ()
-    {
-        ns=$1;
-        nsargs="--mount=/run/mountns/${ns} --net=/run/netns/${ns} --uts=/run/utsns/${ns}";
-        NSENTER_CMD="/usr/bin/nsenter ${nsargs} ";
-        sudo ${NSENTER_CMD} /bin/bash
-    }
+NSENTER ()
+{
+    ns=$1;
+    if [ -z "$ns" ]; then
+        ip netns;
+        return;
+    fi;
+    nsargs="--mount=/run/mountns/${ns} --net=/run/netns/${ns} --uts=/run/utsns/${ns}";
+    NSENTER_CMD="SWAN_PLUTOTEST=1 /usr/bin/nsenter ${nsargs}";
+    sudo ${NSENTER_CMD} /bin/bash
+}
 
 to enter the east namespace of the completed test basic-pluto-01, run:
 
