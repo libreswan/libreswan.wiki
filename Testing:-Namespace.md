@@ -1,3 +1,5 @@
+# Note: This page is out-of-date try [this](./Testing:-Namespace-Crib-Sheet) WIP crib sheet
+
 This is a quick guide to run libreswan tests using namespaces.
 
 - Note that the commands below install a lot of development packages. It
