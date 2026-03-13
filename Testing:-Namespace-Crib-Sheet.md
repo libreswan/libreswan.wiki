@@ -72,7 +72,7 @@ make -C testing/x509
 ./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
 ```
 
-The commands to generate keys can be heavily dependent on the platform they are run.  This is why `./kvm` runs the commands inside a VM; and here that same platform - Fedora - is recommended.
+The commands to generate keys can be heavily dependent on the platform they are run.  This is why `./kvm` runs the commands inside a VM running Fedora; and why the notes say to use Fedora. _Remember, the choice is an historic accident._
 
 ## Try running a single test
 
