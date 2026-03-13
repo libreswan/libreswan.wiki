@@ -40,10 +40,19 @@ your account does not need a password to become root:
 echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)
 ```
 
-## Install Build and Test dependencies
+## Install Build Dependencies
 
 ```
-sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel audit-libs-devel pam-devel libselinux-devel libseccomp-devel ldns-devel xmlto libcurl-devel nss-tools nss-util-devel valgrind diffstat git
+sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel audit-libs-devel pam-devel libselinux-devel libseccomp-devel ldns-devel xmlto libcurl-devel nss-tools nss-util-devel
+```
+
+## Install Test Dependencies
+
+```
+sudo dnf install -y diffstat
+sudo dnf install -y valgrind
+sudo dnf install -y git
+sudo dnf install -y strongswan
 ```
 
 ## Download, build, install libreswan
