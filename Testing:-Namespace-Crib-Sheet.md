@@ -55,7 +55,7 @@ sudo dnf install -y git
 sudo dnf install -y strongswan
 ```
 
-## Download, build, install libreswan
+## Download Libreswan
 
 ```
 git clone https://github.com/libreswan/libreswan.git
