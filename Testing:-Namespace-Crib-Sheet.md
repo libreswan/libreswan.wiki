@@ -165,5 +165,12 @@ from [Namespace Testing](./Testing:-Namespace.md) works!
   total/passed: 878
   total/unresolved: 13
 ```
-
+after fixing /etc/ipsec.d/policies:
+```
+  total: 1362
+  total/failed: 228
+  total/ignored: 235
+  total/passed: 882
+  total/unresolved: 17
+``
 dismal.
