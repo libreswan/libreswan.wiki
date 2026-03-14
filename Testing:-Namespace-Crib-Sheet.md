@@ -109,20 +109,20 @@ The problem is that the command assumes namespaces can run all tests.  Which is 
 Here's a second attempt.  It uses `kvmresults.py` (yes the irony) to limit things to just `linux` tests:
 
 ```
-./testing/utils/namespace-runner.py -v $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
+./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
 ```
 
 The problem, this time, is that namespaces don't know about the hosts `rise` and `set` (and `kvmresults.py` isn't the fastest) and re-runs all tests.
 
 This version skips tests that have passed:
 ```
-./testing/utils/namespace-runner.py -v $(./testing/utils/kvmresults.py --quick --test-platform linux --skip passed --test-status good  --print test-name testing/pluto/TESTLIST)
+./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --quick --test-platform linux --skip passed --test-status good  --print test-name testing/pluto/TESTLIST)
 ```
 
 And finally, and possibly the most useful:
 
 ```
-./testing/utils/namespace-runner.py -v $(./kvm modified | cut -d/ -f3)
+./testing/utils/namespace-runner.py $(./kvm modified | cut -d/ -f3)
 ```
 
 which will run just the tests that have uncommitted modifications.
