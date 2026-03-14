@@ -53,6 +53,8 @@ sudo dnf install -y diffstat
 sudo dnf install -y valgrind
 sudo dnf install -y git
 sudo dnf install -y strongswan
+sudo dnf install -y openssl
+sudo dnf install -y bind bind-dnssec-utils
 ```
 
 ## Download Libreswan
