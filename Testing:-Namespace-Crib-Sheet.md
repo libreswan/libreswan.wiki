@@ -48,6 +48,7 @@ sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel au
 
 ## Install Test Dependencies
 
+for a minimal install of Fedora Server:
 ```
 sudo dnf install -y diffstat
 sudo dnf install -y valgrind
@@ -59,6 +60,7 @@ sudo dnf install -y python3-pexpect
 sudo dnf install -y socat
 sudo dnf install -y netcat
 sudo dnf install -y net-tools # ifconfig route
+sudo dnf install -y rsync
 ```
 
 ## Download Libreswan
