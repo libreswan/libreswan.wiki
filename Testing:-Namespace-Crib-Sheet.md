@@ -56,6 +56,9 @@ sudo dnf install -y strongswan
 sudo dnf install -y openssl
 sudo dnf install -y bind bind-dnssec-utils
 sudo dnf install -y python3-pexpect
+sudo dnf install -y socat
+sudo dnf install -y netcat
+sudo dnf install -y net-tools # ifconfig route
 ```
 
 ## Download Libreswan
