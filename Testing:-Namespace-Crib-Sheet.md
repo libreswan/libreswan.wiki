@@ -155,3 +155,15 @@ NSENTER east-basic-pluto-01
 ```
 
 from [Namespace Testing](./Testing:-Namespace.md) works!
+
+## Expected results
+
+```
+  total: 1362
+  total/failed: 236
+  total/ignored: 235
+  total/passed: 878
+  total/unresolved: 13
+```
+
+dismal.
