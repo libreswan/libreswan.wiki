@@ -64,6 +64,10 @@ sudo dnf install -y rsync
 sudo dnf install -y ocspd
 sudo dnf install -y nsd
 ```
+also useful
+```
+sudo dnf install -y pretty-git-prompt
+```
 
 ## Download Libreswan
 
