@@ -40,8 +40,8 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 <td><p><a href="https://datatracker.ietf.org/doc/html/rfc9370">RFC
 9370</a></p></td>
 <td><p>Intermediate Exchange in the IKEv2 Protocol</p></td>
-<td>v5.3<br>Lacks IKE_FOLLOW_UP</td>
-<td><p>aka IKE_INTERMEDIATE + IKE_FOLLOWUP_KE</p></td>
+<td>v5.3</td>
+<td>aka IKE_INTERMEDIATE + IKE_FOLLOWUP_KE<br>IKE_FOLLOW_UP unimplemented </td>
 </tr>
 
 <tr class="even">
@@ -66,15 +66,16 @@ Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS)</p></td>
 <td><p>v3.25</p></td>
 <td></td>
 </tr>
+
 <tr class="odd">
 <td><p><a href="https://datatracker.ietf.org/doc/html/rfc8420">RFC
 8420</a></p></td>
 <td><p>Using the Edwards-Curve Digital Signature Algorithm (EdDSA) in
 the Internet Key Exchange Protocol Version 2 (IKEv2)</p></td>
-<td><p>wip</p></td>
-<td><p>Code is available in a branch, but requires NSS patches - waiting
-on NSS merge before merging into libreswan</p></td>
+<td><p>v5.4</p></td>
+<td><p>NSS needs further work</p></td>
 </tr>
+
 <tr class="even">
 <td><p><a href="https://datatracker.ietf.org/doc/html/rfc8247">RFC
 8247</a></p></td>
@@ -465,8 +466,8 @@ href="https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-sa-ts-payloads-o
 <td><p><a
 href="https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/">draft-ietf-ipsecme-ikev2-mlkem</a></p></td>
 <td><p>Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2)</p></td>
-<td>v5.4<br>lacks IKE_ADDITIONAL_KE</td>
-<td><p>Internet-Draft</p></td>
+<td>v5.4</td>
+<td>Internet-Draft<br>lacks IKE_ADDITIONAL_KE</td>
 </tr>
 
 <tr class="even">
