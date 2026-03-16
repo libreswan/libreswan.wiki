@@ -35,13 +35,15 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 <td></td>
 <td></td>
 </tr>
+
 <tr class="odd">
 <td><p><a href="https://datatracker.ietf.org/doc/html/rfc9370">RFC
 9370</a></p></td>
 <td><p>Intermediate Exchange in the IKEv2 Protocol</p></td>
-<td></td>
+<td>v5.3<br>Lacks IKE_FOLLOW_UP</td>
 <td><p>aka IKE_INTERMEDIATE + IKE_FOLLOWUP_KE</p></td>
 </tr>
+
 <tr class="even">
 <td><p><a href="https://datatracker.ietf.org/doc/html/rfc9347">RFC
 9347</a></p></td>
@@ -441,6 +443,7 @@ href="https://datatracker.ietf.org/doc/draft-pwouters-ipsecme-multi-sa-performan
 <td></td>
 <td><p>Internet-Draft</p></td>
 </tr>
+
 <tr class="even">
 <td><p><a
 href="https://datatracker.ietf.org/doc/draft-smyslov-ipsecme-ikev2-qr-alt">draft-smyslov-ipsecme-ikev2-qr-alt</a></p></td>
@@ -449,19 +452,30 @@ Post-quantum Security</p></td>
 <td></td>
 <td><p>Internet-Draft</p></td>
 </tr>
-<tr class="odd">
+
+<tr>
 <td><p><a
 href="https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-sa-ts-payloads-opt">draft-ietf-ipsecme-ikev2-sa-ts-payloads-opt</a></p></td>
 <td><p>IKEv2 Optional SA&amp;TS Payloads in Child Exchange</p></td>
 <td></td>
 <td><p>Internet-Draft</p></td>
 </tr>
+
+<tr class="odd">
+<td><p><a
+href="https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/">draft-ietf-ipsecme-ikev2-mlkem</a></p></td>
+<td><p>Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2)</p></td>
+<td>v5.4<br>lacks IKE_ADDITIONAL_KE</td>
+<td><p>Internet-Draft</p></td>
+</tr>
+
 <tr class="even">
 <td></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
+
 </tbody>
 </table>
 
