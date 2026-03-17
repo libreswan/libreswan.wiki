@@ -63,6 +63,7 @@ sudo dnf install -y net-tools # ifconfig route
 sudo dnf install -y rsync
 sudo dnf install -y ocspd
 sudo dnf install -y nsd
+sudo dnf install -y patch
 ```
 also useful
 ```
