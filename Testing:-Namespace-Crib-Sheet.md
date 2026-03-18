@@ -65,6 +65,7 @@ sudo dnf install -y ocspd
 sudo dnf install -y nsd
 sudo dnf install -y patch
 sudo dnf install -y unbound
+sudo dnf install -y fping
 ```
 also useful
 ```
