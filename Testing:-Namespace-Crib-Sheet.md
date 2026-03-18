@@ -64,6 +64,7 @@ sudo dnf install -y rsync
 sudo dnf install -y ocspd
 sudo dnf install -y nsd
 sudo dnf install -y patch
+sudo dnf install -y unbound
 ```
 also useful
 ```
