@@ -163,7 +163,7 @@ NSENTER () {
 NSENTER east-basic-pluto-01
 ```
 
-from [Namespace Testing](./Testing:-Namespace.md) works!
+from [Namespace Testing](./Testing:-Namespace.md) (almost) works!  Just note that scripts expect a magic environment variable to be set; see scripts for details.
 
 ## Expected results
 
@@ -174,12 +174,15 @@ from [Namespace Testing](./Testing:-Namespace.md) works!
   total/passed: 878
   total/unresolved: 13
 ```
-after fixing /etc/ipsec.d/policies:
+
+after some [fixes](https://github.com/orgs/libreswan/projects/12) /etc/ipsec.d/policies things are improved:
+
 ```
   total: 1362
-  total/failed: 228
+  total/failed: 191
   total/ignored: 235
-  total/passed: 882
-  total/unresolved: 17
-``
-dismal.
+  total/passed: 927
+  total/unresolved: 9
+```
+
+but still dismal (KVM gets 0 fails). 
