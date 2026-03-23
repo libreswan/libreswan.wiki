@@ -178,16 +178,23 @@ A better sequence seems to be:
   ```
 - consider a re-base; this means creating a temp branch
 - test?
-- merge
+- merge:
   ```
-  $ git merge --no-ff FETCH_HEAD
+  $ git merge --no-ff --signoff FETCH_HEAD
   ```
+  + `--signoff` is really important
   + insert **Merge _meaningful title_ [by _USER_]** at top (steal text from pull request?)
   + add details (again steal text from pull request?)
   + list fixed bugs
   + leave `Merge ...` at bottom?
   + consider tweaking CHANGES (or as follow up commit)
-- test?
+- or cherrypick:
+  ```
+  $ git cherry-pick --no-ff --signoff FETCH_HEAD
+  ```
+  + `--signoff` is **really really** important - we need to know who pulled it in
+- test
+- push
 
 ## Reverting
 
