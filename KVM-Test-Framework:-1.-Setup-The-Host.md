@@ -82,7 +82,7 @@ echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -
 
 ## Fight SELinux
 
-If you're lucky you don't have SELinux, but if you do ...
+If you're lucky (i.e., Debian) you don't have SELinux, but if you do ...
 
 SELinux blocks some actions that we need.  We have not created any
 SELinux rules to avoid this.  To check the current settings:
@@ -165,7 +165,6 @@ done
 
 #### Debian?
 
-Check qemu documentation.
 
 
 ## Stop libvirt daemons shutting down
