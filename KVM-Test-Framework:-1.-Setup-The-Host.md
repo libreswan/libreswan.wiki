@@ -144,11 +144,13 @@ the units or tens then see [Entropy matters](./HOWTO:-Entropy-matters)
 
 ## Enable libvirt
 
-Start the "collection of modular daemons that replace functionality
-previously provided by the monolithic libvirtd daemon":
+At some point libvirt replaced the monolythic daemon with modula daemons.  See
+https://libvirt.org/daemons.html#switching-to-modular-daemons
 
 #### Fedora?
 
+Start the "collection of modular daemons that replace functionality
+previously provided by the monolithic libvirtd daemon":
 ```
 for drv in qemu network nodedev nwfilter secret storage interface ; do
    sudo systemctl unmask virt${drv}d.service
@@ -165,7 +167,7 @@ done
 
 #### Debian?
 
-
+Debian (trixi) seems to still have the old daemons.  Hence look through https://libvirt.org/daemons.html#switching-to-modular-daemons but where it says to shutdown the monolythic daemons, start/enable them.
 
 ## Stop libvirt daemons shutting down
 
