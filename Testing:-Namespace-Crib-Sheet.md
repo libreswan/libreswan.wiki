@@ -66,6 +66,8 @@ sudo dnf install -y nsd
 sudo dnf install -y patch
 sudo dnf install -y unbound
 sudo dnf install -y fping
+sudo dnf install -y jq
+sudo dnf install -y checksec
 ```
 also useful
 ```
