@@ -9,21 +9,74 @@ It's assumed you're already familiar with the basics of GIT.
 
 _If you're just looking for a GIT crib-sheet then this is the wrong place._
 
-## Create the Draft
+## Set Your Self Up
 
-- set yourself up on
-  [GitHub](https://www.github.com/libreswan/libreswan/) and create a clone of
-  [Libreswan](https://github.com/libreswan/libreswan/pulls) and then clone this locally.
+- if you can, install `pretty-git-prompt`
 
-  When setting up your local repo, its a good idea to point a remote
-  at both `libreswan` and your local clone.  It makes pulling in
-  upstream changes easier (and avoids a fight with GitHub).
+  In the example, .bashrc contains:
 
-  Branches are _your call_.  We find creating a separate local build tree
-  and branch for each problem is easier then a single build tree with lots of
-  branches.  Either way, the the build trees all point back to your common upstream GIT repo.
+  ```
+  export PS1="[\u@\h \W \$(pretty-git-prompt)]\\$ "
+  ```
+
+- create an account on [GitHub](https://www.github.com/) and, there,
+  create a clone of
+  [Libreswan](https://github.com/libreswan/libreswan/)
+
+  + if you haven't, set up an SSH key for your account
+
+  Lets call the account `HANDLE`
+
+- clone your repo onto your development machine
+
+  ```
+  $ git clone git@github.com/HANDLE/libreswan
+  $ cd libreswan
+  ```
+
+  to update from this repo, use:
+
+  ```
+  [libreswan main]$ git fetch origin
+  ```
+
+- add a remote pointing back at the public libreswan repo
+
+  ```
+  [libreswan main]$ git remote add libreswan git@github.com:libreswan/libreswan
+  ```
+
+  to update from this repo use:
+
+  ```
+  [libreswan main]$ git fetch libreswan
+  ```
+
+  Being able to access both your personal repo, and the official repo
+  locally makes life easier (and avoids a fight with GitHub).
+
+## Create Your Draft
+
+Branches are _your call_, but lets assume you create one.
+
+_We find creating a separate local build tree and branch for each
+problem is easier then a single build tree with lots of branches.
+Either way, the the build trees all point back to your common upstream
+GIT repo._
 
 - check the [Programming Conventions](./Hacking:-Programming-Conventions)
+
+- create a branch?
+
+  Lets assume you're working on bug 555, and you like booring names.
+  After creating the branch it is sync'ed with mainline.
+
+  ```
+  [libreswan main]$ git checkout -b 555 main
+  [libreswan 555]$ git fetch libreswan
+  [libreswan 555]$ git rebase libreswan/main
+  [libreswan 555]$ git push --set-upstream origin 555
+  ```
 
 - hack away
 
@@ -31,30 +84,43 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   cleaned up later.
 
 - commit messages look something like:
-```
-     ikev2: reworded ...
 
-     Why is this being changed.
+  ```
+  ikev2: reworded ...
 
-     close #BUG1 bug subject line
-     see #BUG2 other bug subject line
-```
+  Why is this being changed.
+
+  close #BUG1 bug subject line
+  see #BUG2 other bug subject line
+  ```
 
 The result may look like:
 
 ```
-  .---MAIN-
-   \
-    `-HACK-TEST-TEST-HACK-... <- your local changes
+.---MAIN-
+ \
+  `-HACK-TEST-TEST-HACK-... <- your local changes
 ```
 
-If you're looking for early feedback, consider a draft Pull Request.
+If you're looking for early feedback, consider creating a draft Pull
+Request.
 
-## Review Your Changes
+## Proof-read Your Changes
 
-Something you're proud of; and not a long series of embarrassing changes.
+Your pull request should be something to be you're proud of; and not a
+long series of embarrassing changes.
 
-Here are some things to consider:
+Here:
+
+``
+git rebase -i
+gitk
+```
+
+are your friends.  Get friendly (if you use something like `code` get
+familiar with that).
+
+While reviewing your changes, here are some things to consider:
 
 - should commit messages be reworded?
 
@@ -65,6 +131,8 @@ Here are some things to consider:
   For instance: forgetting to add a new test to TESTLIST should be
   combined with the commit adding the test; code allocating memory,
   should include the fix to the memory leak that allocate created.
+
+  (btw, everyone forgets TESTLIST)
 
 - should commits be split?
 
@@ -86,7 +154,13 @@ Here are some things to consider:
   there's stuff in mainline that will affect your code.
 
   Just remember that a rebase will invalidate testing;
-  **and a rebase is not a merge**.
+  **and a rebase is not a merge**.  To get specific:
+
+  ```
+  [libreswan 555↑2]$ git fetch libreswan
+  [libreswan 555↑2]$ git rebase libreswan/main
+  [libreswan 555↑120]$ 
+  ```
 
 - should mainline be merged into the branch?
 
@@ -94,18 +168,21 @@ Here are some things to consider:
 
   (There's probably an exception for long lived GSoC branches, which need all changes to be on a single branch, but lets ignore that for now).
 
-- should a value statement, framing this "Enterprise Ready" holistic work ensuring an end-to-end mission statement using strategic pillars, be included?
+- should a value statement, framing this "Enterprise Ready" holistic
+  work ensuring an end-to-end mission statement using strategic
+  pillars, be included?
 
   Er, NO!
 
 - confirm all the commits build
 
-  Of course, it isn't always possible, explain that in
-  the Pull Request.
+  Of course, it isn't always possible, explain that in the Pull
+  Request.
 
 - test the final commit
 
-  We're not asking that you run the full testsuite or even an individual test; however doing that will likely help everyone.
+  We're not asking that you run the full testsuite or even an
+  individual test; however doing that will likely help everyone.
 
   Testing earlier commits can also help.
 
@@ -116,6 +193,13 @@ Here are some things to consider:
 - be sure to address the question "how was this tested"
 
 - GitHub probably wants a branch
+
+## I've got feedback, what do I do
+
+Once you've made the necessary changes, go back to the proof-reading
+step.
+
+Specifically, combine that tweak, in with the original change.
 
 ## What happens next
 
@@ -129,7 +213,8 @@ Things will now look something like:
     `-CODE-TEST-... <- your branch
 ```
 
-Once it's reviewed and OK, it will be merged using command line tools.  The result is:
+Once it's reviewed and OK, it will be merged using command line tools.
+The result is:
 
 ```
          .-FIX-.
