@@ -7,7 +7,8 @@ This is an overview of how we're expecting the process to work.
 
 It's assumed you're already familiar with the basics of GIT.
 
-_If you're just looking for a GIT crib-sheet then this is the wrong place._
+_If you're just looking for a GIT crib-sheet then this is the wrong
+place._
 
 ## Set Your Self Up
 
@@ -53,24 +54,33 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   [libreswan main]$ git fetch libreswan
   ```
 
-  Being able to access both your personal repo, and the official repo
-  locally makes life easier (and avoids a fight with GitHub).
+- and to rebase your local repo:
 
-## Create Your Draft
+  ```
+  [libreswan main]$ git fetch libreswan
+  [libreswan main]$ git rebase libreswan/main
+  ```
+
+Being able to access both your personal repo, and the official repo
+locally makes life easier (and avoids a fight with GitHub).
+
+_The astute reader will note that this page is a `git pull` free
+zone._
+
+## Create Your Draft Pull Request
 
 Branches are _your call_, but lets assume you create one.
 
 _We find creating a separate local build tree and branch for each
-problem is easier then a single build tree with lots of branches.
-Either way, the the build trees all point back to your common upstream
-GIT repo._
+problem is easier then a single build tree with lots of branches._
 
-- check the [Programming Conventions](./Hacking:-Programming-Conventions)
+- look through [Programming Conventions](./Hacking:-Programming-Conventions)
 
-- create a branch?
+- create a branch
 
   Lets assume you're working on bug 555, and you like booring names.
-  After creating the branch it is sync'ed with mainline.
+  After creating the branch it is rebased so it is up-to-date with
+  mainline.
 
   ```
   [libreswan main]$ git checkout -b 555 main
@@ -86,15 +96,6 @@ GIT repo._
 
 - commit messages look something like:
 
-  ```
-  ikev2: reworded ...
-
-  Why is this being changed.
-
-  close #BUG1 bug subject line
-  see #BUG2 other bug subject line
-  ```
-
 The result may look like:
 
 ```
@@ -103,7 +104,7 @@ The result may look like:
   `-HACK-TEST-TEST-HACK-... <- your local changes
 ```
 
-If you're looking for early feedback, consider creating a draft Pull
+If you're looking for early feedback, consider creating a Draft Pull
 Request.
 
 ## Proof-read Your Changes
@@ -111,35 +112,71 @@ Request.
 Your pull request should be something to be you're proud of; and not a
 long series of embarrassing changes.
 
-Here:
+But before you start push your changes to your local repo.
 
 ``
+git push
 git rebase -i
 gitk
+git reset HEAD^
 ```
 
-are your friends.  Get friendly (if you use something like `code` get
-familiar with that).
+are all your friends.  Get friendly; and if you like using something
+like `code` get friendly with that.
 
 While reviewing your changes, here are some things to consider:
 
 - should commit messages be reworded?
 
-- should commit messages be moved to comments?
+  The final commits should look something like:
+
+  ```
+  ikev2: reworded ...
+
+  Rough idea of what this does.
+
+  close #BUG1 bug subject line
+  see #BUG2 other bug subject line
+  ```
+
+- should commit messages be changed to comments?
+
+  Often it is better put "why it was changed" with the changes.
 
 - should commits be combined?
 
-  For instance: forgetting to add a new test to TESTLIST should be
-  combined with the commit adding the test; code allocating memory,
-  should include the fix to the memory leak that allocate created.
+  For instance.  If you are asked to tweak your code, fold that into
+  the original change.
 
   (btw, everyone forgets TESTLIST)
 
 - should commits be split?
 
-  For instance: we like to keep testsuite changes separate to code
+  For instance: we like to keep the following separate:
+
+  + `testsuite/` changes; they swamp everything else
+  + `lib/` additions with their tests in `testing/programs`
+  + `programs/` changes
+
+  Here's one method, using `git reset`.
   changes; and library + testing/programs changes separate to
   programs/pluto changes
+
+
+  ```
+  [libreswan 555]$ git push # make a backup
+  [libreswan 555]$ git reset --soft HEAD^
+  [libreswan 555]$ git status
+  testing/pluto/TESTLIST
+  testing/pluto/basic-pluto-01/description.txt
+  programs/pluto/plutomain.c
+  [libreswan 555]$ git commit programs/pluto/plutomain.c
+  ...
+  [libreswan 555]$ git commit testing/pluto/
+  ...
+  [libreswan 555]$ git status
+  [libreswan 555]$ 
+  ```
 
 - should commits be re-ordered?
 
@@ -148,6 +185,8 @@ While reviewing your changes, here are some things to consider:
 
   We're telling a story and sometimes the story reads better when
   told a different way.
+
+  `git rebase -i` helps here
 
 - should I rebase?
 
@@ -167,7 +206,9 @@ While reviewing your changes, here are some things to consider:
 
   **Please, no.**. The result is a tangled mess.
 
-  (There's probably an exception for long lived GSoC branches, which need all changes to be on a single branch, but lets ignore that for now).
+  (There's probably an exception for long lived GSoC branches, which
+  need all changes to be on a single branch, but lets ignore that for
+  now).
 
 - should a value statement, framing this "Enterprise Ready" holistic
   work ensuring an end-to-end mission statement using strategic
