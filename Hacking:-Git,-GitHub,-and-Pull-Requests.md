@@ -32,6 +32,7 @@ _If you're just looking for a GIT crib-sheet then this is the wrong place._
   ```
   $ git clone git@github.com/HANDLE/libreswan
   $ cd libreswan
+  [libreswan main]$
   ```
 
   to update from this repo, use:
