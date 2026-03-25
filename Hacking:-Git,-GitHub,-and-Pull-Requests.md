@@ -172,8 +172,12 @@ While reviewing your changes, here are some things to consider:
   [libreswan 555]$ git commit testing/pluto/
   ...
   [libreswan 555]$ git status
-  [libreswan 555]$ 
+  [libreswan 555]$ # git push --force
   ```
+
+  _The astute reader will note that, contrary to test-first-dogma, the
+  testsuite changes were put after the code changes.  We're not
+  fussed._
 
 - should commits be re-ordered?
 
