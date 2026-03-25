@@ -195,12 +195,26 @@ While reviewing your changes, here are some things to consider:
 
 - GitHub probably wants a branch
 
-## I've got feedback, what do I do
+## I've got feedback
 
-Once you've made the necessary changes, go back to the proof-reading
-step.
+Here are some common cases:
 
-Specifically, combine that tweak, in with the original change.
+- tweak the code
+
+  make the changes to the top of your branch but then
+  use `rebase -i` or some such to combine them with
+  the original code
+
+- rebase
+
+  ```
+  git fetch libreswan
+  git rebase libreswan/main
+  ```
+
+  there's a chance things go north, when that happens `git rebase --abort` helps;
+  and remember the original work is still upstream in case recovery is needed.
+
 
 ## What happens next
 
