@@ -94,8 +94,6 @@ problem is easier then a single build tree with lots of branches._
   At this point, the number of commits doesn't matter; things will be
   cleaned up later.
 
-- commit messages look something like:
-
 The result may look like:
 
 ```
@@ -114,7 +112,7 @@ long series of embarrassing changes.
 
 But before you start push your changes to your local repo.
 
-``
+```
 git push
 git rebase -i
 gitk
@@ -161,7 +159,6 @@ While reviewing your changes, here are some things to consider:
   Here's one method, using `git reset`.
   changes; and library + testing/programs changes separate to
   programs/pluto changes
-
 
   ```
   [libreswan 555]$ git push # make a backup
