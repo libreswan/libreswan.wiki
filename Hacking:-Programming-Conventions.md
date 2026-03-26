@@ -6,6 +6,8 @@ Please read the [Coding Style](https://www.kernel.org/doc/Documentation/CodingSt
 
 Your editor likely has a way to configure this.  In EMACS it's called _linux style_.
 
+Idiom's are not requirements.
+
 ## Here are some additional hints
 
 - you can use checkpatch.pl utility from kernel to check your patches
@@ -13,7 +15,7 @@ Your editor likely has a way to configure this.  In EMACS it's called _linux sty
 
   git diff | checkpatch.pl --no-tree --no-signoff -
 
-- sample formatting:
+## An example
 ```
 void fun(char *s)
 {
@@ -76,28 +78,26 @@ close #555 maybe a bug
   BAD:  if (i++ == 9)
   OK:	i++;
 
-- variables are to have as small a scope as is possible.
-  Move definitions into inner blocks whenever possible.
-  Often initialising definitions become possible and are clearer.
+- variables are to have as small a scope as is possible
+  (definitions can go any where; not just at the start of the function)
+
+  + we like local-to-loop as in `for (unsigned i = 0; i < ...; i++)`
+  + move definitions into inner blocks whenever possible.
+  + merge definition with initialisation when possible
+
   User "static" to limit a variable or function scope to a file.
 
-- all functions and variables that are exported from a .c file should
-  be declared in that file's corresponding header file.  Make sure
-  that the .c file includes the header so that the declaration and the
-  definition will be checked for consistency by the compiler.
+- some common names:
 
-  There is no excuse for the "extern" keyword in a .c file.
+  + `c` is a connection
+  + `md` is a message digest
+  + `st` is an SA (state), either IKE or Child
+  + `e` is err_t
+  + `d` is diag_t
 
-  There is almost no excuse for the declaration of an object within a
-  .h file to NOT have the "extern" keyword.  We are a lax about
-  this for function declarations (because a definition is clearly
-  marked by the presence of the function body).
+- open arrays are ok
 
-  Technical detail: C has declarations of variables and functions.
-  Some of these are definitions.  Some are even "tentative definitions".
-  We don't want definitions or tentative definitions within .h files.
-  We don't want declarations that are not definitions within .c files.
-  "extern" usually signifies a variable declaration that isn't a definition.
+  but check ITEMS_FOR_EACH() et.al.
 
 - "magic numbers" are suspect.  Most integers in code stand for
   something.  They should be given a name (using enum or #define), and
@@ -140,6 +140,53 @@ close #555 maybe a bug
 - you can use __STD_ARGS__ in macros
 
 - you can use ({}) in macros
+
+## Headers
+
+- `.c` files include in the following order:
+
+  + system headers; using `#include <system-header.h>`
+  + libreswan headers; using `#include "header.h"`
+
+  Headers from `include/` are also typically included before headers from the local file.
+
+- headers have a full(C) a the top
+
+- headers are wrapped in
+
+  ```
+  #ifndef HEADER_H
+  #define HEADER_H
+  #endif
+  ```
+
+  so that duplicate includes do-no-harm
+
+- library headers explicitly include their dependencies
+
+  (pluto, with `defs.h` is a different story)
+
+  A common idiom is for the `.c` file to include the `.h` file at the top (which helps to ensure this).
+
+- all functions and variables that are exported from a .c file should
+  be declared in that file's corresponding header file.
+
+  Make sure
+  that the .c file includes the header so that the declaration and the
+  definition will be checked for consistency by the compiler.
+
+  There is no excuse for the "extern" keyword in a .c file.
+
+  There is almost no excuse for the declaration of an object within a
+  .h file to NOT have the "extern" keyword.  We are a lax about
+  this for function declarations (because a definition is clearly
+  marked by the presence of the function body).
+
+  Technical detail: C has declarations of variables and functions.
+  Some of these are definitions.  Some are even "tentative definitions".
+  We don't want definitions or tentative definitions within .h files.
+  We don't want declarations that are not definitions within .c files.
+  "extern" usually signifies a variable declaration that isn't a definition.
 
 ## Memory Management
 
