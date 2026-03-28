@@ -34,43 +34,39 @@ different mechanisms:
 Consider the test:
 
 ```
-$ ls -1 testing/pluto/ikev2-05-basic-psk
-description.txt
-east.conf
-east.console.txt
-eastinit.sh
-east.secrets
-final.sh
-OUTPUT
-west.conf
-west.console.txt
-westinit.sh
-westrun.sh
-west.secrets
+$ ls -1F testing/pluto/ikev2-05-basic-psk
+description.txt   OUTPUT/
+east.conf         west.conf
+east.console.txt  west.console.txt
+eastinit.sh       westinit.sh
+east.secrets      westrun.sh
+final.sh          west.secrets
 ```
 
-which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`:
+which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`.  The following happens:
 
-- all required domains are booted
-  <br>Here the domains `east` and `west` will be used.
-  <br>For a diagram of the test network, see [topology](Testing:-Topology).
+- the domains needed by the test are booted
 
-- the commands from the `.sh` scripts are fed to the domain
-  <br>Here, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh` (both east and west).
-  <br>Any output is saved in the `OUTPUT/` sub-diretory in the files
-  `east.console.verbose.txt`, `west.console.verbose.txt` and (merged output)
-  `all.console.verbose.txt`.
+  For a diagram of the test network, see [topology](Testing:-Topology).
 
-- run the script `testing/guest/bin/post-mortem.sh`, to extract additional information; when required
-  <br>For instance, check `pluto` shuts down; and check for core dumps.
-  <br>By default, during a full test run, this operation is always performed; when running an individual test, it is not.
+- config files are installed
 
-- sanitize the captured output
-  <br>For instance, `OUTPUT/east.console.verbose.txt` is stripped of non-deterministic
-  details, creating `OUTPUT/east.console.txt`.
+- each command from the `.sh` scripts is fed to the domain
 
-- compare the sanitized and reference output, creating a diff
-  <br>i.e., `diff -u east.console.txt OUTPUT/east.console.txt > OUTPUT/east.console.diff`.
+  output from the commands are captured and saved in
+  `OUTPUT/${HOSTNAME}.console.verbose.txt` and `OUTPUT/all.console.verbose.txt`
+
+- post-mortem is performed
+
+  See `testing/guest/bin/post-mortem.sh`.
+
+- the captured output is sanitised, removing non-deterministic details
+
+  The result is saved in `OUTPUT/${HOSTNAME}.console.txt`
+
+- the reference (`${HOSTNAME}.console.txt`) and sanitised output is compared
+
+  The result is saved in `OUTPUT/${HOSTNAME}.console.diff`
 
 - the lack of differences, along with other checks, determine when a test passes
 
@@ -78,58 +74,59 @@ which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`:
 
 Each test case consists of a few files:
 
-- description.txt to explain what this test case actually tests
-- ipsec.conf files - for host west is called west.conf. This can also
+- `description.txt` to explain what this test case actually tests
+- `ipsec.conf` files - for host west is called west.conf. This can also
   include configuration files for strongswan or racoon2 for interop
   testig
-- ipsec.secret files - if non-default configurations are used. also uses
+- `ipsec.secret` files - if non-default configurations are used. also uses
   the host syntax, eg west.secrets, east.secrets.
-- An init.sh file for each VM that needs to start (eg westinit.sh,
-  eastinit.sh, etc)
-- One run.sh file for the host that is the initiator (eg westrun.sh)
-- Known good (sanitized) output for each VM (eg west.console.txt,
-  east.console.txt)
-- testparams.sh if there are any non-default test parameters
+- `.sh` files containing the commands to run
+- Known good (gold) output for each VM (eg `west.console.txt`,
+  `east.console.txt`)
+- `testparams.sh` if there are any non-default test parameters
 
-### Identifying Test Domains and Commands
+### Commands to Run
 
 The domains to use, and the scripts to run, are determined by the file names in the test directory.
 There's several strategies
 
-- simple
+- simple: `eastinit.sh`, `westinit.sh`, et.al. `westrun.sh`, `final.sh`
 
-  Most often a test involves a simple interop initiated
-  from either `west` or `road` to `east`.
+  Most often a test involves a simple interop
+  from a domain such as `west` to `east`.
 
-  The test directory contains scripts matching `*.init.sh`, `*run.sh` and `final.sh`.
-  <br>For instance, `eastinit.sh` and `westrun.sh`.  Its assumed the domains should run `linux`.
-  Commands from the scripts are fed to the domains in the order:
+  The scripts are run in the order:
 
-  + `{nic,east,...}init.sh`
-  + `{nic,east,...}.sh`
-  + `{nic,east,...}run.sh`
-  + `final.sh` - run on all domains
+  + `*init.sh`
+  + `*run.sh`
+  + `final.sh` - on all domains except `nic`
 
-  IKEv1 tests aren't typically simple.
+  Technical nit, the scripts `nicinit.sh` then `eastinit.sh` are always run first, the others are ordered alphabetically.
 
-- complex variant #1; subject to change
+  This is the original script structure.
 
-  Sometimes more complex interactions are required.  For instance:
+- ordered scripts `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
+
+  Sometimes more complex sequences are required.  For instance:
+
   + a test needing to initiate both ends (almost) simultaneously.
   + a test needing to confirm that the peer completed an operation (we're looking at you IKEv1!).
 
-  The test directory contains `NN-*.sh` scripts.  For  instance `01-east-init.sh`, `03-west-run.sh`.
-  The commands from the scripts are fed to the domains based on lexographic order of the files (as a bonus `final.sh` is also run).
+  Scripts, matching `NN-*.sh` are run in lexicographic order of the files (as a bonus `final.sh` is also run).
 
-- complex variant #2; subject to change
+- multi-platform tests `all.netbsdwest-linuxeast.sh`
 
-  Sometimes tests need to run on different platforms (OS, ...).  For instance:
-  + an interop between `racoon` on `NetBSD` and `Libreswan` on `Linux`.
-  + a sniff test on `Debian`.
+  Sometimes tests need to run on different platforms (OS, ...).
+  For instance:, an interop between `racoon` on `NetBSD` and `Libreswan` on `Linux`.
 
-  These tests use a file matching `*.in`.  For instance, `linuxeast-netbsdwest.in`.
+  These tests use a file matching `all.*.sh`.
+  The files name defines which hosts and platforms to use.
+  Each line of the file specifies where the command should be run.  For instance:
 
-  The file internally specifies which commands go where.
+  ```
+  east# ipsec up
+  west# ipsec up
+  ```
 
 ## Adding A Test
 
