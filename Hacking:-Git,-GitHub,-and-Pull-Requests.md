@@ -3,25 +3,26 @@ Requests](https://github.com/libreswan/libreswan/pulls) on
 [GitHub](https://www.github.com/libreswan/libreswan/)
 (the real action happens elsewhere).
 
-This is an overview of how we're expecting the process to work.
+This is an overview of how the whole process can work.
 
-It's assumed you're already familiar with the basics of GIT.
+_If you're a GSoC candidate and are still getting familiar with the nuances of Git and GitHub, this hopefully helps._
 
-_If you're just looking for a GIT crib-sheet then this is the wrong
-place._
+_If you're just looking for a Git crib-sheet then this is the wrong place._
+
+_If you're already familiar with Git then this, again, is the wrong place._
 
 ## Set Your Self Up
 
 - if you can, install `pretty-git-prompt`
 
-  In the example, .bashrc contains:
+  In the example, .bashrc contains something like:
 
   ```
   export PS1="[\u@\h \W \$(pretty-git-prompt)]\\$ "
   ```
 
-- create an account on [GitHub](https://www.github.com/) and, there,
-  create a clone of
+- create an account on [GitHub](https://www.github.com/) and,
+  from there, create a clone of
   [Libreswan](https://github.com/libreswan/libreswan/)
 
   + if you haven't, set up an SSH key for your account
@@ -36,13 +37,13 @@ place._
   [libreswan main]$
   ```
 
-  to update from this repo, use:
+  to fetch updates from this repo, use:
 
   ```
   [libreswan main]$ git fetch origin
   ```
 
-- add a remote pointing back at the public libreswan repo
+- add a _remote_ pointing back at the public libreswan repo
 
   ```
   [libreswan main]$ git remote add libreswan git@github.com:libreswan/libreswan
@@ -54,11 +55,12 @@ place._
   [libreswan main]$ git fetch libreswan
   ```
 
-- and to rebase your local repo:
+- to update your local repo and push it upstream:
 
   ```
   [libreswan main]$ git fetch libreswan
   [libreswan main]$ git rebase libreswan/main
+  [libreswan main]$ git push
   ```
 
 Being able to access both your personal repo, and the official repo
@@ -107,11 +109,12 @@ Request.
 
 ## Proof-read Your Changes
 
-Your pull request should be something to be you're proud of; and not a
+Your pull request should be something that you're proud of; and not a
 long series of embarrassing changes.
 
-But before you start push your changes to your local repo.
+But before you start, push your changes to your local repo.
 
+In the following, these commands:
 ```
 git push
 git rebase -i
