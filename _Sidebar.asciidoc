@@ -69,8 +69,6 @@ link:./GSoC-2026-Code-Project-Ideas[GSoC 2026 Code Project Ideas]
 * link:./Completed-Projects:-TCP-encapsulation-of-IKE-and-IPsec[TCP encapsulation of IKE and IPsec]
 ====
 
-link:./GSoC-Contributor-Guidance-pre-2026-AI[GSoC Contributor Guidance pre 2026 AI]
-
 link:./IRC[IRC]
 
 link:./History[History]
@@ -171,5 +169,7 @@ link:./History[History]
 ====
 
 link:./Support[Support]
+
+link:./GSoC-Contributor-Guidance-draft[GSoC Contributor Guidance draft]
 
 _This Sidebar was generated using `make`._
