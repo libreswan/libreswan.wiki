@@ -303,7 +303,9 @@ or even:
 
 ### What really happens next
 
-At the bottom of the pull-request is `Review command line instructions`.  Those instructions say to branch mainline and then pull the changes onto it.  That just seems to create a mess.
+At the bottom of the pull-request is `Review command line instructions`.
+Those instructions say to branch mainline and then pull the changes onto it.
+That just seems to create a mess.
 
 A better sequence seems to be:
 
@@ -325,9 +327,10 @@ A better sequence seems to be:
 - test?
 - merge:
   ```
-  $ git merge --no-ff --signoff FETCH_HEAD
+  $ git merge --no-ff --signoff FETCH_HEAD --author 'get-it-from-the-branch'
   ```
   + `--signoff` is really important
+  + '--author' gives credit (don't worry, GIT also tracks committer)
   + insert **Merge _meaningful title_ [by _USER_]** at top (steal text from pull request?)
   + add details (again steal text from pull request?)
   + list fixed bugs
