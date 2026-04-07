@@ -203,7 +203,7 @@ While reviewing your changes, here are some things to consider:
   ```
   [libreswan 555↑2]$ git fetch libreswan
   [libreswan 555↑2]$ git rebase libreswan/main
-  [libreswan 555↑120]$ 
+  [libreswan 555↑120]$
   ```
 
 - should mainline be merged into the branch?
@@ -257,9 +257,9 @@ Here are some common cases:
   git rebase libreswan/main
   ```
 
-  there's a chance things go north, when that happens `git rebase --abort` helps;
-  and remember the original work is still upstream in case recovery is needed.
-
+  there's a chance things go north, when that happens `git rebase
+  --abort` helps; and remember the original work is still upstream in
+  case recovery is needed.
 
 ## What happens next
 
@@ -301,47 +301,133 @@ or even:
 
   Nightly loves to find and test branch and merge points!
 
-### What really happens next
+## What really happens next
 
-At the bottom of the pull-request is `Review command line instructions`.
-Those instructions say to branch mainline and then pull the changes onto it.
-That just seems to create a mess.
+i.e., what the maintainers do
 
-A better sequence seems to be:
+At the bottom of the pull-request is `Review command line
+instructions`.  Those instructions say to branch mainline and then
+pull the changes onto it.  That just seems to create a mess.  Below
+are alternatives:
 
-- find and log into `botoya`
+### Strategy: simple merge
 
-- fetch (not pull) the changes
+- fetch (**not pull**) the changes
+
   ```
   $ git fetch git@github.com:USER/libreswan.git BRANCH
   From github.com:USER/libreswan
    * branch                  BRANCH -> FETCH_HEAD
   ```
+
 - look around
+
   ```
   $ git log FETCH_HEAD ^main
   $ git log main ^FETCH_HEAD
   $ gitk FETCH_HEAD
   ```
-- consider a re-base; this means creating a temp branch
-- test?
+
 - merge:
+
   ```
+  $ git checkout main
   $ git merge --no-ff --signoff FETCH_HEAD --author 'get-it-from-the-branch'
   ```
-  + `--signoff` is really important
-  + '--author' gives credit (don't worry, GIT also tracks committer)
-  + insert **Merge _meaningful title_ [by _USER_]** at top (steal text from pull request?)
+
+  + `--signoff` is really important, makes clear the COMMITTER did the
+  review
+
+  + '--author' is really important, gives credit (don't worry, GIT
+  preserves COMMITTER)
+
+  + insert **Merge _meaningful title_ [by _USER_]** at top (steal text
+  from pull request?)
+
   + add details (again steal text from pull request?)
-  + list fixed bugs
-  + leave `Merge ...` at bottom?
+
+  + list fixed bugs in full so that someone reading history isn't
+  immediately forced to refer to the bug database vis:
+
+    ```
+    close #NNN description of bug
+    ```
+
+  + leave `Merge ...` at bottom?  **this seems to be critical**?!?
+
   + consider tweaking CHANGES (or as follow up commit)
-- or cherrypick:
+
+- test
+
+- push
+
+### Strategy: the rebased merge
+
+Should the pull-request be getting stale (or its GSoC season where
+there's a flurry of commits), or you see that some tweaking is needed,
+consider first rebasing:
+
+- give USER a heads up
+
+  You're about to scribble all over their pull-request branch.
+
+- fetch (**not pull**) the branch
+
+  ```
+  $ git remote add USER git@github.com:USER/libreswan.git
+  ```
+
+- checkout the branch
+
+  ```
+  $ git checkout BRANCH
+  ```
+
+- rebase
+
+  ```
+  [BRANCH]$ git fetch libreswan
+  [BRANCH]$ git rebase libreswan/main
+  [BRANCH]$ git rebase libreswan/main
+  [BRANCH ^10v5]$ git push --force # by default GITHUB lets us push to pull-request branches!?!
+  [BRANCH]$
+  ```
+
+- test
+
+- merge
+
+  ```
+  [BRANCH]$ git checkout main # I'm assuming this is upstream
+  [main]$ git merge --no-ff --signoff --author USER BRANCH
+  ```
+
+now continue per simple merge
+
+### Strategy: cherry-pick
+
+Testsuite tweaks, which tend to be single trivial changes are a good
+candidate (but does this confuse GitHub which leaving it convinced
+that the change wasn't merged, would `merge --ff --squash` be
+better?):
+
+- fetch (**not pull**) the changes
+
+  ```
+  $ git fetch git@github.com:USER/libreswan.git BRANCH
+  From github.com:USER/libreswan
+   * branch                  BRANCH -> FETCH_HEAD
+  ```
+
   ```
   $ git cherry-pick --no-ff --signoff FETCH_HEAD
   ```
-  + `--signoff` is **really really** important - we need to know who pulled it in
+
+  + `--signoff` is **really really** important - we need to know who
+  pulled it in (yes it's in committer?).
+
 - test
+
 - push
 
 ## Reverting
