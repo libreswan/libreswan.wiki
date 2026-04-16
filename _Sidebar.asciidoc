@@ -110,6 +110,7 @@ link:./History[History]
 ====
 * link:./Hacking:-Documentation[Documentation]
 * link:./Hacking:-Git,-GitHub,-and-Pull-Requests[Git, GitHub, and Pull Requests]
+* link:./Hacking:-Merging-GitHub-Pull-Requests[Merging GitHub Pull Requests]
 * link:./Hacking:-Programming-Conventions[Programming Conventions]
 ====
 

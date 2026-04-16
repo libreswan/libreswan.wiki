@@ -5,11 +5,14 @@ Requests](https://github.com/libreswan/libreswan/pulls) on
 
 This is an overview of how the whole process can work.
 
-_If you're a GSoC candidate and are still getting familiar with the nuances of Git and GitHub, this hopefully helps._
+_If you're a GSoC candidate and are still getting familiar with the
+nuances of Git and GitHub, this hopefully helps._
 
-_If you're just looking for a Git crib-sheet then this is the wrong place._
+_If you're just looking for a `git` crib-sheet then this is the wrong
+place._
 
-_If you're already familiar with Git then this, again, is the wrong place._
+_If you're already familiar with `git` then this, again, is the wrong
+place._
 
 ## Set Your Self Up
 
@@ -301,134 +304,8 @@ or even:
 
   Nightly loves to find and test branch and merge points!
 
-## What really happens next
-
-i.e., what the maintainers do
-
-At the bottom of the pull-request is `Review command line
-instructions`.  Those instructions say to branch mainline and then
-pull the changes onto it.  That just seems to create a mess.  Below
-are alternatives:
-
-### Strategy: simple merge
-
-- fetch (**not pull**) the changes
-
-  ```
-  $ git fetch git@github.com:USER/libreswan.git BRANCH
-  From github.com:USER/libreswan
-   * branch                  BRANCH -> FETCH_HEAD
-  ```
-
-- look around
-
-  ```
-  $ git log FETCH_HEAD ^main
-  $ git log main ^FETCH_HEAD
-  $ gitk FETCH_HEAD
-  ```
-
-- merge:
-
-  ```
-  $ git checkout main
-  $ git merge --no-ff --signoff FETCH_HEAD --author 'get-it-from-the-branch'
-  ```
-
-  + `--signoff` is really important, makes clear the COMMITTER did the
-  review
-
-  + '--author' is really important, gives credit (don't worry, GIT
-  preserves COMMITTER)
-
-  + insert **Merge _meaningful title_ [by _USER_]** at top (steal text
-  from pull request?)
-
-  + add details (again steal text from pull request?)
-
-  + list fixed bugs in full so that someone reading history isn't
-  immediately forced to refer to the bug database vis:
-
-    ```
-    close #NNN description of bug
-    ```
-
-  + leave `Merge ...` at bottom?  **this seems to be critical**?!?
-
-  + consider tweaking CHANGES (or as follow up commit)
-
-- test
-
-- push
-
-### Strategy: the rebased merge
-
-Should the pull-request be getting stale (or its GSoC season where
-there's a flurry of commits), or you see that some tweaking is needed,
-consider first rebasing:
-
-- give USER a heads up
-
-  You're about to scribble all over their pull-request branch.
-
-- fetch (**not pull**) the branch
-
-  ```
-  $ git remote add USER git@github.com:USER/libreswan.git
-  ```
-
-- checkout the branch
-
-  ```
-  $ git checkout BRANCH
-  ```
-
-- rebase
-
-  ```
-  [BRANCH]$ git fetch libreswan
-  [BRANCH]$ git rebase libreswan/main
-  [BRANCH]$ git rebase libreswan/main
-  [BRANCH ^10v5]$ git push --force # by default GITHUB lets us push to pull-request branches!?!
-  [BRANCH]$
-  ```
-
-- test
-
-- merge
-
-  ```
-  [BRANCH]$ git checkout main # I'm assuming this is upstream
-  [main]$ git merge --no-ff --signoff --author USER BRANCH
-  ```
-
-now continue per simple merge
-
-### Strategy: cherry-pick
-
-Testsuite tweaks, which tend to be single trivial changes are a good
-candidate (but does this confuse GitHub which leaving it convinced
-that the change wasn't merged, would `merge --ff --squash` be
-better?):
-
-- fetch (**not pull**) the changes
-
-  ```
-  $ git fetch git@github.com:USER/libreswan.git BRANCH
-  From github.com:USER/libreswan
-   * branch                  BRANCH -> FETCH_HEAD
-  ```
-
-  ```
-  $ git cherry-pick --no-ff --signoff FETCH_HEAD
-  ```
-
-  + `--signoff` is **really really** important - we need to know who
-  pulled it in (yes it's in committer?).
-
-- test
-
-- push
+For what really happens see [Merging GitHub Pull
+Requests](./Hacking:-Merging-GitHub-Pull-Requests).
 
 ## Reverting
 
