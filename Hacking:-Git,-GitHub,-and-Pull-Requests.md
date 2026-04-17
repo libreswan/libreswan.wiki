@@ -138,27 +138,39 @@ no specific order:
 
 - code changes
 
-  Small related changes should be squashed together.
+  Small repeated changes should be squashed together.
 
   What is especially frustrating for a reviewer is an initial change,
   and then a series of fixes to a single piece of code - it makes
   reviewing impossible.
 
+  On the other hand, a series of similar separate changes, provided
+  they build and work, probably won't get a raised eyebrow.  Just
+  mention the rationale in the pull-request.
+
+  _To be specific, when moving the whack structure fields to an array,
+  the changes were made incrementally.  This is because the changes
+  proved fragile (unexpected things broke), so being able to changes
+  individually proved prudent._
+
 - documentation changes
 
   In larger projects (yes Libreswan is anything but large), it's
   common for documentation and code be reviewed separately.  Hence we
-  encourage the habbit of keeping the two separate.
+  encourage the habit of keeping the two separate.
 
 - testsuite changes
 
   Testsuite changes can often be huge, mechanical and distracting.
   Hence, we ask that the testsuite changes be kept separate.
 
-  Don't forget TESTLIST (and yes, that includes the reviewer).
+  Don't forget to update (and yes, that includes the reviewer):
+
+  + `TESTLIST` - the test is `good`
+  + `description.txt` - keep it up-to-date
 
 As things get more ambitious the pull-request will contain more
-changes.
+commits.
 
 ### Cleanup The Commit Messages
 
