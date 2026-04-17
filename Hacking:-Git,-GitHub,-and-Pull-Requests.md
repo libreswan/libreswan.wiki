@@ -110,12 +110,13 @@ The result may look like:
 If you're looking for early feedback, consider creating a Draft Pull
 Request.
 
-## Proof-read Your Changes
+## Clean up your changes
 
-Your pull request should be something that you're proud of; and not a
-long series of embarrassing changes.
+Your final pull-request should be something that you're proud of; and
+not a long series of embarrassing fixes to one line of code.
 
-But before you start, push your changes to your local repo.
+But before you start, push your changes to your local repo so you've a
+backup.
 
 In the following, these commands:
 ```
@@ -130,29 +131,69 @@ like `code` get friendly with that.
 
 While reviewing your changes, here are some things to consider:
 
-- should commit messages be reworded?
+### Get Your Changes Organized
 
-  The final commits should look something like:
+For an initial small pull-request, up to three commits are common.  In
+no specific order:
 
-  ```
-  ikev2: reworded ...
+- code changes
 
-  Rough idea of what this does.
+  Small related changes should be squashed together.
 
-  close #BUG1 bug subject line
-  see #BUG2 other bug subject line
-  ```
+  What is especially frustrating for a reviewer is an initial change,
+  and then a series of fixes to a single piece of code - it makes
+  reviewing impossible.
 
-- should commit messages be changed to comments?
+- documentation changes
 
-  Often it is better put "why it was changed" with the changes.
+  In larger projects (yes Libreswan is anything but large), it's
+  common for documentation and code be reviewed separately.  Hence we
+  encourage the habbit of keeping the two separate.
 
-- should commits be combined?
+- testsuite changes
 
-  For instance.  If you are asked to tweak your code, fold that into
-  the original change.
+  Testsuite changes can often be huge, mechanical and distracting.
+  Hence, we ask that the testsuite changes be kept separate.
 
-  (btw, everyone forgets TESTLIST)
+  Don't forget TESTLIST (and yes, that includes the reviewer).
+
+As things get more ambitious the pull-request will contain more
+changes.
+
+### Cleanup The Commit Messages
+
+First ask yourself, would the commit message be better served as a
+comment in the code?
+
+- someone reading the code will appreciate background text
+
+- someone reading the change logs will appreicate what was changed and
+  the bugs it fixed
+
+Commits tend to look like:
+
+```
+ikev2: add option ...
+
+Rough idea of what this does.
+
+close #BUG1 bug subject line
+see #BUG2 other bug subject line
+```
+
+or
+
+```
+testing: add my-new-test
+```
+
+or
+
+```
+documentation: document "option" in ipsec.conf
+```
+
+### Look for other tweaks
 
 - should commits be split?
 
@@ -211,7 +252,9 @@ While reviewing your changes, here are some things to consider:
 
 - should mainline be merged into the branch?
 
-  **Please, no.**. The result is a tangled mess.
+  **NO**
+
+  The result is a tangled mess.
 
   (There's probably an exception for long lived GSoC branches, which
   need all changes to be on a single branch, but lets ignore that for
@@ -240,8 +283,6 @@ While reviewing your changes, here are some things to consider:
 - the subject will likely be copy/pasted into the Merge line
 
 - be sure to address the question "how was this tested"
-
-- GitHub probably wants a branch
 
 ## I've got feedback
 
@@ -273,7 +314,7 @@ Things will now look something like:
         /       \
   .---MAIN-MAIN-MAIN-...
    \
-    `-CODE-TEST-... <- your branch
+    `-CODE-TEST-DOCS... <- your branch
 ```
 
 Once it's reviewed and OK, it will be merged using command line tools.
@@ -292,7 +333,7 @@ or even:
 ```
   .------------------Merge:
    \                  /
-    `-CODE-TEST------'
+    `-CODE-TEST-DOCS-'
 ```
 
 - it isn't fast forwarded
