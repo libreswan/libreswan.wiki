@@ -172,6 +172,13 @@ no specific order:
 As things get more ambitious the pull-request will contain more
 commits.
 
+The command sequence:
+```
+git fetch libreswan
+git rebase -i libreswan/main
+```
+is useful here.
+
 ### Cleanup The Commit Messages
 
 First ask yourself, would the commit message be better served as a
