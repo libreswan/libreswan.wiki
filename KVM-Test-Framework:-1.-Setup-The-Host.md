@@ -49,10 +49,10 @@ faster it gets.  Here's a suggested bare minimmum:
 - Fedora or Debian host
 
   Both work and are in use.  However, since the testing m/c runs
-  Fedora, the Fedora notes tend to be up-to-dated more often.
+  Fedora, the Fedora notes tend to be updated frequently.
 
-  As for *BSD someone needs to get it working.  Windows, is probably a
-  bridge too far; but in theory.
+  As for *BSD and Mac, in theory ...
+  Windows is probably a bridge too far.
 
 ## Check Virtualization is enabled in the BIOS
 
@@ -167,7 +167,17 @@ done
 
 #### Debian?
 
-Debian (trixi) seems to still have the old daemons.  Hence look through https://libvirt.org/daemons.html#switching-to-modular-daemons but where it says to shutdown the monolythic daemons, start/enable them.
+Debian (trixi) seems to still have the old daemons.
+Hence look through https://libvirt.org/daemons.html#switching-to-modular-daemons but where it says to shutdown the monolythic daemons, start/enable them.
+
+Here's a hint:
+
+```
+$ sudo systemctl start libvirtd
+$ sudo systemctl enable libvirtd
+Synchronizing state of libvirtd.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable libvirtd
+```
 
 ## Stop libvirt daemons shutting down
 
