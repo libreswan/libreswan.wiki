@@ -19,10 +19,31 @@ the test on the current Fedora release (inside a VM).
 _Think of this choice as an historic accident._
 
 This means that the test output when run on other distros, such as
-Debian, very likely will have subtle differences.
+Debian, will have annoying differences causing tests to fail.
 
-Hence, consider installing Fedora, or running the tests on a Fedora
-VM.
+**Hence, using namespaces on a Fedora VM is strongly encouraged.**
+
+## Create a Fedora VM?
+
+Per above, you're encouraged to create a dedicated VM.  Here's the
+`virsh` command that was used on Debian to build a text-only VM.  It
+was used when writing up the below:
+
+```
+sudo virt-install \
+     --extra-args="console=ttyS0,115200 inst.notmux" \
+     --graphics=none  \
+     --virt-type=kvm  \
+     --console=pty,target_type=serial  \
+     --network=default \
+     --vcpus=2 \
+     --memory=4096 \
+     --name=libreswan \
+     --disk=path=libreswan.qcow2,size=15,bus=virtio,format=qcow2 \
+     --location=Fedora-Server-dvd-x86_64-43-1.6.iso
+```
+
+From here on in, it's assumed you're logged into Fedora.
 
 ## Add yourself to `sudo`
 
@@ -40,19 +61,46 @@ your account does not need a password to become root:
 echo "$(id -u -n) ALL=(ALL) NOPASSWD: ALL" | sudo dd of=/etc/sudoers.d/$(id -u -n)
 ```
 
-## Install Build Dependencies
+## Download and Build Libreswan
+
+### Install Build Dependencies
 
 ```
-sudo dnf install -y make flex bison nss-devel cc libevent-devel unbound-devel audit-libs-devel pam-devel libselinux-devel libseccomp-devel ldns-devel xmlto libcurl-devel nss-tools nss-util-devel
+sudo dnf install -y cc make flex bison xmlto
+sudo dnf install -y nss-devel nss-tools nss-util-devel
+sudo dnf install -y libevent-devel unbound-devel audit-libs-devel pam-devel libselinux-devel libseccomp-devel ldns-devel libcurl-devel
+sudo dnf install -y git
 ```
 
-## Install Test Dependencies
+also useful:
 
-for a minimal install of Fedora Server:
+```
+sudo dnf install -y pretty-git-prompt
+```
+
+### Download Libreswan
+
+```
+git clone --origin libreswan https://github.com/libreswan/libreswan.git
+cd libreswan
+```
+
+### Build and Install Libreswan
+
+```
+make -j
+sudo make install
+```
+
+## Run a Test
+
+### Install Test Dependencies
+
+Assuming a minimal install of Fedora Server:
+
 ```
 sudo dnf install -y diffstat
 sudo dnf install -y valgrind
-sudo dnf install -y git
 sudo dnf install -y strongswan
 sudo dnf install -y openssl
 sudo dnf install -y bind bind-dnssec-utils
@@ -69,89 +117,50 @@ sudo dnf install -y fping
 sudo dnf install -y jq
 sudo dnf install -y checksec
 ```
-also useful
-```
-sudo dnf install -y pretty-git-prompt
-```
 
-## Download Libreswan
+### Generate the PKI keys and signed DNSSEC zones
 
-```
-git clone https://github.com/libreswan/libreswan.git
-cd libreswan
-```
-
-## Generate the keys
-
-This needs to happen once every few weeks.
-
-Many tests expect a PKIX X.509 keys i.e., private keys and certificates.  To generate them run:
+Many tests expect a PKIX X.509 keys i.e., private keys and
+certificates.  And to test DNSSEC signed zones are needed:
 
 ```
 make -C testing/x509
-./testing/baseconfigs/all/etc/bind/generate-dnssec.sh
+./testing/dnssec/generate-dnssec.sh
 ```
 
-The commands to generate keys can be heavily dependent on the platform they are run.  This is why `./kvm` runs the commands inside a VM running Fedora; and why the notes say to use Fedora. _Remember, the choice is an historic accident._
+The commands to generate keys can be heavily dependent on the platform
+they are run.  This is why `./kvm` runs the commands inside a Fedora
+VM; and why the notes say to use Fedora.  _Remember, the choice is an
+historic accident._
 
-## Build and Install Libreswan
+This needs to happen once every few weeks.
 
-```
-make -j
-sudo make install
-```
-
-## Try running a single test
+### Try running a single test
 
 ```
 cd testing/pluto/basic-pluto-01
 ../../utils/nsrun --ns
+```
+
+If you're lucky you'll get the final output:
+
+```
+nsrunner 22.01: stop testing basic-pluto-01 after 21.6 seconds
+nsrunner 22.08: sanitizer output
+ east Consoleoutput matched
+west Consoleoutput matched
+result basic-pluto-01 passed 
+```
+
+To check differences, either look at `OUTPUT/*.diff`, or run:
+
+```
 ../../../kvm diff
 ```
 
 Yes, using `./kvm` to get the diff.
-It also 2026-03-12 needed a patch to `setup.in`
 
-## Try running multiple tests
-
-Here's a quick and dirty command.  It extracts a list of `good` tests to run from TESTLIST, and then feeds them all to `namespace-runner.py`:
-
-```
-./testing/utils/namespace-runner.py $(awk '/^kvmplutotest.*good/ {print $2}' testing/pluto/TESTLIST )
-```
-
-The problem is that the command assumes namespaces can run all tests.  Which is impossible for tests requiring BSD, say.
-
-Here's a second attempt.  It uses `kvmresults.py` (yes the irony) to limit things to just `linux` tests:
-
-```
-./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
-```
-
-The problem, this time, is that namespaces don't know about the hosts `rise` and `set` (and `kvmresults.py` isn't the fastest) and re-runs all tests.
-
-This version skips tests that have passed:
-```
-./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --quick --test-platform linux --skip passed --test-status good  --print test-name testing/pluto/TESTLIST)
-```
-
-And finally, and possibly the most useful:
-
-```
-./testing/utils/namespace-runner.py $(./kvm modified | cut -d/ -f3)
-```
-
-which will run just the tests that have uncommitted modifications.
-
-Note that this should work:
-
-```
-./testing/utils/nsrun --ns
-```
-
-but at the time of writing, doesn't.
-
-## Try accessing a terminal
+### Accessing the test namespace from a terminal
 
 This magic
 
@@ -165,7 +174,84 @@ NSENTER () {
 NSENTER east-basic-pluto-01
 ```
 
-from [Namespace Testing](./Testing:-Namespace.md) (almost) works!  Just note that scripts expect a magic environment variable to be set; see scripts for details.
+from [Namespace Testing](./Testing:-Namespace.md) (almost) works!
+Just note that scripts expect a magic environment variable to be set;
+see scripts for details.
+
+## Run the entire Testsuite ...
+
+### What doesn't work
+
+According to [Doing a partial or full test
+run](https://github.com/libreswan/libreswan/wiki/Testing:-Namespace#doing-a-partial-or-full-test-run)
+this works:
+
+```
+make nsrun
+```
+
+but according to [nsrun has /home/build/results hardwired
+#2665](https://github.com/libreswan/libreswan/issues/2665), this
+happens:
+
+```
+sudo rm -fr /home/libreswan/libreswan/testing/pluto/*/OUTPUT /home/libreswan/libreswan/testing/pluto/*/NS
+/home/libreswan/libreswan/testing/utils/nsrun  --ns --shutdown --log-level debug --verbos 2 --testrun
+/home/libreswan/libreswan/testing/utils/nsrun:3066: SyntaxWarning: "\:" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\:"? A raw string is also an option.
+  ": ==== cut ====\n%s%s\n%s\: ==== tuc ====\n" % (prompt, l, prompt))
+prefix [] 0
+nsrunner 0.00: Options:
+nsrunner 0.00:   directories: ['/home/libreswan/libreswan/testing/pluto/']
+nsrunner 0.00:   verbose: debug
+nsrunner 0.00: change working directory to /home/libreswan/libreswan/testing/pluto
+nsrunner 0.00: create directory /home/build/results/localhost mode 509
+Traceback (most recent call last):
+  File "/home/libreswan/libreswan/testing/utils/nsrun", line 4179, in makedirs_log
+    os.makedirs(D, mode)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "<frozen os>", line 226, in makedirs
+  File "<frozen os>", line 226, in makedirs
+  File "<frozen os>", line 236, in makedirs
+PermissionError: [Errno 13] Permission denied: '/home/build'
+```
+
+### Try running multiple tests
+
+Here's a quick and dirty command.  It extracts a list of `good` tests
+to run from TESTLIST, and then feeds them all to
+`namespace-runner.py`:
+
+```
+./testing/utils/namespace-runner.py $(awk '/^kvmplutotest.*good/ {print $2}' testing/pluto/TESTLIST )
+```
+
+The problem is that the command assumes namespaces can run all tests.
+Which is impossible for tests requiring BSD, say.
+
+Here's a second attempt.  It uses `kvmresults.py` (yes the irony) to
+limit things to just `linux` tests:
+
+```
+./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
+```
+
+The problem, this time, is that namespaces don't know about the hosts
+`rise` and `set` (and `kvmresults.py` isn't the fastest) and re-runs
+all tests.
+
+This version skips tests that have passed:
+
+```
+./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --quick --test-platform linux --skip passed --test-status good  --print test-name testing/pluto/TESTLIST)
+```
+
+And finally, and possibly the most useful:
+
+```
+./testing/utils/namespace-runner.py $(./kvm modified | cut -d/ -f3)
+```
+
+which will run just the tests that have uncommitted modifications.
 
 ## Expected results
 
@@ -177,7 +263,8 @@ from [Namespace Testing](./Testing:-Namespace.md) (almost) works!  Just note tha
   total/unresolved: 13
 ```
 
-after some [fixes](https://github.com/orgs/libreswan/projects/12) /etc/ipsec.d/policies things are improved:
+after some [fixes](https://github.com/orgs/libreswan/projects/12)
+things have improved, slightly:
 
 ```
   total: 1362
