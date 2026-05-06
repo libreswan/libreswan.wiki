@@ -273,5 +273,12 @@ things have improved, slightly:
   total/passed: 927
   total/unresolved: 9
 ```
+or
+```
+total  tests: 1135
+passed tests: 946
+failed tests: 189
+runtime: 02:25:31
+```
 
 but still dismal (KVM gets 0 fails). 
