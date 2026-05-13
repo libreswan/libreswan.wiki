@@ -24,8 +24,9 @@ ROAD:    209
 The test framework tries to use the benchmarking network
 `198.18.0.0/15`.  It's divided into:
 
-- 198.19/16: gateway to the web; assigned to swandefault; handed out
-  using DHCP
+- 198.19/16: gateway to the web
+  + assigned to `swandefault`
+  + handed out using DHCP
 
 - 198.18/16: is available for internal networks
 
@@ -40,20 +41,28 @@ The test framework tries to use the benchmarking network
 Unfortunately it also uses several assigned address ranges (see below)
 which needs to be fixed.
 
-See [Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc6890):
+See [Special-Purpose IP Address
+Registries](https://www.rfc-editor.org/rfc/rfc6890):
 
 - [IPv4 Address Blocks Reserved for
   Documentation](https://www.rfc-editor.org/rfc/rfc5737) reserves
   192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and
   203.0.113.0/24 (TEST-NET-3)
 
+  + with `/24` or 256 addresses each, these ranges are too small; just
+  `swandefault` hands out 1000s of addresses.
+
 - [IPv6 Address Prefix Reserved for
   Documentation](https://www.rfc-editor.org/rfc/rfc3849) reserves
   2001:DB8::/32
 
+  + already in use, ya!
+
 - [Benchmarking Methodology for Network Interconnect
   Devices](https://www.rfc-editor.org/rfc/rfc2544) reserves
   198.18.0.0/15.
+
+  + where we're going
 
 ### File access:
 
