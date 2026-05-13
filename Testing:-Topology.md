@@ -5,8 +5,8 @@
 Each host and network is assigned a unique number:
 
 ```
-DARKWEB:   1  198.18.1            - rise set
-THEWEB:    2  198.18.2  / 192.1.2 - nic east west
+DARKNET:   1  198.18.1            - rise set
+INTERNET:  2  198.18.2  / 192.1.2 - nic east west
 NICNET:    3  198.18.3  / 192.1.3 - nic north road
 NORTHNET: 66  198.18.66 / 192.0.3 - north pole
 EASTNET:  20  198.18.20 / 192.0.2 - east rise
@@ -112,7 +112,7 @@ LEFT                                                              RIGHT
                          2001:db8:1:2::254/24
                               192.1.2.254/64
                                    |
-192.1.2.0/24 -----THEWEB------+----+-------THEWEB---------+----- 2001:db8:1:2::/64  THEWEB owned by:
+192.1.2.0/24 ----INTERNET-----+----+------INTERNET--------+----- 2001:db8:1:2::/64  INTERNET owned by:
 (198.18.2)                    |                           |      (2001:db8:2)         raytheon.com
                               |                           |                         rename to:
                               |                           |                           198.18.2
@@ -173,7 +173,7 @@ LEFT                                                              RIGHT
                         2001:db8:1::15/64                     |
                           198.18.1.15/24                      |
                                 |                             |
-198.18.1.0/24 ------DARKWEB-----+----------DARKWEB------------+----- DARKWEB -- 2001:db8:1::/64  (OK)
+198.18.1.0/24 ------DARKNET-----+----------DARKNET------------+----- DARKNET -- 2001:db8:1::/64  (OK)
 ```
 
 ### Additional old diagrams
