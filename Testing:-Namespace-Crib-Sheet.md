@@ -116,7 +116,7 @@ sudo dnf install -y unbound
 sudo dnf install -y fping
 sudo dnf install -y jq
 sudo dnf install -y checksec
-sudo dnf install -y ansible-playbook linux-system-roles
+sudo dnf install -y ansible-playbook linux-system-roles sshpass
 ```
 
 ### Generate the PKI keys and signed DNSSEC zones
