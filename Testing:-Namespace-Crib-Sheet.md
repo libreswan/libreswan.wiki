@@ -101,7 +101,7 @@ Assuming a minimal install of Fedora Server:
 ```
 sudo dnf install -y diffstat
 sudo dnf install -y valgrind
-sudo dnf install -y strongswan
+sudo dnf install -y strongswan strongswan-sqlite
 sudo dnf install -y openssl
 sudo dnf install -y bind bind-dnssec-utils
 sudo dnf install -y python3-pexpect
