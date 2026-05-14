@@ -1,7 +1,7 @@
+SECTIONS += Support
 SECTIONS += FAQ
 SECTIONS += HOWTO
-SECTIONS += GSoC-2027-Contributor-Guidance-DRAFT
-SECTIONS += GSoC-2027-Code-Project-Ideas-DRAFT
+SECTIONS += GSoC-2027
 SECTIONS += Completed-Projects
 # SECTIONS += GSoD-Documentation-Project-Ideas
 SECTIONS += IRC
@@ -12,7 +12,6 @@ SECTIONS += Internals
 SECTIONS += Gap-Analysis
 SECTIONS += Security
 SECTIONS += Meetup
-SECTIONS += Support
 
 .PHONY: default
 default: _Sidebar.asciidoc

@@ -1,3 +1,5 @@
+link:./Support[Support]
+
 .link:./FAQ[FAQ]
 [%collapsible]
 ====
@@ -49,9 +51,12 @@
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
 
-link:./GSoC-2027-Contributor-Guidance-DRAFT[GSoC 2027 Contributor Guidance DRAFT]
-
-link:./GSoC-2027-Code-Project-Ideas-DRAFT[GSoC 2027 Code Project Ideas DRAFT]
+.GSoC 2027
+[%collapsible]
+====
+* link:./GSoC-2027:-Code-Project-Ideas-DRAFT[Code Project Ideas DRAFT]
+* link:./GSoC-2027:-Contributor-Guidance-DRAFT[Contributor Guidance DRAFT]
+====
 
 .link:./Completed-Projects[Completed Projects]
 [%collapsible]
@@ -174,7 +179,5 @@ link:./IRC[IRC]
 * link:./Meetup:-2014-Toronto[2014 Toronto]
 * link:./Meetup:-2018-Toronto[2018 Toronto]
 ====
-
-link:./Support[Support]
 
 _This Sidebar was generated using `make`._
