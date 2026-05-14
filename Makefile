@@ -8,7 +8,6 @@ SECTIONS += IRC
 SECTIONS += Hacking
 SECTIONS += Testing
 SECTIONS += KVM-Test-Framework
-SECTIONS += History
 SECTIONS += Internals
 SECTIONS += Gap-Analysis
 SECTIONS += Security

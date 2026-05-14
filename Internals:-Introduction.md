@@ -6,7 +6,7 @@ Gilmore](http://www.toad.com/gnu/) in the late nineties. When the
 FreeS/WAN Project came to an end, it was continued by the people who
 worked on it under the name Openswan. A legal dispute about the
 trademark and ownership of the name lead to the creation of The
-Libreswan Project. See [History](./History).
+Libreswan Project. See [History](./FAQ:-History).
 
 ### Design overview
 

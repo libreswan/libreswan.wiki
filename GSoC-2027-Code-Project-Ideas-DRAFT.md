@@ -9,7 +9,7 @@ drives the continuous evolution of these standards.  New features,
 such as hybrid post-quantum key exchange, are being added; while old
 features, such as support for weak cryptographic algorithms are been
 removed.  For more background on Libreswan see the [History
-Page](./History).
+Page](./FAQ:-History).
 
 The Project Ideas listed below have been selected by Libreswan's core
 developers with this evolution in mind.  They provide both a technical
