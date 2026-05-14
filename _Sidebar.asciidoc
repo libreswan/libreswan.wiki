@@ -3,6 +3,7 @@
 ====
 * link:./FAQ:-Build-Issues[Build Issues]
 * link:./FAQ:-Common-Error-Messages[Common Error Messages]
+* link:./FAQ:-History[History]
 * link:./FAQ:-Implemented-Standards[Implemented Standards]
 ====
 
@@ -112,8 +113,6 @@ link:./IRC[IRC]
 * link:./KVM-Test-Framework:-Testing-Old-Branches[Testing Old Branches]
 * link:./KVM-Test-Framework:-Updating-Test-Results[Updating Test Results]
 ====
-
-link:./History[History]
 
 .Internals
 [%collapsible]
