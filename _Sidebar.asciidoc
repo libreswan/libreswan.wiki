@@ -1,4 +1,4 @@
-link:./Support[Support]
+link:./Support[Support] +
 
 .link:./FAQ[FAQ]
 [%collapsible]
