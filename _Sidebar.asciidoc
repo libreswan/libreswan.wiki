@@ -48,9 +48,9 @@
 * link:./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN[VPN server for remote clients using IKEv2 split VPN]
 ====
 
-link:./GSoC-Contributor-Guidance[GSoC Contributor Guidance]
+link:./GSoC-2027-Contributor-Guidance-DRAFT[GSoC 2027 Contributor Guidance DRAFT]
 
-link:./GSoC-2026-Code-Project-Ideas[GSoC 2026 Code Project Ideas]
+link:./GSoC-2027-Code-Project-Ideas-DRAFT[GSoC 2027 Code Project Ideas DRAFT]
 
 .link:./Completed-Projects[Completed Projects]
 [%collapsible]
@@ -71,13 +71,21 @@ link:./GSoC-2026-Code-Project-Ideas[GSoC 2026 Code Project Ideas]
 
 link:./IRC[IRC]
 
-link:./History[History]
+.Hacking
+[%collapsible]
+====
+* link:./Hacking:-Documentation[Documentation]
+* link:./Hacking:-Git,-GitHub,-and-Pull-Requests[Git, GitHub, and Pull Requests]
+* link:./Hacking:-Merging-GitHub-Pull-Requests[Merging GitHub Pull Requests]
+* link:./Hacking:-Programming-Conventions[Programming Conventions]
+====
 
 .link:./Testing[Testing]
 [%collapsible]
 ====
 * link:./Testing:-2017-NG[2017 NG]
 * link:./Testing:-Docker[Docker]
+* link:./Testing:-KVM[KVM]
 * link:./Testing:-Namespace[Namespace]
 * link:./Testing:-Namespace-Crib-Sheet[Namespace Crib Sheet]
 * link:./Testing:-Namespace-Magic[Namespace Magic]
@@ -105,14 +113,7 @@ link:./History[History]
 * link:./KVM-Test-Framework:-Updating-Test-Results[Updating Test Results]
 ====
 
-.Hacking
-[%collapsible]
-====
-* link:./Hacking:-Documentation[Documentation]
-* link:./Hacking:-Git,-GitHub,-and-Pull-Requests[Git, GitHub, and Pull Requests]
-* link:./Hacking:-Merging-GitHub-Pull-Requests[Merging GitHub Pull Requests]
-* link:./Hacking:-Programming-Conventions[Programming Conventions]
-====
+link:./History[History]
 
 .Internals
 [%collapsible]
@@ -151,6 +152,12 @@ link:./History[History]
 * link:./Internals:-XFRM-pCPU-RSS[XFRM pCPU RSS]
 ====
 
+.Gap Analysis
+[%collapsible]
+====
+* link:./Gap-Analysis:-Kernel-2026[Kernel 2026]
+====
+
 .Security
 [%collapsible]
 ====
@@ -170,7 +177,5 @@ link:./History[History]
 ====
 
 link:./Support[Support]
-
-link:./GSoC-Contributor-Guidance-draft[GSoC Contributor Guidance draft]
 
 _This Sidebar was generated using `make`._

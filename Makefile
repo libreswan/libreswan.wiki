@@ -1,19 +1,19 @@
 SECTIONS += FAQ
 SECTIONS += HOWTO
-SECTIONS += GSoC-Contributor-Guidance
-SECTIONS += GSoC-2026-Code-Project-Ideas
+SECTIONS += GSoC-2027-Contributor-Guidance-DRAFT
+SECTIONS += GSoC-2027-Code-Project-Ideas-DRAFT
 SECTIONS += Completed-Projects
 # SECTIONS += GSoD-Documentation-Project-Ideas
 SECTIONS += IRC
-SECTIONS += History
+SECTIONS += Hacking
 SECTIONS += Testing
 SECTIONS += KVM-Test-Framework
-SECTIONS += Hacking
+SECTIONS += History
 SECTIONS += Internals
+SECTIONS += Gap-Analysis
 SECTIONS += Security
 SECTIONS += Meetup
 SECTIONS += Support
-SECTIONS += GSoC-Contributor-Guidance-draft
 
 .PHONY: default
 default: _Sidebar.asciidoc
