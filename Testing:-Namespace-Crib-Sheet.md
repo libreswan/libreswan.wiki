@@ -88,9 +88,11 @@ cd libreswan
 ### Build and Install Libreswan
 
 ```
-make -j
-sudo make install
+make -j base
+sudo make install-base
 ```
+
+`base` builds just the programs needed for testing (a full install includes documentation and is much slower).
 
 ## Run a Test
 
