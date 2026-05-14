@@ -101,7 +101,7 @@ Assuming a minimal install of Fedora Server:
 ```
 sudo dnf install -y diffstat
 sudo dnf install -y valgrind
-sudo dnf install -y strongswan strongswan-sqlite
+sudo dnf install -y strongswan
 sudo dnf install -y openssl
 sudo dnf install -y bind bind-dnssec-utils
 sudo dnf install -y python3-pexpect
@@ -116,7 +116,10 @@ sudo dnf install -y unbound
 sudo dnf install -y fping
 sudo dnf install -y jq
 sudo dnf install -y checksec
-sudo dnf install -y ansible-playbook linux-system-roles sshpass
+sudo dnf install -y ansible-playbook
+sudo dnf install -y linux-system-roles
+sudo dnf install -y sshpass
+sudo dnf install -y strongswan-sqlite
 ```
 
 ### Generate the PKI keys and signed DNSSEC zones
