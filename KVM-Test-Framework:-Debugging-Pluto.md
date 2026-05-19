@@ -27,7 +27,7 @@ background:
 ./kvm install # only when a re-build is needed
 ./kvm check testing/pluto/basic-pluto-01`
 ./kvm sh east
-east# gdb /usr/local/libexec/ipsec/pluto $(pidof pluto)
+east# gdb --args /usr/local/libexec/ipsec/pluto $(pidof pluto)
 (gdb) shell ipsec shutdown &   # run command in background
 (gdb) continue                 # let pluto process request
 ... crash happens ...
@@ -63,7 +63,7 @@ Now the tests can be run manually using `east` and `west`'s consoles:
 ```
 east# cd /testing/basic-pluto-01
 east# ./eastinit.sh
-east# gdb /usr/local/libexec/ipsec/pluto $(pidof pluto)
+east# gdb --args /usr/local/libexec/ipsec/pluto $(pidof pluto)
 (gdb) continue
 ....
 ```
@@ -101,7 +101,7 @@ continuing pluto:
 ```
 ./kvm sh east
 east# /testing/guestbin/swan-prep ...
-east# gdb /usr/local/libexec/ipsec/pluto --nofork --config /etc/ipsec.conf --stderrlog  --log-no-time
+east# gdb --args /usr/local/libexec/ipsec/pluto --nofork --config /etc/ipsec.conf --stderrlog  --log-no-time
 (gdb) run
 ^C
 (gdb) shell ipsec add connection &
@@ -114,7 +114,7 @@ initiate `connection`:
 ```
 ./kvm sh west
 west# /testing/guestbin/swan-prep ...
-west# gdb /usr/local/libexec/ipsec/pluto --nofork --config /etc/ipsec.conf --stderrlog  --log-no-time
+west# gdb --args /usr/local/libexec/ipsec/pluto --nofork --config /etc/ipsec.conf --stderrlog  --log-no-time
 (gdb) run
 ^C
 (gdb) shell ipsec add connection &
