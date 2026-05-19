@@ -15,6 +15,11 @@ Run the test, then login and use GDB to examine the core dump:
 ./kvm sh east
 east# gdb --core /tmp/core.pluto.NNN
 (gdb) bt
+(gdb) list
+(gdb) up
+(gdb) up
+(gdb) list
+(gdb) print variable
 ```
 
 ## Core Dump During Shutdown
