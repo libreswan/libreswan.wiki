@@ -22,15 +22,14 @@ namespaces**.
   _Think of this choice as an historic accident._
 
   This means that the test output when run on other distros (Debian
-  say) and even other Fedora releases will differences that result in
-  test failures.
+  say) and even other Fedora releases will have differences.
 
-- Namespace testing really only supports one build tree.
+- Namespace testing is really only supports one build tree.
 
   Pluto is run from /usr/local, and test namespaces point into the
   build tree.
 
-  It will be much easier to have one VM per build.
+  It is much easier to have one VM per build.
 
 - Test results are incomlete
 

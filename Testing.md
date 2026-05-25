@@ -21,6 +21,7 @@ different mechanisms:
 
 |Framework|[KVM](./KVM-Test-Framework)|[Namespaces](./Testing:-Namespace-Crib-Sheet)|[Docker](./Testing:-Docker)|
 |-|-|-|-|
+|Best for|Full Test Run|Individual Tests|?|
 |Speed|slower|fast||
 |Host OS|Fedora, Debian|Fedora (or a Fedora VM)|Linux?|
 |Guest OS|Alpine, Fedora, FreeBSD, NetBSD, OpenBSD, Debian|same as Host OS|same as Host OS|
