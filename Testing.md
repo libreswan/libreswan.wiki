@@ -23,13 +23,13 @@ different mechanisms:
 |-|-|-|-|
 |Best for|Full Test Run|Individual Tests|?|
 |Speed|slower|fast||
-|Host OS|Fedora, Debian|Fedora (or a Fedora VM)|Linux?|
+|Host OS|Fedora, Debian|Linux (but a Fedora VM is strongly recommended)|Linux?|
 |Guest OS|Alpine, Fedora, FreeBSD, NetBSD, OpenBSD, Debian|same as Host OS|same as Host OS|
 |initsystem testing|yes|no|?|
 |Post-mortem|yes|no|?|core, leaks|?|
 |Expected Results|<5 fails (even 0)|100+fails|?|
 |Interop testing|strongswan (Linux, FreeBSD)<br/>iked (OpenBSD)<br/>racoon (NetBSD)<br/>racoon2 (NetBSD)|Linux strongswan?|?|
-|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)|Creating a per-build Fedora VM is recommended; and on iOS and Windows is a requirement|?|
+|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)|Creating a per-build Fedora VM is strongly recommended; and on iOS and Windows it is a requirement|?|
 
 ## How tests work
 
