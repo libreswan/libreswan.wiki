@@ -9,39 +9,13 @@ All the standards, including drafts can be found at [IP Security
 Maintenance and
 Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 
-## Active Internet Drafts
-
-| Standard | Area | Description | Status | Comments |
-|----------|------|-------------|--------|----------|
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-beet-mode) | | IKEv2 negotiation for Bound End-to-End Tunnel (BEET) mode ESP | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-reliable-transport) | | Separate Transports for IKE and ESP | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-encrypted-esp-ping) | | Encrypted ESP Echo Protocol | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-child-pfs-info) | | IKEv2 Support for Child SA PFS Policy Information | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-prf-plus) | | Use of Variable-Length Output Pseudo-Random Functions (PRFs) in the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-moskowitz-ipsecme-rfc7402-beet-update) | | A Bound End-to-End Tunnel (BEET) mode for ESP | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-sa-ts-payloads-opt) | | Optimized Rekeys in the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-hybrid-kem-ikev2-frodo) | | Post-quantum Hybrid Key Exchange in IKEv2 with FrodoKEM | | 2026-03-11,I-D Exists,ipsecme,,2026-03-11 |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp) | | Enhanced Encapsulating Security Payload (EESP) | | 2026-03-02,I-D Exists,ipsecme,,2026-03-11 |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp-ikev2) | | IKEv2 negotiation for Enhanced Encapsulating Security Payload (EESP) | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-esp-ping) | | ESP Echo Protocol | | 2026-03-01,I-D Exists,ipsecme,,2026-03-01 |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-diet-esp) | | ESP Header Compression with Diet-ESP | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-diet-esp-extension) | | Internet Key Exchange version 2 (IKEv2) extension for Header Compression Profile (HCP) | | |
-| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-sha3) | | Use of SHA-3 in the Internet Key Exchange Protocol Version 2 (IKEv2) and IPsec | | |
-
-## Active with the IESG Internet-Drafts
-
-| Standard | Area | Description | Status | Comments |
-|----------|------|-------------|--------|----------|
-| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention) | IKE | Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2) | | 2026-05-29, In Last Call (ends 2026-06-12) |
-| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested |
-| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15) |
-
 ## Current RFCs
 
 - IKEv2: [RFC 7296](https://datatracker.ietf.org/doc/rfc7296)
 - AH: [RFC 4302](https://datatracker.ietf.org/doc/rfc4302)
 - ESP: [RFC 4303](https://datatracker.ietf.org/doc/rfc4303)
 
+| Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
 | [RFC 9867](https://datatracker.ietf.org/doc/rfc9867) | IKE | Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges of the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-Quantum Security | partial | IKE_INTERMEDIATE(v5.2) CREATE_CHILD_SA(tbd) |
 | [RFC 9838](https://datatracker.ietf.org/doc/rfc9838) | IKE | Group Key Management Using the Internet Key Exchange Protocol Version 2 (IKEv2),, (Proposed Standard),ipsecme,Deb Cooley,2026-05-20
@@ -141,8 +115,35 @@ Related:
 | [RFC 7815](https://datatracker.ietf.org/doc/rfc7815) | | Minimal Internet Key Exchange Version 2 (IKEv2) Initiator Implementation | X | This is a really just a subset of [IKEv2 RFC 7296](http://datatracker.ietf.org/doc/rfc7296) |
 | [RFC 7670](https://datatracker.ietf.org/doc/rfc7670) | | Generic Raw Public-Key Support for IKEv2 | p | Raw RSA public keys are supported using the core IKE RFCs |
 | [RFC 7651](https://datatracker.ietf.org/doc/rfc7651) | | 3GPP IP Multimedia Subsystems (IMS) Option for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
-| [RFC 6954](https://datatracker.ietf.org/doc/rfc6954) | | IKE | Using the Elliptic Curve Cryptography (ECC) Brainpool Curves for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
+| [RFC 6954](https://datatracker.ietf.org/doc/rfc6954) | IKE | Using the Elliptic Curve Cryptography (ECC) Brainpool Curves for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
 | [RFC 6932](https://datatracker.ietf.org/doc/rfc6932) | | Brainpool Elliptic Curves for the IKE Group Description Registry | - | |
+
+## Active with the IESG Internet-Drafts
+
+| Standard | Area | Description | Status | Comments |
+|----------|------|-------------|--------|----------|
+| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention) | IKE | Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2) | | 2026-05-29, In Last Call (ends 2026-06-12) |
+| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested |
+| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15) |
+
+## Active Internet Drafts
+
+| Standard | Area | Description | Status | Comments |
+|----------|------|-------------|--------|----------|
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-beet-mode) | | IKEv2 negotiation for Bound End-to-End Tunnel (BEET) mode ESP | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-reliable-transport) | | Separate Transports for IKE and ESP | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-encrypted-esp-ping) | | Encrypted ESP Echo Protocol | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-child-pfs-info) | | IKEv2 Support for Child SA PFS Policy Information | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-prf-plus) | | Use of Variable-Length Output Pseudo-Random Functions (PRFs) in the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-moskowitz-ipsecme-rfc7402-beet-update) | | A Bound End-to-End Tunnel (BEET) mode for ESP | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-sa-ts-payloads-opt) | | Optimized Rekeys in the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-hybrid-kem-ikev2-frodo) | | Post-quantum Hybrid Key Exchange in IKEv2 with FrodoKEM | | 2026-03-11,I-D Exists,ipsecme,,2026-03-11 |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp) | | Enhanced Encapsulating Security Payload (EESP) | | 2026-03-02,I-D Exists,ipsecme,,2026-03-11 |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp-ikev2) | | IKEv2 negotiation for Enhanced Encapsulating Security Payload (EESP) | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-esp-ping) | | ESP Echo Protocol | | 2026-03-01,I-D Exists,ipsecme,,2026-03-01 |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-diet-esp) | | ESP Header Compression with Diet-ESP | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-diet-esp-extension) | | Internet Key Exchange version 2 (IKEv2) extension for Header Compression Profile (HCP) | | |
+| [ipsecme](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-sha3) | | Use of SHA-3 in the Internet Key Exchange Protocol Version 2 (IKEv2) and IPsec | | |
 
 ## EAP
 
