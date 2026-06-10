@@ -54,7 +54,7 @@ _this table is sorted_
 | [RFC 9349](https://datatracker.ietf.org/doc/rfc9349) | IKE | Definitions of Managed Objects for IP Traffic Flow Security
 | [RFC 9348](https://datatracker.ietf.org/doc/rfc9348) | IKE | A YANG Data Model for IP Traffic Flow Security
 | [RFC 9347](https://datatracker.ietf.org/doc/rfc9347) | IKE | Aggregation and Fragmentation Mode for Encapsulating Security Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS) | v5.2
-| [RFC 9329](https://datatracker.ietf.org/doc/rfc9329) | IKE | TCP Encapsulation of Internet Key Exchange Protocol (IKE) and IPsec Packets | ?4.0 | | Updated RFC 8229?
+| [RFC 9329](https://datatracker.ietf.org/doc/rfc9329) | IKE | TCP Encapsulation of Internet Key Exchange Protocol (IKE) and IPsec Packets | v4.0 | | Updated RFC 8229?
 | [RFC 9242](https://datatracker.ietf.org/doc/rfc9242) | IKE | Intermediate Exchange in the Internet Key Exchange Protocol Version 2 (IKEv2) | v4.0
 | [RFC 9227](https://datatracker.ietf.org/doc/rfc9227) | IKE | Using GOST Ciphers in the Encapsulating Security Payload (ESP) and Internet Key Exchange Version 2 (IKEv2) Protocols
 | [RFC 8983](https://datatracker.ietf.org/doc/rfc8983) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Notification Status Types for IPv4/IPv6 Coexistence
@@ -70,9 +70,9 @@ _this table is sorted_
 | [RFC 8019](https://datatracker.ietf.org/doc/rfc8019) | IKE | Protecting Internet Key Exchange Protocol Version 2 (IKEv2) Implementations from Distributed Denial-of-Service Attacks
 | [RFC 7791](https://datatracker.ietf.org/doc/rfc7791) | IKE | Cloning the IKE Security Association in the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 7634](https://datatracker.ietf.org/doc/rfc7634) | IKE | "ChaCha20, Poly1305, and Their Use in the Internet Key Exchange Protocol (IKE) and IPsec" | v3.26
-| [RFC 7619](https://datatracker.ietf.org/doc/rfc7619) | IKE | The NULL Authentication Method in the Internet Key Exchange Protocol Version 2 (IKEv2) | v?
+| [RFC 7619](https://datatracker.ietf.org/doc/rfc7619) | IKE | The NULL Authentication Method in the Internet Key Exchange Protocol Version 2 (IKEv2) | v2.x
 | [RFC 7427](https://datatracker.ietf.org/doc/rfc7427) | IKE | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) | v3.26 | aka DIGSIG
-| [RFC 7383](https://datatracker.ietf.org/doc/rfc7383) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Message Fragmentation | v?
+| [RFC 7383](https://datatracker.ietf.org/doc/rfc7383) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Message Fragmentation | v3.14
 | [RFC 7321](https://datatracker.ietf.org/doc/rfc7321) | IPsec | Cryptographic Algorithm Implementation Requirements and Usage Guidance for Encapsulating Security Payload (ESP) and Authentication Header (AH)
 | [RFC 7296](https://datatracker.ietf.org/doc/rfc7296) | IKE | **Internet Key Exchange Protocol Version 2 (IKEv2)** | yes
 | [RFC 7018](https://datatracker.ietf.org/doc/rfc7018) | IPsec | Auto-Discovery VPN Problem Statement and Requirements
@@ -81,30 +81,30 @@ _this table is sorted_
 | [RFC 6631](https://datatracker.ietf.org/doc/rfc6631) | IKE | Password Authenticated Connection Establishment with the Internet Key Exchange Protocol version 2 (IKEv2) | IKE
 | [RFC 6628](https://datatracker.ietf.org/doc/rfc6628) | IKE | Efficient Augmented Password-Only Authentication and Key Exchange for IKEv2
 | [RFC 6617](https://datatracker.ietf.org/doc/rfc6617) | IKE | Secure Pre-Shared Key (PSK) Authentication for the Internet Key Exchange Protocol (IKE)
-| [RFC 6479](https://datatracker.ietf.org/doc/rfc6479) | IPsec | IPsec Anti-Replay Algorithm without Bit Shifting | ?
+| [RFC 6479](https://datatracker.ietf.org/doc/rfc6479) | IPsec | IPsec Anti-Replay Algorithm without Bit Shifting | N/A | kernel
 | [RFC 6467](https://datatracker.ietf.org/doc/rfc6467) | IKE | Secure Password Framework for Internet Key Exchange Version 2 (IKEv2) | IKE
 | [RFC 6380](https://datatracker.ietf.org/doc/rfc6380) | IPsec | Suite B Profile for Internet Protocol Security (IPsec) | v
 | [RFC 6379](https://datatracker.ietf.org/doc/rfc6379) | IPsec | Suite B Cryptographic Suites for IPsec | v | Not all ciphers are implemented
 | [RFC 6311](https://datatracker.ietf.org/doc/rfc6311) | IKE | Protocol Support for High Availability of IKEv2/IPsec
-| [RFC 6290](https://datatracker.ietf.org/doc/rfc6290) | IKE | A Quick Crash Detection Method for the Internet Key Exchange Protocol (IKE) | IKE
+| [RFC 6290](https://datatracker.ietf.org/doc/rfc6290) | IKE | A Quick Crash Detection Method for the Internet Key Exchange Protocol (IKE)
 | [RFC 6071](https://datatracker.ietf.org/doc/rfc6071) | IKE | IP Security (IPsec) and Internet Key Exchange (IKE) Document Roadmap
 | [RFC 6027](https://datatracker.ietf.org/doc/rfc6027) | IKE | IPsec Cluster Problem Statement
-| [RFC 6023](https://datatracker.ietf.org/doc/rfc6023) | IKE | A Childless Initiation of the Internet Key Exchange Version 2 (IKEv2) Security Association (SA) | IKE
+| [RFC 6023](https://datatracker.ietf.org/doc/rfc6023) | IKE | A Childless Initiation of the Internet Key Exchange Version 2 (IKEv2) Security Association (SA)
 | [RFC 5998](https://datatracker.ietf.org/doc/rfc5998) | IKE | An Extension for EAP-Only Authentication in IKEv2 | v4.7 | server only
-| [RFC 5996](https://datatracker.ietf.org/doc/rfc5996) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) | IKE
+| [RFC 5996](https://datatracker.ietf.org/doc/rfc5996) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 5930](https://datatracker.ietf.org/doc/rfc5930) | IKE | Using Advanced Encryption Standard Counter Mode (AES-CTR) with the Internet Key Exchange version 02 (IKEv2) Protocol | v3.14
 | [RFC 5903](https://datatracker.ietf.org/doc/rfc5903) | IKE | Elliptic Curve Groups modulo a Prime (ECP Groups) for IKE and IKEv2 | v3.20 | added to defaults in v3.28
-| [RFC 5879](https://datatracker.ietf.org/doc/rfc5879) | IPsec | Heuristics for Detecting ESP-NULL Packets | N/A
+| [RFC 5879](https://datatracker.ietf.org/doc/rfc5879) | IPsec | Heuristics for Detecting ESP-NULL Packets | N/A | kernel
 | [RFC 5857](https://datatracker.ietf.org/doc/rfc5857) | IKE | IKEv2 Extensions to Support Robust Header Compression over IPsec
 | [RFC 5840](https://datatracker.ietf.org/doc/rfc5840) | IPsec | Wrapped Encapsulating Security Payload (ESP) for Traffic Visibility | **X**
 | [RFC 5739](https://datatracker.ietf.org/doc/rfc5739) | IKE | IPv6 Configuration in Internet Key Exchange Protocol Version 2 (IKEv2) | IKE
 | [RFC 5723](https://datatracker.ietf.org/doc/rfc5723) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Session Resumption | v5.2
 | [RFC 5685](https://datatracker.ietf.org/doc/rfc5685) | IKE | Redirect Mechanism for the Internet Key Exchange Protocol Version 2 (IKEv2) | v3.28
 | [RFC 5660](https://datatracker.ietf.org/doc/rfc5660) | IPsec | IPsec Channels: Connection Latching | **X**
-| [RFC 5529](https://datatracker.ietf.org/doc/rfc5529) | IPsec | Modes of Operation for Camellia for Use with IPsec | v
+| [RFC 5529](https://datatracker.ietf.org/doc/rfc5529) | IPsec | Modes of Operation for Camellia for Use with IPsec | v3.11
 | [RFC 5282](https://datatracker.ietf.org/doc/rfc5282) | IKE | Using Authenticated Encryption Algorithms with the Encrypted Payload of the Internet Key Exchange version 2 (IKEv2) Protocol | v3.7
-| [RFC 5114](https://datatracker.ietf.org/doc/rfc5114) | IPsec | Additional Diffie-Hellman Groups for Use with IETF Standards | v | Only DH22,23,24 - remainder planned
-| [RFC 4868](https://datatracker.ietf.org/doc/rfc4868) | IPsec | Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec | v
+| [RFC 5114](https://datatracker.ietf.org/doc/rfc5114) | IPsec | Additional Diffie-Hellman Groups for Use with IETF Standards | v3.20 | dh19(secp256r1): v3.20 <br/> dh20(secp384r1): v3.20 <br/> dh21(secp521r1): v3.20) <br/> dh22: v2.x <br/> dh23: v2.x <br/> dh24: v2.x <br/> dh25: tbd <br/> dh26: tbd
+| [RFC 4868](https://datatracker.ietf.org/doc/rfc4868) | IPsec | Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec | v3.14
 | [RFC 4806](https://datatracker.ietf.org/doc/rfc4806) | IKE | Online Certificate Status Protocol (OCSP) Extensions to IKEv2 | v3.19 | Uses NSS
 | [RFC 4754](https://datatracker.ietf.org/doc/rfc4754) | IKE | IKE and IKEv2 Authentication Using the Elliptic Curve Digital Signature Algorithm (ECDSA) | v3.28 | Discouraged, use SECKEY<br/>still neded by Android and [microsoft](https://github.com/libreswan/libreswan/issues/659)?
 | [RFC 4739](https://datatracker.ietf.org/doc/rfc4739) | IKE | Multiple Authentication Exchanges in the Internet Key Exchange (IKEv2) Protocol
@@ -114,24 +114,24 @@ _this table is sorted_
 | [RFC 4494](https://datatracker.ietf.org/doc/rfc4494) | IPsec | The AES-CMAC-96 Algorithm and Its Use with IPsec | **X**
 | [RFC 4478](https://datatracker.ietf.org/doc/rfc4478) | IKE | Repeated Authentication in Internet Key Exchange (IKEv2) Protocol
 | [RFC 4434](https://datatracker.ietf.org/doc/rfc4434) | IKE | The AES-XCBC-PRF-128 Algorithm for the Internet Key Exchange Protocol (IKE) | v3.25
-| [RFC 4309](https://datatracker.ietf.org/doc/rfc4309) | IPsec | Using Advanced Encryption Standard (AES) CCM Mode with IPsec ESP | v
+| [RFC 4309](https://datatracker.ietf.org/doc/rfc4309) | IPsec | Using Advanced Encryption Standard (AES) CCM Mode with IPsec ESP | v3.7
 | [RFC 4308](https://datatracker.ietf.org/doc/rfc4308) | IPsec | Cryptographic Suites for IPsec
-| [RFC 4304](https://datatracker.ietf.org/doc/rfc4304) | IPsec | Extended Sequence Number (ESN) Addendum to IPsec DOI for ISAKMP | v
-| [RFC 4303](https://datatracker.ietf.org/doc/rfc4303) | IPsec | **IP Encapsulating Security Payload (ESP)** | v | Obsoletes: [2406](https://datatracker.ietf.org/doc/rfc2406)
-| [RFC 4302](https://datatracker.ietf.org/doc/rfc4302) | IPsec | **IP Authentication Header (AH)** | v | Obsoletes: [2402](https://datatracker.ietf.org/doc/rfc2402)
-| [RFC 4301](https://datatracker.ietf.org/doc/rfc4301) | IPsec | Security Architecture for the Internet Protocol | v
-| [RFC 4106](https://datatracker.ietf.org/doc/rfc4106) | IPsec | The Use of Galois/Counter Mode (GCM) in IPsec ESP | v
-| [RFC 3948](https://datatracker.ietf.org/doc/rfc3948) | IPsec | UDP Encapsulation of IPsec ESP Packets | v
+| [RFC 4304](https://datatracker.ietf.org/doc/rfc4304) | IPsec | Extended Sequence Number (ESN) Addendum to IPsec DOI for ISAKMP | v3.17
+| [RFC 4303](https://datatracker.ietf.org/doc/rfc4303) | IPsec | **IP Encapsulating Security Payload (ESP)** | v2.x | Obsoletes: [2406](https://datatracker.ietf.org/doc/rfc2406)
+| [RFC 4302](https://datatracker.ietf.org/doc/rfc4302) | IPsec | **IP Authentication Header (AH)** | v2.x | Obsoletes: [2402](https://datatracker.ietf.org/doc/rfc2402)
+| [RFC 4301](https://datatracker.ietf.org/doc/rfc4301) | IPsec | Security Architecture for the Internet Protocol | v2.x
+| [RFC 4106](https://datatracker.ietf.org/doc/rfc4106) | IPsec | The Use of Galois/Counter Mode (GCM) in IPsec ESP | v3.17
+| [RFC 3948](https://datatracker.ietf.org/doc/rfc3948) | IPsec | UDP Encapsulation of IPsec ESP Packets | v2.x
 | [RFC 3686](https://datatracker.ietf.org/doc/rfc3686) | IPsec | Using Advanced Encryption Standard (AES) Counter Mode With IPsec Encapsulating Security Payload (ESP) | v
-| [RFC 3602](https://datatracker.ietf.org/doc/rfc3602) | IPsec | The AES-CBC Cipher Algorithm and Its Use with IPsec | v
-| [RFC 3566](https://datatracker.ietf.org/doc/rfc3566) | IPsec | The AES-XCBC-MAC-96 Algorithm and Its Use With IPsec
+| [RFC 3602](https://datatracker.ietf.org/doc/rfc3602) | IPsec | The AES-CBC Cipher Algorithm and Its Use with IPsec | v2.x
+| [RFC 3566](https://datatracker.ietf.org/doc/rfc3566) | IPsec | The AES-XCBC-MAC-96 Algorithm and Its Use With IPsec | v2.x
 | [RFC 3526](https://datatracker.ietf.org/doc/rfc3526) | IKE | More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)
-| [RFC 2451](https://datatracker.ietf.org/doc/rfc2451) | IPsec | The ESP CBC-Mode Cipher Algorithms | v
-| [RFC 2410](https://datatracker.ietf.org/doc/rfc2410) | IPsec | The NULL Encryption Algorithm and Its Use With IPsec | v
-| [RFC 2405](https://datatracker.ietf.org/doc/rfc2405) | IPsec | The ESP DES-CBC Cipher Algorithm With Explicit IV
-| [RFC 2404](https://datatracker.ietf.org/doc/rfc2404) | IPsec | The Use of HMAC-SHA-1-96 within ESP and AH
-| [RFC 2403](https://datatracker.ietf.org/doc/rfc2403) | IPsec | The Use of HMAC-MD5-96 within ESP and AH
-| [RFC 2104](https://datatracker.ietf.org/doc/rfc2104) | IKE | HMAC: Keyed-Hashing for Message Authentication
+| [RFC 2451](https://datatracker.ietf.org/doc/rfc2451) | IPsec | The ESP CBC-Mode Cipher Algorithms | v2.x
+| [RFC 2410](https://datatracker.ietf.org/doc/rfc2410) | IPsec | The NULL Encryption Algorithm and Its Use With IPsec | v2.x
+| [RFC 2405](https://datatracker.ietf.org/doc/rfc2405) | IPsec | The ESP DES-CBC Cipher Algorithm With Explicit IV | v2.x
+| [RFC 2404](https://datatracker.ietf.org/doc/rfc2404) | IPsec | The Use of HMAC-SHA-1-96 within ESP and AH | v2.x
+| [RFC 2403](https://datatracker.ietf.org/doc/rfc2403) | IPsec | The Use of HMAC-MD5-96 within ESP and AH | v2.x
+| [RFC 2104](https://datatracker.ietf.org/doc/rfc2104) | IKE | HMAC: Keyed-Hashing for Message Authentication | v2.x
 
 ### Active Internet Drafts
 
@@ -170,7 +170,7 @@ _this table is sorted_
 |----------|------|-------------|--------|----------|
 | [RFC 9190](https://datatracker.ietf.org/doc/rfc9190) | EAP | EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3 | v4.7 | server only
 | [RFC 5998](https://datatracker.ietf.org/doc/rfc5998) | EAP | An Extension for EAP-Only Authentication in IKEv2 | v4.7 | server only
-| [RFC 5216](https://datatracker.ietf.org/doc/rfc5216) | EAP | The EAP-TLS Authentication Protocol | p4.7 |  | server only, Updated by RFC 9190
+| [RFC 5216](https://datatracker.ietf.org/doc/rfc5216) | EAP | The EAP-TLS Authentication Protocol | v4.7 |  | server only, Updated by RFC 9190
 | [RFC 3748](https://datatracker.ietf.org/doc/rfc3748) | EAP | Extensible Authentication Protocol (EAP) | IKE
 | [RFC 2716](https://datatracker.ietf.org/doc/rfc2716) | EAP | PPP EAP TLS Authentication Protocol | | Obsoleted by RFC 5216
 
@@ -178,7 +178,7 @@ _this table is sorted_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 4945](https://datatracker.ietf.org/doc/rfc4945) | PKIX | The Internet IP Security PKI Profile of IKEv1/ISAKMP, IKEv2, and PKIX | v?
+| [RFC 4945](https://datatracker.ietf.org/doc/rfc4945) | PKIX | The Internet IP Security PKI Profile of IKEv1/ISAKMP, IKEv2, and PKIX | v2.x | Changed to NSS in v3.14
 
 ### PF KEY V2
 
