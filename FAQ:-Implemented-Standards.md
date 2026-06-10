@@ -12,12 +12,10 @@ Implementation status can be:
 | Status | Description |
 |-|-|
 | vN.N | implemented |
-| partial | works, but see comments for limitations |
+| partial | works, see comments for limitations |
 | in-progress | in-progress |
 | p | planned |
-| - | not implemented |
 | X | will not be implemented |
-| TBD | On our wish list |
 | N/A | not applicable |
 
 ## Current and Proposed RFCs
