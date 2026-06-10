@@ -12,32 +12,38 @@ Implementation status can be:
 | Status | Description |
 |-|-|
 | vN.N | implemented |
+| partial | works, but see comments for limitations |
+| in-progress | in-progress |
 | p | planned |
 | - | not implemented |
 | X | will not be implemented |
-| wip | work-in-progress |
-| partial | works, but see comments for missing functionality |
 | TBD | On our wish list |
 | N/A | not applicable |
 
-## Current and proposed RFCs
-
-### Adopted RFCs
+## Current and Proposed RFCs
 
 - IKEv2: [RFC 7296](https://datatracker.ietf.org/doc/rfc7296)
 - AH: [RFC 4302](https://datatracker.ietf.org/doc/rfc4302)
 - ESP: [RFC 4303](https://datatracker.ietf.org/doc/rfc4303)
 
-_this table is sorted_
+### Active with the IESG Internet-Drafts
+
+_i.e., about to be adopted, likely in last call_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention) | IKE | Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2) | | 2026-05-29, In Last Call (ends 2026-06-12) |
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | IKE | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested |
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | IKE | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15) |
-||||||
+
+### Adopted RFCs
+
+_this table is sorted_
+
+| Standard | Area | Description | Status | Comments |
+|----------|------|-------------|--------|----------|
 | [RFC 9867](https://datatracker.ietf.org/doc/rfc9867) | IKE | Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges of the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-Quantum Security | partial | IKE_INTERMEDIATE(v5.2) CREATE_CHILD_SA(tbd) |
-| [RFC 9838](https://datatracker.ietf.org/doc/rfc9838) | IKE | Group Key Management Using the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
+| [RFC 9838](https://datatracker.ietf.org/doc/rfc9838) | IKE | Group Key Management Using the Internet Key Exchange Protocol Version 2 (IKEv2) 
 | [RFC 9827](https://datatracker.ietf.org/doc/rfc9827) | IKE | Renaming the Extended Sequence Numbers (ESN) Transform Type in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | |
 | [RFC 9611](https://datatracker.ietf.org/doc/rfc9611) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Support for Per-Resource Child Security Associations (SAs) | | |
 | [RFC 9593](https://datatracker.ietf.org/doc/rfc9593) | IKE | Announcing Supported Authentication Methods in the Internet Key Exchange Protocol Version 2 (IKEv2) | wip | |
