@@ -85,7 +85,7 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 | [RFC 5114](https://datatracker.ietf.org/doc/rfc5114) | IPsec | Additional Diffie-Hellman Groups for Use with IETF Standards | v | Only DH22,23,24 - remainder planned |
 | [RFC 4868](https://datatracker.ietf.org/doc/rfc4868) | IPsec | Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec | v | |
 | [RFC 4806](https://datatracker.ietf.org/doc/rfc4806) | IKE | Online Certificate Status Protocol (OCSP) Extensions to IKEv2 | v3.19 | Uses NSS |
-| [RFC 4754](https://datatracker.ietf.org/doc/rfc4754) | IKE | IKE and IKEv2 Authentication Using the Elliptic Curve Digital Signature Algorithm (ECDSA) | v3.28 | Discouraged, use SECKEY; needed by Android and (microsoft](https://github.com/libreswan/libreswan/issues/659) |
+| [RFC 4754](https://datatracker.ietf.org/doc/rfc4754) | IKE | IKE and IKEv2 Authentication Using the Elliptic Curve Digital Signature Algorithm (ECDSA) | v3.28 | Discouraged, use SECKEY<br/>still neded by Android and [microsoft](https://github.com/libreswan/libreswan/issues/659)? |
 | [RFC 4739](https://datatracker.ietf.org/doc/rfc4739) | IKE | Multiple Authentication Exchanges in the Internet Key Exchange (IKEv2) Protocol | | |
 | [RFC 4615](https://datatracker.ietf.org/doc/rfc4615) | IKE | The Advanced Encryption Standard-Cipher-based Message Authentication Code-Pseudo-Random Function-128 (AES-CMAC-PRF-128) Algorithm for the Internet Key Exchange Protocol (IKE) | v3.25 | |
 | [RFC 4555](https://datatracker.ietf.org/doc/rfc4555) | IKE | IKEv2 Mobility and Multihoming Protocol (MOBIKE) | v3.25 | "Additional Addresses" not supported |
