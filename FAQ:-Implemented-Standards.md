@@ -212,7 +212,6 @@ _this table is sorted_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 4304](https://datatracker.ietf.org/doc/4304) | IKEv1 | Extended Sequence Number (ESN) Addendum to IPsec Domain of Interpretation (DOI) for Internet Security Association and Key Management Protocol (ISAKMP)
 | [RFC 3947](https://datatracker.ietf.org/doc/3947) | IKEv1 | Negotiation of NAT-Traversal in the IKE | v | known as "NATT" or "ESPinUDP"
 | [RFC 3706](https://datatracker.ietf.org/doc/rfc3706) | IKEv1 | A Traffic-Based Method of Detecting Dead Internet Key Exchange (IKE) Peers | v | known as "DPD"; IKEv2's equivalent is "liveness"
 | [RFC 3526](https://datatracker.ietf.org/doc/rfc3526) | IKEv1 | More Modular Exponential (MODP) Diffie-Hellman groups | v
