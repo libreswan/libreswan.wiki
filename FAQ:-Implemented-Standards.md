@@ -1,19 +1,34 @@
-The following table lists the RFCs, drafts and standards related to IKE
-and IPsec. An overview of IKE and IPsec related RFC's is available in
-[RFC 6071](https://datatracker.ietf.org/doc/rfc6071).
+The following tables list the RFCs, drafts and standards related to IKE
+and IPsec.
 
-Implementation status can be: implemented (yes, vX.X), planned (p), not
-implemented (-), will not be implemented (X) and work in progress (wip)
+An overview of IKE and IPsec related RFC's is available in
+[RFC 6071](https://datatracker.ietf.org/doc/rfc6071).
 
 All the standards, including drafts can be found at [IP Security
 Maintenance and
 Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
+Implementation status can be:
 
-## Current RFCs
+| Status | Description |
+|-|-|
+| vN.N | implemented |
+| p | planned |
+| - | not implemented |
+| X | will not be implemented |
+| wip | work-in-progress |
+| partial | works, but see comments for missing functionality |
+| TBD | On our wish list |
+| N/A | not applicable |
+
+## Current and proposed RFCs
+
+### Adopted RFCs
 
 - IKEv2: [RFC 7296](https://datatracker.ietf.org/doc/rfc7296)
 - AH: [RFC 4302](https://datatracker.ietf.org/doc/rfc4302)
 - ESP: [RFC 4303](https://datatracker.ietf.org/doc/rfc4303)
+
+_this table is sorted_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -112,17 +127,7 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 | [RFC 2403](https://datatracker.ietf.org/doc/rfc2403) | IPsec | The Use of HMAC-MD5-96 within ESP and AH | |
 | [RFC 2104](https://datatracker.ietf.org/doc/rfc2104) | IKE | HMAC: Keyed-Hashing for Message Authentication | |
 
-## Related RFCs:
-
-| Standard | Area | Description | Status | Comments |
-|----------|------|-------------|--------|----------|
-| [RFC 7815](https://datatracker.ietf.org/doc/rfc7815) | | Minimal Internet Key Exchange Version 2 (IKEv2) Initiator Implementation | X | This is a really just a subset of [IKEv2 RFC 7296](http://datatracker.ietf.org/doc/rfc7296) |
-| [RFC 7670](https://datatracker.ietf.org/doc/rfc7670) | | Generic Raw Public-Key Support for IKEv2 | p | Raw RSA public keys are supported using the core IKE RFCs |
-| [RFC 7651](https://datatracker.ietf.org/doc/rfc7651) | | 3GPP IP Multimedia Subsystems (IMS) Option for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
-| [RFC 6954](https://datatracker.ietf.org/doc/rfc6954) | IKE | Using the Elliptic Curve Cryptography (ECC) Brainpool Curves for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
-| [RFC 6932](https://datatracker.ietf.org/doc/rfc6932) | | Brainpool Elliptic Curves for the IKE Group Description Registry | - | |
-
-## Active Internet Drafts
+### Active Internet Drafts
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -141,7 +146,19 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-diet-esp-extension) | IKE | Internet Key Exchange version 2 (IKEv2) extension for Header Compression Profile (HCP) | | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-sha3) | IKE | Use of SHA-3 in the Internet Key Exchange Protocol Version 2 (IKEv2) and IPsec | | |
 
-## EAP
+## Related RFCs and documentation
+
+### Relevant RFCs:
+
+| Standard | Area | Description | Status | Comments |
+|----------|------|-------------|--------|----------|
+| [RFC 7815](https://datatracker.ietf.org/doc/rfc7815) | | Minimal Internet Key Exchange Version 2 (IKEv2) Initiator Implementation | X | This is a really just a subset of [IKEv2 RFC 7296](http://datatracker.ietf.org/doc/rfc7296) |
+| [RFC 7670](https://datatracker.ietf.org/doc/rfc7670) | | Generic Raw Public-Key Support for IKEv2 | p | Raw RSA public keys are supported using the core IKE RFCs |
+| [RFC 7651](https://datatracker.ietf.org/doc/rfc7651) | | 3GPP IP Multimedia Subsystems (IMS) Option for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
+| [RFC 6954](https://datatracker.ietf.org/doc/rfc6954) | IKE | Using the Elliptic Curve Cryptography (ECC) Brainpool Curves for the Internet Key Exchange Protocol Version 2 (IKEv2) | - | |
+| [RFC 6932](https://datatracker.ietf.org/doc/rfc6932) | | Brainpool Elliptic Curves for the IKE Group Description Registry | - | |
+
+### EAP
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -151,13 +168,13 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 | [RFC 3748](https://datatracker.ietf.org/doc/rfc3748) | EAP | Extensible Authentication Protocol (EAP) | IKE | |
 | [RFC 2716](https://datatracker.ietf.org/doc/rfc2716) | EAP | PPP EAP TLS Authentication Protocol | | Obsoleted by RFC 5216 |
 
-## Certificates and PKIX
+### Certificates and PKIX
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
 | [RFC 4945](https://datatracker.ietf.org/doc/rfc4945) | PKIX | The Internet IP Security PKI Profile of IKEv1/ISAKMP, IKEv2, and PKIX | v?     |          |
 
-## PF KEY V2
+### PF KEY V2
 
 - most BSD derived systems implement a flavour of PF KEY v2 using the
   [KAME](https://www.kame.net/) code base as a starting point.
@@ -172,7 +189,7 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 | [draft-schilcher-mobike-pfkey-extension-01](https://datatracker.ietf.org/doc/draft-schilcher-mobike-pfkey-extension-01) | PFKEYv2 |MOBIKE Extensions for PF_KEY | v4.7 | also defines KAME's SPD extensions to set up kernel policy on BSD machine |
 | [PF_KEY Extensions for IPsec Policy Management in KAME Stack](https://www.kame.net/newsletter/20021210) | PFKEYv2 |IKE | Post to KAME mailing list about PF KEY | | Some background |
 
-## Cryptography: AEAD, Public Keys (formats, standards, DNS records) ...
+### Cryptography: AEAD, Public Keys (formats, standards, DNS records) ...
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -188,7 +205,7 @@ Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
 | [RFC 1421](https://datatracker.ietf.org/doc/rfc1421) | | Privacy Enhancement for Internet Electronic Mail: Part I: Message Encryption and Authentication Procedures | | Origins of PEM format |
 [draft-irtf-cfrg-aead-limits](https://datatracker.ietf.org/doc/draft-irtf-cfrg-aead-limits) | Usage Limits on AEAD Algorithms | | Hopefully answers the question of what limits to place on AEAD. |
 
-## Obsolete IKEv1 RFCs
+### Obsolete IKEv1 RFCs
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
