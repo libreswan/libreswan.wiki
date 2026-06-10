@@ -7,6 +7,7 @@ the first working version).  Blank means support status is unknown.
 | | ipsec interface | Yes | Yes | Yes | Yes
 | | ipsec-interface w/ IPv4+IPv6 through single SA | Yes | | No | |
 | | All combinations of IPv4, IPv6, IPCOMP, TRANSPORT, TUNNEL | 6.3? | | 10.0 | |
+| | ESP without sliding window |
 ||
 | [RFC 9478](https://datatracker.ietf.org/doc/rfc9478) | Labeled IPsec Traffic Selector Support for the Internet Key Exchange Protocol Version 2 (IKEv2) | Yes | | | | Does anyone care?
 | [RFC 4304](https://datatracker.ietf.org/doc/4304) | Extended Sequence Numbers | Yes | Yes | No | Yes |
