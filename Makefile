@@ -10,7 +10,6 @@ SECTIONS += Hacking
 SECTIONS += Testing
 SECTIONS += KVM-Test-Framework
 SECTIONS += Internals
-SECTIONS += Gap-Analysis
 SECTIONS += Security
 SECTIONS += Meetup
 

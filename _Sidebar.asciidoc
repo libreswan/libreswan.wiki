@@ -7,6 +7,7 @@ link:./Support[Support]
 * link:./FAQ:-Common-Error-Messages[Common Error Messages]
 * link:./FAQ:-History[History]
 * link:./FAQ:-Implemented-Standards[Implemented Standards]
+* link:./FAQ:-Kernel-Support[Kernel Support]
 ====
 
 .HOWTO
@@ -162,12 +163,6 @@ link:./IRC[IRC]
 * link:./Internals:-XFRM-Interface-Development-Notes[XFRM Interface Development Notes]
 * link:./Internals:-XFRM-pCPU[XFRM pCPU]
 * link:./Internals:-XFRM-pCPU-RSS[XFRM pCPU RSS]
-====
-
-.Gap Analysis
-[%collapsible]
-====
-* link:./Gap-Analysis:-Kernel-2026[Kernel 2026]
 ====
 
 .Security
