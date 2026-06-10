@@ -12,10 +12,10 @@ Implementation status can be:
 
 | Status | Description |
 |-|-|
-| vN.N | fully implemented
-| partial | works, see comments for limitations
+| vN.N | implemented, see comments for limitations
 | in-progress | in-progress
 | planned | on someones radar
+| * | we're really interested in patches (may be listed in GSoC)
 | | we're interested in patches
 | X | will not be implemented
 | N/A | not applicable
@@ -32,7 +32,7 @@ _i.e., about to be adopted, likely in last call_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention) | IKE | Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2) | | 2026-05-29, In Last Call (ends 2026-06-12)
+| [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention) | IKE | Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2) | * | 2026-05-29, In Last Call (ends 2026-06-12)
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | IKE | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | IKE | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15)
 
@@ -42,7 +42,7 @@ _this table is sorted_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 9867](https://datatracker.ietf.org/doc/rfc9867) | IKE | Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges of the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-Quantum Security | partial | IKE_INTERMEDIATE(v5.2) CREATE_CHILD_SA(tbd)
+| [RFC 9867](https://datatracker.ietf.org/doc/rfc9867) | IKE | Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges of the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-Quantum Security | v5.2 | IKE_INTERMEDIATE(v5.2) <br/> CREATE_CHILD_SA(tbd)
 | [RFC 9838](https://datatracker.ietf.org/doc/rfc9838) | IKE | Group Key Management Using the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 9827](https://datatracker.ietf.org/doc/rfc9827) | IKE | Renaming the Extended Sequence Numbers (ESN) Transform Type in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4
 | [RFC 9611](https://datatracker.ietf.org/doc/rfc9611) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Support for Per-Resource Child Security Associations (SAs)
@@ -50,7 +50,7 @@ _this table is sorted_
 | [RFC 9478](https://datatracker.ietf.org/doc/rfc9478) | IKE | Labeled IPsec Traffic Selector Support for the Internet Key Exchange Protocol Version 2 (IKEv2) | v4.4
 | [RFC 9464](https://datatracker.ietf.org/doc/rfc9464) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Configuration for Encrypted DNS
 | [RFC 9395](https://datatracker.ietf.org/doc/rfc9395) | IKE | Deprecation of the Internet Key Exchange Version 1 (IKEv1) Protocol and Obsoleted Algorithms
-| [RFC 9370](https://datatracker.ietf.org/doc/rfc9370) | IKE | Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2) | partial | addke1(v5.4) + IKE_INTERMEDIATE(v4.0) + IKE_FOLLOW_UP(tbd)
+| [RFC 9370](https://datatracker.ietf.org/doc/rfc9370) | IKE | Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | addke1(v5.4) <br/> IKE_INTERMEDIATE(v4.0) <br/> IKE_FOLLOW_UP(tbd)
 | [RFC 9349](https://datatracker.ietf.org/doc/rfc9349) | IKE | Definitions of Managed Objects for IP Traffic Flow Security
 | [RFC 9348](https://datatracker.ietf.org/doc/rfc9348) | IKE | A YANG Data Model for IP Traffic Flow Security
 | [RFC 9347](https://datatracker.ietf.org/doc/rfc9347) | IKE | Aggregation and Fragmentation Mode for Encapsulating Security Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS) | v5.2
@@ -64,7 +64,7 @@ _this table is sorted_
 | [RFC 8598](https://datatracker.ietf.org/doc/rfc8598) | IKE | Split DNS Configuration for the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 8420](https://datatracker.ietf.org/doc/rfc8420) | IKE | Using the Edwards-Curve Digital Signature Algorithm (EdDSA) in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | Limited by NSS
 | [RFC 8247](https://datatracker.ietf.org/doc/rfc8247) | IKE | Algorithm Implementation Requirements and Usage Guidance for the Internet Key Exchange Protocol Version 2 (IKEv2)
-| [RFC 8229](https://datatracker.ietf.org/doc/rfc8229) | IKE | TCP Encapsulation of IKE and IPsec Packets | v4.0 | Updated by ?
+| [RFC 8229](https://datatracker.ietf.org/doc/rfc8229) | IKE | TCP Encapsulation of IKE and IPsec Packets | v4.0 | Updated by [RFC 9329](https://datatracker.ietf.org/doc/rfc9329)
 | [RFC 8221](https://datatracker.ietf.org/doc/rfc8221) | IPsec | Cryptographic Algorithm Implementation Requirements and Usage Guidance for Encapsulating Security Payload (ESP) and Authentication Header (AH)
 | [RFC 8031](https://datatracker.ietf.org/doc/rfc8031) | IKE | Curve25519 and Curve448 for the Internet Key Exchange Protocol Version 2 (IKEv2) Key Agreement
 | [RFC 8019](https://datatracker.ietf.org/doc/rfc8019) | IKE | Protecting Internet Key Exchange Protocol Version 2 (IKEv2) Implementations from Distributed Denial-of-Service Attacks
@@ -90,7 +90,7 @@ _this table is sorted_
 | [RFC 6071](https://datatracker.ietf.org/doc/rfc6071) | IKE | IP Security (IPsec) and Internet Key Exchange (IKE) Document Roadmap
 | [RFC 6027](https://datatracker.ietf.org/doc/rfc6027) | IKE | IPsec Cluster Problem Statement
 | [RFC 6023](https://datatracker.ietf.org/doc/rfc6023) | IKE | A Childless Initiation of the Internet Key Exchange Version 2 (IKEv2) Security Association (SA) | IKE
-| [RFC 5998](https://datatracker.ietf.org/doc/rfc5998) | IKE | An Extension for EAP-Only Authentication in IKEv2 | partial | server only?
+| [RFC 5998](https://datatracker.ietf.org/doc/rfc5998) | IKE | An Extension for EAP-Only Authentication in IKEv2 | v4.7 | server only
 | [RFC 5996](https://datatracker.ietf.org/doc/rfc5996) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) | IKE
 | [RFC 5930](https://datatracker.ietf.org/doc/rfc5930) | IKE | Using Advanced Encryption Standard Counter Mode (AES-CTR) with the Internet Key Exchange version 02 (IKEv2) Protocol | v3.14
 | [RFC 5903](https://datatracker.ietf.org/doc/rfc5903) | IKE | Elliptic Curve Groups modulo a Prime (ECP Groups) for IKE and IKEv2 | v3.20 | added to defaults in v3.28
@@ -168,9 +168,9 @@ _this table is sorted_
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 9190](https://datatracker.ietf.org/doc/rfc9190) | EAP | EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3 | v4.7
-| [RFC 5998](https://datatracker.ietf.org/doc/rfc5998) | EAP | An Extension for EAP-Only Authentication in IKEv2 | v4.7?
-| [RFC 5216](https://datatracker.ietf.org/doc/rfc5216) | EAP | The EAP-TLS Authentication Protocol | | Updated by RFC 9190
+| [RFC 9190](https://datatracker.ietf.org/doc/rfc9190) | EAP | EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3 | v4.7 | server only
+| [RFC 5998](https://datatracker.ietf.org/doc/rfc5998) | EAP | An Extension for EAP-Only Authentication in IKEv2 | v4.7 | server only
+| [RFC 5216](https://datatracker.ietf.org/doc/rfc5216) | EAP | The EAP-TLS Authentication Protocol | p4.7 |  | server only, Updated by RFC 9190
 | [RFC 3748](https://datatracker.ietf.org/doc/rfc3748) | EAP | Extensible Authentication Protocol (EAP) | IKE
 | [RFC 2716](https://datatracker.ietf.org/doc/rfc2716) | EAP | PPP EAP TLS Authentication Protocol | | Obsoleted by RFC 5216
 
@@ -182,18 +182,18 @@ _this table is sorted_
 
 ### PF KEY V2
 
-- most BSD derived systems implement a flavour of PF KEY v2 using the
+- FreeBSD and NetBSD implement a flavour of PF KEY v2 using the
   [KAME](https://www.kame.net/) code base as a starting point.
 
-  OpenBSD is the exception.
+  OpenBSD's PF KEY v2's implementation does not.
 
 - Linux, which implements XFRM, has borrowed concepts from PF KEY v2
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 2367](https://datatracker.ietf.org/doc/rfc2367) | PFKEYv2 |PF_KEY Key Management API, Version 2 | v4.7 | SADB messages to set up kernel state on BSD machines
+| [RFC 2367](https://datatracker.ietf.org/doc/rfc2367) | PFKEYv2 | PF_KEY Key Management API, Version 2 | v4.7 | SADB messages to set up kernel state on BSD machines
 | [draft-schilcher-mobike-pfkey-extension-01](https://datatracker.ietf.org/doc/draft-schilcher-mobike-pfkey-extension-01) | PFKEYv2 |MOBIKE Extensions for PF_KEY | v4.7 | also defines KAME's SPD extensions to set up kernel policy on BSD machine
-| [PF_KEY Extensions for IPsec Policy Management in KAME Stack](https://www.kame.net/newsletter/20021210) | PFKEYv2 |IKE | Post to KAME mailing list about PF KEY | | Some background
+| | PFKEYv2 | [PF_KEY Extensions for IPsec Policy Management in KAME Stack](https://www.kame.net/newsletter/20021210) | | Post to KAME mailing list about PF KEY
 
 ### Cryptography: AEAD, Public Keys (formats, standards, DNS records) ...
 
@@ -205,7 +205,7 @@ _this table is sorted_
 | [RFC 5280](https://datatracker.ietf.org/doc/rfc5280) | | Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile | | See [4.1.2.7. Subject Public Key Info](https://datatracker.ietf.org/doc/rfc5280#section-4.1.2.7)
 | [RFC 4648](https://datatracker.ietf.org/doc/rfc4648) | | The Base16, Base32, and Base64 Data Encodings | v | see `datatot()`
 | [RFC 4034](https://datatracker.ietf.org/doc/rfc4034) | | Resource Records for the DNS Security Extensions
-| [RFC 4025](https://datatracker.ietf.org/doc/rfc4025) | | A Method for Storing IPsec Keying Material in DNS | v | `ipsec showhostkey --ipseckey` outputs the text for an IPSECKEY RR record:<br/> Algorithm 1, DSA: [RFC 2536 2. DSA KEY Resource Records](https://datatracker.ietf.org/doc/rfc2536#section-2)<br/> Algorithm 2, RSA: [RFC 3110 2. RSA Public KEY Resource Records](https://datatracker.ietf.org/doc/rfc3110#section-2)<br/> Algorithm 3, ECDSA:[RFC 6605 4. DNSKEY and RRSIG Resource Records for ECDSA](https://datatracker.ietf.org/doc/rfc6605#section-4)<br/> Algorithm 4 will probably use [RFC 5280 4.1.2.7. Subject Public Key Info](https://datatracker.ietf.org/doc/rfc5280#section-4.1.2.7)<br/>
+| [RFC 4025](https://datatracker.ietf.org/doc/rfc4025) | | A Method for Storing IPsec Keying Material in DNS | v | `ipsec showhostkey --ipseckey` outputs the text for an IPSECKEY RR record:<br/> Algorithm 1, DSA: [RFC 2536 2. DSA KEY Resource Records](https://datatracker.ietf.org/doc/rfc2536#section-2)<br/> Algorithm 2, RSA: [RFC 3110 2. RSA Public KEY Resource Records](https://datatracker.ietf.org/doc/rfc3110#section-2)<br/> Algorithm 3, ECDSA:[RFC 6605 4. DNSKEY and RRSIG Resource Records for ECDSA](https://datatracker.ietf.org/doc/rfc6605#section-4)<br/> Algorithm 4 will probably use [RFC 5280 4.1.2.7. Subject Public Key Info](https://datatracker.ietf.org/doc/rfc5280#section-4.1.2.7)
 | [RFC 3110](https://datatracker.ietf.org/doc/rfc3110) | | RSA/SHA-1 SIGs and RSA KEYs in the Domain Name System (DNS) | v | `ipsec --ipseckey` and `ipseckey --{left,right}` dump RSA keys using the format described in [RFC 3112 2. RSA Public KEY Resource Records](https://datatracker.ietf.org/doc/rfc3110#section-2)
 | [RFC 2536](https://datatracker.ietf.org/doc/rfc2536) | | DSA KEYs and SIGs in the Domain Name System (DNS) | | This won't be implemented.
 | [RFC 1421](https://datatracker.ietf.org/doc/rfc1421) | | Privacy Enhancement for Internet Electronic Mail: Part I: Message Encryption and Authentication Procedures | | Origins of PEM format
