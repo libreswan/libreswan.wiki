@@ -134,10 +134,10 @@ _this table is sorted_
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-beet-mode) | IKE | IKEv2 negotiation for Bound End-to-End Tunnel (BEET) mode ESP | | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-reliable-transport) | IKE | Separate Transports for IKE and ESP | | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-encrypted-esp-ping) | IPsec | Encrypted ESP Echo Protocol | | |
-| [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-child-pfs-info) | IKE | IKEv2 Support for Child SA PFS Policy Information | | |
+| [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-child-pfs-info) | IKE | IKEv2 Support for Child SA PFS Policy Information | wip | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-prf-plus) | IKE | Use of Variable-Length Output Pseudo-Random Functions (PRFs) in the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
 | [draft](https://datatracker.ietf.org/doc/draft-moskowitz-ipsecme-rfc7402-beet-update) | IPsec | A Bound End-to-End Tunnel (BEET) mode for ESP | | |
-| [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-sa-ts-payloads-opt) | IKE | Optimized Rekeys in the Internet Key Exchange Protocol Version 2 (IKEv2) | | |
+| [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-sa-ts-payloads-opt) | IKE | Optimized Rekeys in the Internet Key Exchange Protocol Version 2 (IKEv2) | wip | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-hybrid-kem-ikev2-frodo) | IKE | Post-quantum Hybrid Key Exchange in IKEv2 with FrodoKEM | | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp) | IPsec | Enhanced Encapsulating Security Payload (EESP) | | |
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp-ikev2) | IKE | IKEv2 negotiation for Enhanced Encapsulating Security Payload (EESP) | | |
