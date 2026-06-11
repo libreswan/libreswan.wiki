@@ -163,8 +163,8 @@ _This table should track the "Active Internet-Drafts " section of the the IPSECM
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 7815](https://datatracker.ietf.org/doc/rfc7815) | | Minimal Internet Key Exchange Version 2 (IKEv2) Initiator Implementation |  | This is a really just a subset of [RFC 7296](https://www.rfc-editor.org/info/rfc7296): Internet Key Exchange Protocol Version 2 (IKEv2)
-| [RFC 7670](https://datatracker.ietf.org/doc/rfc7670) | v3.26 | Generic Raw Public-Key Support for IKEv2 | | This defines the material used by [RFC 7427](https://www.rfc-editor.org/info/rfc7427): Signature Authentication in the Internet Key Exchange Version 2 (IKEv2)
+| [RFC 7815](https://datatracker.ietf.org/doc/rfc7815) | IKE | Minimal Internet Key Exchange Version 2 (IKEv2) Initiator Implementation |  | This is a really just a subset of [RFC 7296](https://www.rfc-editor.org/info/rfc7296): Internet Key Exchange Protocol Version 2 (IKEv2)
+| [RFC 7670](https://datatracker.ietf.org/doc/rfc7670) | IKE | Generic Raw Public-Key Support for IKEv2 | v3.26 | This defines the material used by [RFC 7427](https://www.rfc-editor.org/info/rfc7427): Signature Authentication in the Internet Key Exchange Version 2 (IKEv2)
 | [RFC 7651](https://datatracker.ietf.org/doc/rfc7651) | | 3GPP IP Multimedia Subsystems (IMS) Option for the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 6954](https://datatracker.ietf.org/doc/rfc6954) | IKE | Using the Elliptic Curve Cryptography (ECC) Brainpool Curves for the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 6932](https://datatracker.ietf.org/doc/rfc6932) | | Brainpool Elliptic Curves for the IKE Group Description Registry
