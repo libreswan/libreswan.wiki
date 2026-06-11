@@ -11,7 +11,7 @@ SECTIONS += Testing
 SECTIONS += KVM-Test-Framework
 SECTIONS += Internals
 SECTIONS += Security
-SECTIONS += Meetup
+SECTIONS += Meetups
 
 .PHONY: default
 default: _Sidebar.asciidoc
