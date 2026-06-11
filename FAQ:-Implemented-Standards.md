@@ -13,6 +13,7 @@ Implementation status can be:
 | planned | on someones radar
 | | we're interested in patches; italics we're really interested; bold especially interested; bold-italics super interested
 | N/A | not applicable
+| **X** | not really interested
 
 ## Current and Proposed [IP Security Maintenance and Extensions Working Group](https://datatracker.ietf.org/wg/ipsecme/documents/) (IPSECME) RFCs
 
@@ -42,7 +43,7 @@ _This table should track the "RFCs" section of the IPSECME [documents](https://d
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
-| [RFC 9867](https://datatracker.ietf.org/doc/rfc9867) | IKE | *Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges of the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-Quantum Security* | v5.2 | IKE_INTERMEDIATE: v5.2 <br/> CREATE_CHILD_SA: tbd
+| [RFC 9867](https://datatracker.ietf.org/doc/rfc9867) | IKE | *Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges of the Internet Key Exchange Protocol Version 2 (IKEv2) for Post-Quantum Security* | v5.2 | IKE_INTERMEDIATE: v5.2 <br/> CREATE_CHILD_SA: to-be-done
 | [RFC 9838](https://datatracker.ietf.org/doc/rfc9838) | IKE | Group Key Management Using the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 9827](https://datatracker.ietf.org/doc/rfc9827) | IKE | Renaming the Extended Sequence Numbers (ESN) Transform Type in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4
 | [RFC 9611](https://datatracker.ietf.org/doc/rfc9611) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Support for Per-Resource Child Security Associations (SAs) | in-progress | omoris
@@ -50,7 +51,7 @@ _This table should track the "RFCs" section of the IPSECME [documents](https://d
 | [RFC 9478](https://datatracker.ietf.org/doc/rfc9478) | IKE | Labeled IPsec Traffic Selector Support for the Internet Key Exchange Protocol Version 2 (IKEv2) | v4.4
 | [RFC 9464](https://datatracker.ietf.org/doc/rfc9464) | IKE | Internet Key Exchange Protocol Version 2 (IKEv2) Configuration for Encrypted DNS
 | [RFC 9395](https://datatracker.ietf.org/doc/rfc9395) | IKE | Deprecation of the Internet Key Exchange Version 1 (IKEv1) Protocol and Obsoleted Algorithms
-| [RFC 9370](https://datatracker.ietf.org/doc/rfc9370) | IKE | Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | addke1(v5.4) <br/> IKE_INTERMEDIATE(v4.0) <br/> IKE_FOLLOW_UP(tbd)
+| [RFC 9370](https://datatracker.ietf.org/doc/rfc9370) | IKE | *Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2)* | v5.4 | addke1: v5.4 <br/> IKE_INTERMEDIATE: v4.0 <br/> IKE_FOLLOW_UP: to-be-done
 | [RFC 9349](https://datatracker.ietf.org/doc/rfc9349) | IKE | Definitions of Managed Objects for IP Traffic Flow Security
 | [RFC 9348](https://datatracker.ietf.org/doc/rfc9348) | IKE | A YANG Data Model for IP Traffic Flow Security
 | [RFC 9347](https://datatracker.ietf.org/doc/rfc9347) | IKE | Aggregation and Fragmentation Mode for Encapsulating Security Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS) | v5.2
@@ -102,7 +103,7 @@ _This table should track the "RFCs" section of the IPSECME [documents](https://d
 | [RFC 5660](https://datatracker.ietf.org/doc/rfc5660) | IPsec | IPsec Channels: Connection Latching | **X**
 | [RFC 5529](https://datatracker.ietf.org/doc/rfc5529) | IPsec | Modes of Operation for Camellia for Use with IPsec | v3.11
 | [RFC 5282](https://datatracker.ietf.org/doc/rfc5282) | IKE | Using Authenticated Encryption Algorithms with the Encrypted Payload of the Internet Key Exchange version 2 (IKEv2) Protocol | v3.7
-| [RFC 5114](https://datatracker.ietf.org/doc/rfc5114) | IPsec | Additional Diffie-Hellman Groups for Use with IETF Standards | v3.20 | secp256r1 (dh19): v3.20 <br/> secp384r1 (dh20): v3.20 <br/> secp521r1 (dh21): v3.20 <br/> dh22: v2.x <br/> dh23: v2.x <br/> dh24: v2.x <br/> dh25: tbd <br/> dh26: tbd
+| [RFC 5114](https://datatracker.ietf.org/doc/rfc5114) | IPsec | Additional Diffie-Hellman Groups for Use with IETF Standards | v3.20 | secp256r1 (dh19): v3.20 <br/> secp384r1 (dh20): v3.20 <br/> secp521r1 (dh21): v3.20 <br/> dh22: v2.x <br/> dh23: v2.x <br/> dh24: v2.x <br/> dh25: to-be-done <br/> dh26: to-be-done
 | [RFC 4868](https://datatracker.ietf.org/doc/rfc4868) | IPsec | Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec | v3.14
 | [RFC 4806](https://datatracker.ietf.org/doc/rfc4806) | IKE | Online Certificate Status Protocol (OCSP) Extensions to IKEv2 | v3.19 | Uses NSS
 | [RFC 4754](https://datatracker.ietf.org/doc/rfc4754) | IKE | IKE and IKEv2 Authentication Using the Elliptic Curve Digital Signature Algorithm (ECDSA) | v3.28 | Discouraged, use SECKEY<br/>still neded by Android and [microsoft](https://github.com/libreswan/libreswan/issues/659)?
