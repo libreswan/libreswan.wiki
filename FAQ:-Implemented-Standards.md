@@ -6,7 +6,7 @@ An overview of IKE and IPsec related RFC's is available in
 
 All the standards, including drafts can be found at [IP Security
 Maintenance and
-Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/)
+Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/) (IPSECME) page.
 
 Implementation status can be:
 
@@ -18,7 +18,7 @@ Implementation status can be:
 | | we're interested in patches; italics we're really interested; bold especially interested; bold-italics super interested
 | N/A | not applicable; strikethrough for obsolete
 
-## Current and Proposed RFCs
+## Current and Proposed [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) RFCs
 
 - IKEv2: [RFC 7296](https://datatracker.ietf.org/doc/rfc7296)
 - AH: [RFC 4302](https://datatracker.ietf.org/doc/rfc4302)
@@ -34,7 +34,7 @@ _i.e., about to be adopted, likely in last call_
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | IKE | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | IKE | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15)
 
-### Adopted RFCs
+### Adopted [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) RFCs
 
 _this table is sorted_
 
@@ -130,7 +130,7 @@ _this table is sorted_
 | [RFC 2403](https://datatracker.ietf.org/doc/rfc2403) | IPsec | The Use of HMAC-MD5-96 within ESP and AH | v2.x
 | [RFC 2104](https://datatracker.ietf.org/doc/rfc2104) | IKE | HMAC: Keyed-Hashing for Message Authentication | v2.x
 
-### Active Internet Drafts
+### Active [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) Internet Drafts
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -149,7 +149,9 @@ _this table is sorted_
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-diet-esp-extension) | IKE | Internet Key Exchange version 2 (IKEv2) extension for Header Compression Profile (HCP)
 | [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-sha3) | IKE | Use of SHA-3 in the Internet Key Exchange Protocol Version 2 (IKEv2) and IPsec
 
-### Adopted RFCs from other working groups
+## RFCs from Other Working Groups and/or Sponsored by Area Directors
+
+### IKEv2 Specific RFCs
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -158,8 +160,6 @@ _this table is sorted_
 | [RFC 7651](https://datatracker.ietf.org/doc/rfc7651) | | 3GPP IP Multimedia Subsystems (IMS) Option for the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 6954](https://datatracker.ietf.org/doc/rfc6954) | IKE | Using the Elliptic Curve Cryptography (ECC) Brainpool Curves for the Internet Key Exchange Protocol Version 2 (IKEv2)
 | [RFC 6932](https://datatracker.ietf.org/doc/rfc6932) | | Brainpool Elliptic Curves for the IKE Group Description Registry
-
-## Related RFCs and documentation
 
 ### EAP
 
