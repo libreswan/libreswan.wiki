@@ -174,13 +174,13 @@ link:./IRC[IRC]
 * link:./Security:-Vulnerabilities[Vulnerabilities]
 ====
 
-.Meetup
+.Meetups
 [%collapsible]
 ====
-* link:./Meetup:-2013-Helsinki[2013 Helsinki]
-* link:./Meetup:-2014-San-Francisco[2014 San Francisco]
-* link:./Meetup:-2014-Toronto[2014 Toronto]
-* link:./Meetup:-2018-Toronto[2018 Toronto]
+* link:./Meetups:-2013-Helsinki[2013 Helsinki]
+* link:./Meetups:-2014-San-Francisco[2014 San Francisco]
+* link:./Meetups:-2014-Toronto[2014 Toronto]
+* link:./Meetups:-2018-Toronto[2018 Toronto]
 ====
 
 _This Sidebar was generated using `make`._
