@@ -171,6 +171,7 @@ link:./IRC[IRC]
 * link:./Security:-Crypto-boundary-and-certification[Crypto boundary and certification]
 * link:./Security:-Libreswan-and-Heartbleed[Libreswan and Heartbleed]
 * link:./Security:-Libreswan-and-TunnelCrack[Libreswan and TunnelCrack]
+* link:./Security:-Reporting-a-Vulnerability[Reporting a Vulnerability]
 * link:./Security:-Vulnerabilities[Vulnerabilities]
 ====
 
