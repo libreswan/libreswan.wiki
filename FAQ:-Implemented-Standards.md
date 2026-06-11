@@ -12,7 +12,7 @@ Implementation status can be:
 | in-progress | in-progress
 | planned | on someones radar
 | | we're interested in patches; italics we're really interested; bold especially interested; bold-italics super interested
-| N/A | not applicable; strikethrough for obsolete
+| N/A | not applicable
 
 ## Current and Proposed [IP Security Maintenance and Extensions Working Group](https://datatracker.ietf.org/wg/ipsecme/documents/) (IPSECME) RFCs
 
