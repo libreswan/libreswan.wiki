@@ -4,10 +4,6 @@ and IPsec.
 An overview of IKE and IPsec related RFC's is available in
 [RFC 6071](https://datatracker.ietf.org/doc/rfc6071).
 
-All the standards, including drafts can be found at [IP Security
-Maintenance and
-Extensions](https://datatracker.ietf.org/wg/ipsecme/documents/) (IPSECME) page.
-
 Implementation status can be:
 
 | Status | Description |
@@ -18,7 +14,7 @@ Implementation status can be:
 | | we're interested in patches; italics we're really interested; bold especially interested; bold-italics super interested
 | N/A | not applicable; strikethrough for obsolete
 
-## Current and Proposed [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) RFCs
+## Current and Proposed [IP Security Maintenance and Extensions Working Group](https://datatracker.ietf.org/wg/ipsecme/documents/) (IPSECME) RFCs
 
 - IKEv2: [RFC 7296](https://datatracker.ietf.org/doc/rfc7296)
 - AH: [RFC 4302](https://datatracker.ietf.org/doc/rfc4302)
