@@ -24,9 +24,11 @@ Implementation status can be:
 - AH: [RFC 4302](https://datatracker.ietf.org/doc/rfc4302)
 - ESP: [RFC 4303](https://datatracker.ietf.org/doc/rfc4303)
 
-### [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) Internet-Drafts Active with the IESG
+### IPSECME Internet-Drafts Active with the IESG
 
-_i.e., about to be adopted, likely in last call_
+_I.e., about to be adopted, likely in last call._
+
+_This table should track the "Active with the IESG Internet-Drafts" section of the IPSECME [documents](https://datatracker.ietf.org/wg/ipsecme/documents/) page._
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -34,9 +36,13 @@ _i.e., about to be adopted, likely in last call_
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | IKE | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | IKE | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15)
 
-### Adopted [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) RFCs
+### Adopted IPSECME RFCs
 
-_this table is sorted_
+_This table is sorted._
+
+_This table should track the "RFCs" section of the IPSECME [documents](https://datatracker.ietf.org/wg/ipsecme/documents/) page._
+
+  This table should be identical to the "RFCs" table on the [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) page.  RFCs from other Working Groups and/or Area Directors are in a separate section further down._
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
@@ -130,7 +136,9 @@ _this table is sorted_
 | [RFC 2403](https://datatracker.ietf.org/doc/rfc2403) | IPsec | The Use of HMAC-MD5-96 within ESP and AH | v2.x
 | [RFC 2104](https://datatracker.ietf.org/doc/rfc2104) | IKE | HMAC: Keyed-Hashing for Message Authentication | v2.x
 
-### Active [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) Internet Drafts
+### Active IPSECME Internet Drafts
+
+_This table should track the "Active Internet-Drafts " section of the the IPSECME [documents](https://datatracker.ietf.org/wg/ipsecme/documents/) page._
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
