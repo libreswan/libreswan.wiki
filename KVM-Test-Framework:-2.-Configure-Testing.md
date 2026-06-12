@@ -97,6 +97,36 @@ will log into the current build tree's domain (here a.linux).
 Note: due to limitations in the network stack (interfaces have a limit
 of 16 characters) (the prefix needs to be really short).
 
+## Configure `$(KVM_$(PLATFORM))` to enable additional Platforms
+
+By default, `./kvm` builds and tests using a generic Linux platform
+(it just happens to be Fedora).
+
+Normally this is sufficient.
+
+To help fix build problems, aid BSD development, and performing more complex interop tests, the following additional platforms are available:
+
+| Make Variable | Runs | Main Use |
+|---------------|------|----------|
+| KVM_APLINE    | Latest 32-bit Alpine | Building 32-bit <br> Building against MUSL libc
+| KVM_DEBIAN    | Debian 64-bit LTS, as old as possible | Trailing edge builds (for instance, acient NSS) <br/> Trailing edge linux kernel
+| KVM_FREEBSD   | Latest 64-bit FreeBSD | Building (`clang`) <br/> Interop testing with strongSwan
+| KVM_FEDORA    | Latest 64-bit Fedora release | Bleading edge builds <br/> Leading edge linux kernel
+| KVM_LINUX     | Generic Linux | **Enabled by Default** <br/> Generic Testing (the linux flavour happens to be Fedora)
+| KVM_OPENBSD   | Latest 64-bit | Building (`clang`) <br/> Interop testing with `iked`
+| KVM_NETBSD    | Latest 64-bit | Building (`gcc`) <br/> Interop testing with `racoon` and `racoon2`
+
+To include these additional platforms in the defaults when building and testing, set the corresponding Make variable to `true` in `Makefile.inc.local`.  For instance,
+```
+KVM_NETBSD=true
+```
+
+To override the defaults, specify the platforms on the command line  For instance:
+```
+./kvm install check netbsd
+```
+will only install on, and limit tests to those requiring NetBSD.
+
 ## Tuning
 
 The following tweaks, while not necessary, speed up test runs.
