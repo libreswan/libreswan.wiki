@@ -301,6 +301,8 @@ documentation: document "option" in ipsec.conf
 
 - the subject will likely be copy/pasted into the Merge line
 
+- the description will likely be copy/pasted into the Merge's description
+
 - be sure to address the question "how was this tested"
 
 ## I've got feedback
