@@ -1,17 +1,19 @@
-This page is a work-in-progress.
 
-## NetBSD
 
-Build the kernel per upstream documentation and then copy it to:
+## NetBSD (and OpenBSD)
 
-`$(KVM_POOLDIR)/$(KVM_PREFIX)netbsd-kernel`
+Build the the kernel per upstream documentation and then copy it to either of:
 
-During transmogrify the stock kernel will be replaced with the above.
+```
+/pool/$(KVM_PREFIX)netbsd-kernel.$(uname -r)
+/pool/netbsd-kernel.$(uname -r)
+```
 
-## Linux
+During upgrade the stock kernel will be replaced with the above.
 
-The linux test domains (east, west, et.al.) boot the kernel directly
-using:
+## Linux, Fedora, Debian
+
+These systemd assimilated distros all boot the test kernel directly from:
 
 ```
 $(KVM_POOLDIR)/$(KVM_PREFIX)linux-upgrade.vmlinuz
