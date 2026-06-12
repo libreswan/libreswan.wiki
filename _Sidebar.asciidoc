@@ -15,6 +15,7 @@ link:./Support[Support]
 ====
 * link:./HOWTO:-Additional-ipsec.conf-documentation[Additional ipsec.conf documentation]
 * link:./HOWTO:-AWS-Mesh[AWS Mesh]
+* link:./HOWTO:-brendans-Road-Warrior-Setup-at-Home[brendans Road Warrior Setup at Home]
 * link:./HOWTO:-Configuration-examples[Configuration examples]
 * link:./HOWTO:-Confuse-!?@:-github-wiki[Confuse !?@: github wiki]
 * link:./HOWTO:-Enterprise-cloud-encryption[Enterprise cloud encryption]
