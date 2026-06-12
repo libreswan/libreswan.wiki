@@ -10,6 +10,7 @@ Blank just means no one has tested this.
 | | ipsec-interface w/ IPv4+IPv6 through single SA | Yes | | No | |
 | | All combinations of IPv4, IPv6, IPCOMP, TRANSPORT, TUNNEL | 6.3? | | 10.0 | |
 | | ESP without sliding window |
+| | Kernel NAT keepalive | | | | | Libreswan needs changes |
 ||
 | [RFC 3948](https://datatracker.ietf.org/doc/3948) | UDP Encapsulation of IPsec ESP Packets | Yes | Yes | Yes | yes
 | [RFC 4302](https://datatracker.ietf.org/doc/4302) | IP Authentication Header | Yes | Yes | Yes | yes
