@@ -33,13 +33,13 @@ _This table should track the "Active with the IESG Internet-Drafts" section of t
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth) | IKE | Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC | | 2026-04-14, Publication Requested
 | [RFC TBD](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem) | IKE | Post-quantum Key Exchange with ML-KEM in the Internet Key Exchange Protocol Version 2 (IKEv2) | v5.4 | 2026-03-15, In Last Call (ends 2026-06-15)
 
-### Adopted IPSECME RFCs
+### IPSECME Adopted and Related RFCs
 
-_This table is sorted._
+_This table is a sorted merge of two tables._
 
-_This table should track the "RFCs" section of the IPSECME [documents](https://datatracker.ietf.org/wg/ipsecme/documents/) page._
-
-  This table should be identical to the "RFCs" table on the [IPSECME](https://datatracker.ietf.org/wg/ipsecme/documents/) page.  RFCs from other Working Groups and/or Area Directors are in a separate section further down._
+_This table should track the "RFCs" and "Related RFCs" sections of the
+IPSECME
+[documents](https://datatracker.ietf.org/wg/ipsecme/documents/) page._
 
 | Standard | Area | Description | Status | Comments |
 |----------|------|-------------|--------|----------|
