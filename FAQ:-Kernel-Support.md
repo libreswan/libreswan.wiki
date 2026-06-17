@@ -13,6 +13,9 @@ Blank just means no one has tested this.
 | | Kernel NAT keepalive | Yes | | | | Libreswan needs changes |
 | | Hardware Offload (i.e., ConnectX-7) | Yes | 15.1 <br/> 2026 | No
 ||
+| | AES_GCM | Yes | Yes | Yes | Yes
+| | CHACHA | Yes | Yes | **No** | Yes
+||
 | [RFC 3948](https://datatracker.ietf.org/doc/3948) | UDP Encapsulation of IPsec ESP Packets | Yes | Yes | Yes | yes
 | [RFC 4302](https://datatracker.ietf.org/doc/4302) | IP Authentication Header | Yes | Yes | Yes | yes
 | [RFC 4303](https://datatracker.ietf.org/doc/4303) | IP Encapsulating Security Payload (ESP) | Yes | Yes | Yes | yes
