@@ -6,7 +6,7 @@ Blank just means no one has tested this.
 
 | RFC | Feature | Linux | FreeBSD | NetBSD | OpenBSD | Comments |
 |-----|---------|-------|---------|--------|---------|----------|
-| | ipsec interface | Yes | Yes | Yes | Yes
+| | ipsec interface | 4.19 <br/> 2018 | 11.1 <br/> 2017 | 8.0 <br/> 2018 | 7.4 <br/> 2023
 | | ipsec-interface w/ IPv4+IPv6 through single SA | Yes | | No | |
 | | All combinations of IPv4, IPv6, IPCOMP, TRANSPORT, TUNNEL | 6.3? | | 10.0 | |
 | | ESP without sliding window |
