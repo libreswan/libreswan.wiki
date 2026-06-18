@@ -3,24 +3,24 @@
 ### Network:
 
 Each host and network is assigned a unique number:
+| | | NEW | OLD | contains
+|-|-|-----|-----|----------|
+| DARKNET  |  1 | 198.18.1  |         | rise set
+| INTERNET |  2 | 198.18.2  | 192.1.2 | nic east west
+| NICNET   |  3 | 198.18.3  | 192.1.3 | nic north road
+| NORTHNET | 66 | 198.18.66 | 192.0.3 | north pole
+| EASTNET  | 20 | 198.18.20 | 192.0.2 | east rise
+| WESTNET  | 40 | 198.18.40 | 192.0.1 | west set
 
-```
-                NEW         OLD
-DARKNET:   1  198.18.1            - rise set
-INTERNET:  2  198.18.2  / 192.1.2 - nic east west
-NICNET:    3  198.18.3  / 192.1.3 - nic north road
-NORTHNET: 66  198.18.66 / 192.0.3 - north pole
-EASTNET:  20  198.18.20 / 192.0.2 - east rise
-WESTNET:  40  198.18.40 / 192.0.1 - west set
-
-EAST:     23
-WEST:     45
-RISE:     12
-SET:      15
-POLE:     90
-NIC:     254
-ROAD:    209
-```
+| Host | IP suffix |
+|------|-----------|
+| EAST | 23
+| WEST | 45
+| RISE | 12
+| SET  | 15
+| POLE | 90
+| NIC  | 254
+| ROAD | 209
 
 The test framework tries to use the benchmarking network
 `198.18.0.0/15`.  It's divided into:
