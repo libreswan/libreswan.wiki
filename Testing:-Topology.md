@@ -5,6 +5,7 @@
 Each host and network is assigned a unique number:
 
 ```
+                NEW         OLD
 DARKNET:   1  198.18.1            - rise set
 INTERNET:  2  198.18.2  / 192.1.2 - nic east west
 NICNET:    3  198.18.3  / 192.1.3 - nic north road
