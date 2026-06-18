@@ -6,14 +6,17 @@ Blank just means no one has tested this.
 
 | RFC | Feature | Linux | FreeBSD | NetBSD | OpenBSD | Comments |
 |-----|---------|-------|---------|--------|---------|----------|
+||
 | | ipsec interface | 4.19 <br/> 2018 | 11.1 <br/> 2017 | 8.0 <br/> 2018 | 7.4 <br/> 2023
 | | ipsec-interface w/ IPv4+IPv6 through single SA | Yes | Yes | [**No**](https://gnats.netbsd.org/59070) | Yes |
 | | All combinations of IPv4, IPv6, IPCOMP, TRANSPORT, TUNNEL | 6.3? | | [10.0](https://gnats.netbsd.org/56836) | |
 | | Kernel NAT keepalive | Yes | | | | Libreswan needs changes |
 | | Hardware Offload (i.e., ConnectX-7) | Yes | 15.1 <br/> 2026 | No
 ||
+| | **Kernel Algorithms**
 | | AES_GCM | Yes | Yes | Yes | Yes
 | | CHACHA | Yes | Yes | [**No**](https://gnats.netbsd.org/58726) | Yes
+| [draft](https://datatracker.ietf.org/doc/html/draft-ietf-ipsecme-sha3-01) | | | | It's comming
 ||
 | | **Sequence Numbers and Sliding Windows**
 | | ESP without sliding window | | | | | w/ Hardware it can be cheaper to decrypt packets
