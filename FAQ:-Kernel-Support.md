@@ -18,13 +18,13 @@ Blank just means no one has tested this.
 ||
 | | Max sliding window size |
 ||
-| [RFC 3948](https://datatracker.ietf.org/doc/3948) | UDP Encapsulation of IPsec ESP Packets | Yes | Yes | Yes | Yes
+| [RFC 3948](https://datatracker.ietf.org/doc/html/3948) | UDP Encapsulation of IPsec ESP Packets | Yes | Yes | Yes | Yes
 | [RFC 4302](https://datatracker.ietf.org/doc/html/rfc4302) | IP Authentication Header (AH) | Yes | Yes | Yes | Yes
 | [RFC 4303](https://datatracker.ietf.org/doc/html/rfc4303) | IP Encapsulating Security Payload (ESP) | Yes | Yes | Yes | Yes
 | [RFC 4302](https://datatracker.ietf.org/doc/html/rfc4303#appendix-B) | Appendix B: Extended (64-bit) Sequence Numbers (AH) | Yes | Yes | [**No**](https://gnats.netbsd.org/56588) | Yes |
 | [RFC 4303](https://datatracker.ietf.org/doc/html/rfc4303#appendix-A) | Appendix A: Extended (64-bit) Sequence Numbers (ESP) | Yes | Yes | [**No**](https://gnats.netbsd.org/56588) | Yes |
-| [RFC 6479](https://datatracker.ietf.org/doc/rfc6479) | IPsec Anti-Replay Algorithm without Bit Shifting | | | | | Interesting Idea
-| [RFC 9329](https://datatracker.ietf.org/doc/rfc9329) | TCP Encapsulation of Internet Key Exchange Protocol (IKE) and IPsec Packets | 5.1 | | [**No**](https://gnats.netbsd.org/56869)
-| [RFC 9347](https://datatracker.ietf.org/doc/rfc9347) | Aggregation and Fragmentation Mode for Encapsulating Security Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS) | 6.14 | |
-| [RFC 9478](https://datatracker.ietf.org/doc/rfc9478) | Labeled IPsec Traffic Selector Support for the Internet Key Exchange Protocol Version 2 (IKEv2) | Yes | | | | Does anyone care?
-| [draft](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-eesp) | Enhanced Encapsulating Security Payload (EESP)
+| [RFC 6479](https://datatracker.ietf.org/doc/html/rfc6479) | IPsec Anti-Replay Algorithm without Bit Shifting | | | | | Interesting Idea
+| [RFC 9329](https://datatracker.ietf.org/doc/html/rfc9329) | TCP Encapsulation of Internet Key Exchange Protocol (IKE) and IPsec Packets | 5.1 | | [**No**](https://gnats.netbsd.org/56869)
+| [RFC 9347](https://datatracker.ietf.org/doc/html/rfc9347) | Aggregation and Fragmentation Mode for Encapsulating Security Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS) | 6.14 | |
+| [RFC 9478](https://datatracker.ietf.org/doc/html/rfc9478) | Labeled IPsec Traffic Selector Support for the Internet Key Exchange Protocol Version 2 (IKEv2) | Yes | | | | Does anyone care?
+| [draft](https://datatracker.ietf.org/doc/html/draft-ietf-ipsecme-eesp) | Enhanced Encapsulating Security Payload (EESP)
