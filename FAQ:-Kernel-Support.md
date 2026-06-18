@@ -7,21 +7,21 @@ Blank just means no one has tested this.
 | RFC | Feature | Linux | FreeBSD | NetBSD | OpenBSD | Comments |
 |-----|---------|-------|---------|--------|---------|----------|
 | | ipsec interface | 4.19 <br/> 2018 | 11.1 <br/> 2017 | 8.0 <br/> 2018 | 7.4 <br/> 2023
-| | ipsec-interface w/ IPv4+IPv6 through single SA | Yes | Yes | **No** | Yes |
+| | ipsec-interface w/ IPv4+IPv6 through single SA | Yes | Yes | [**No**](https://gnats.netbsd.org/59070) | Yes |
 | | All combinations of IPv4, IPv6, IPCOMP, TRANSPORT, TUNNEL | 6.3? | | 10.0 | |
 | | ESP without sliding window |
 | | Kernel NAT keepalive | Yes | | | | Libreswan needs changes |
 | | Hardware Offload (i.e., ConnectX-7) | Yes | 15.1 <br/> 2026 | No
 ||
 | | AES_GCM | Yes | Yes | Yes | Yes
-| | CHACHA | Yes | Yes | **No** | Yes
+| | CHACHA | Yes | Yes | [**No**](https://gnats.netbsd.org/58726) | Yes
 ||
 | | Max sliding window size |
 ||
 | [RFC 3948](https://datatracker.ietf.org/doc/3948) | UDP Encapsulation of IPsec ESP Packets | Yes | Yes | Yes | yes
 | [RFC 4302](https://datatracker.ietf.org/doc/4302) | IP Authentication Header | Yes | Yes | Yes | yes
 | [RFC 4303](https://datatracker.ietf.org/doc/4303) | IP Encapsulating Security Payload (ESP) | Yes | Yes | Yes | yes
-| [RFC 4304](https://datatracker.ietf.org/doc/4304) | Extended Sequence Number (ESN) Addendum to IPsec Domain of Interpretation (DOI) for Internet Security Association and Key Management Protocol (ISAKMP) | Yes | Yes | **No** | Yes |
+| [RFC 4304](https://datatracker.ietf.org/doc/4304) | Extended Sequence Number (ESN) Addendum to IPsec Domain of Interpretation (DOI) for Internet Security Association and Key Management Protocol (ISAKMP) | Yes | Yes | [**No**](https://gnats.netbsd.org/56588) | Yes |
 | [RFC 6479](https://datatracker.ietf.org/doc/rfc6479) | IPsec Anti-Replay Algorithm without Bit Shifting | | | | | Interesting Idea
 | [RFC 9329](https://datatracker.ietf.org/doc/rfc9329) | TCP Encapsulation of Internet Key Exchange Protocol (IKE) and IPsec Packets | 5.1 | | [**No**](https://gnats.netbsd.org/56869)
 | [RFC 9347](https://datatracker.ietf.org/doc/rfc9347) | Aggregation and Fragmentation Mode for Encapsulating Security Payload (ESP) and Its Use for IP Traffic Flow Security (IP-TFS) | 6.14 | |
