@@ -92,67 +92,73 @@ Each test case consists of a few files:
 The domains to use, and the scripts to run, are determined by the file names in the test directory.
 There's several strategies
 
-- simple: `eastinit.sh`, `westinit.sh`, et.al. `westrun.sh`, `final.sh`
+#### Simple: for instance `nicinit.sh`, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh`
 
-  Most often a test involves a simple interop
-  from a domain such as `west` to `east`.
+Most often a test involves a simple interop
+from a domain such as `west` to `east`.
 
-  The scripts are run in the order:
+For the above, the scripts are run in the order:
 
-  + `*init.sh`
-  + `*run.sh`
-  + `final.sh` - on all domains except `nic`
+- `nicinit.sh`, `eastinit.sh`, `westinit.sh`
+- `westrun.sh`
+- `final.sh` - on all domains except `nic`
 
-  Technical nit, the scripts `nicinit.sh` then `eastinit.sh` are always run first, the others are ordered alphabetically.
+Technical nit: the scripts `nicinit.sh` then `eastinit.sh` are always run first, the others are ordered alphabetically.
 
-  This is the original script structure.
+This is the original script structure.
 
-- ordered scripts, for instance `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
+#### Ordered scripts: for instance `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
 
-  Sometimes more complex sequences are required.  For instance:
+Sometimes more complex sequences are required.  For instance:
 
-  + a test needing to initiate both ends (almost) simultaneously.
-  + a test needing to confirm that the peer completed an operation (we're looking at you IKEv1!).
+- a test needing to initiate both ends (almost) simultaneously.
+- a test needing to confirm that the peer completed an operation (we're looking at you IKEv1!).
 
-  Scripts, matching `NN-*.sh` are run in lexicographic order of the files (as a bonus `final.sh` is also run).
+Scripts, matching `NN-*.sh` are run in lexicographic order of the files (as a bonus `final.sh` is also run).
 
-- multi-platform tests, for instance `all.netbsdwest-linuxeast.sh`
+#### Multi-platform: for instance `all.netbsdwest-linuxeast.sh`
 
-  Sometimes tests need to run on different platforms (OS, ...).
-  For instance:, an interop between `NetBSD` and `Linux`.
+Sometimes tests need to run on different platforms (OS, ...).
+For instance:, an interop between `NetBSD` and `Linux`.
 
-  These tests use a file matching `all.*.sh`.
-  The files name defines which hosts and platforms to use.
-  Each line of the file specifies where the command should be run.
+These tests use a file matching `all.*.sh`.
+The files name defines which hosts and platforms to use.
+Each line of the file specifies where the command should be run.
 
-  For instance, given the file all.netbsdwest-linuxeast.sh, 
+For instance, the file `all.netbsdwest-linuxeast.sh` may contain: 
 
-  ```
-  east# ipsec start
-  west# ipsec up
-  ```
+```
+east# ipsec start
+west# ipsec up
+```
 
-- multi-platform tests, old style: `all.console.txt`
+so `linuxeast` runs `ipsec start`, then `netbsdwest` runs `ipsec up`.
 
-  Sometimes tests need to run on different platforms (OS, ...).
-  For instance:, an interop between `NetBSD` and `Linux`.
+#### Legacy multi-platform: `all.console.txt`
 
-  These tests use a file called `all.console.txt` that contains
-  both the commands to run (specifying the domain/platform) and the expected output.
-  For instance, a test using Linux on east, and NetBSD on west would contain:
+Sometimes tests need to run on different platforms (OS, ...).
+For instance:, an interop between `NetBSD` and `Linux`.
 
-  ```
-  linuxeast# ipsec start
+These tests use a file called `all.console.txt` that contains
+both:
 
-  starting libreswan
+- the commands to run (specifying the domain/platform)
+- the expected output
 
-  netbsdwest# ipsec up west-east
+For instance, a test using Linux on east, and NetBSD on west would contain:
 
-  initiating ...
-  ```
+```
+linuxeast# ipsec start
 
-  Because a mass update like `sed -i -e 's/a/b/' testing/pluto/*/*.sh` misses
-  these tests they are slowly being converted to `all.*.sh` form.
+starting libreswan
+
+netbsdwest# ipsec up west-east
+
+initiating ...
+```
+
+Because a mass update like `sed -i -e 's/a/b/' testing/pluto/*/*.sh` misses
+these tests they are slowly being converted to `all.*.sh` form.
 
 ## Adding A Test
 
