@@ -109,10 +109,10 @@ For the above, the scripts are run in the order:
 
 Technical nit: the scripts `nicinit.sh` then `eastinit.sh` are always run first, the others are ordered alphabetically.
 
-#### Ordered scripts: `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
+#### Numbered scripts: `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
 
 _This is the second attempt at script structure.
-It should be used by all IKEv1 tests._
+It should be used by IKEv1 tests._
 
 Sometimes more complex sequences are required.  For instance:
 
@@ -125,7 +125,7 @@ Sometimes more complex sequences are required.  For instance:
 Scripts, matching `NN-*.sh` are run in lexicographic order of the files.
 As a bonus, `final.sh` is also run on all test machines except `nic`.
 
-#### Multi-platform: for instance `all.netbsdwest-linuxeast.sh`
+#### Multi-platform: `all.netbsdwest-linuxeast.sh`
 
 _This is the fourth script framework.
 It should be used when testing OS interops._
