@@ -90,9 +90,13 @@ Each test case consists of a few files:
 ### Commands to Run
 
 The domains to use, and the scripts to run, are determined by the file names in the test directory.
-There's several strategies
+There's several options.
 
-#### Simple: for instance `nicinit.sh`, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh`
+#### Simple scripts: `nicinit.sh`, `eastinit.sh`, `westinit.sh`, `westrun.sh`, `final.sh` et.al.
+
+_This is the original script structure and is used by most tests.
+It turns out it isn't sufficient for robustly testing IKEv1's
+three message Quick mode exchange._
 
 Most often a test involves a simple interop
 from a domain such as `west` to `east`.
@@ -105,18 +109,26 @@ For the above, the scripts are run in the order:
 
 Technical nit: the scripts `nicinit.sh` then `eastinit.sh` are always run first, the others are ordered alphabetically.
 
-This is the original script structure.
+#### Ordered scripts: `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
 
-#### Ordered scripts: for instance `00-nic-init.sh`, `01-east-init.sh`, `02-west-init.sh`, `03-west-run.sh`, `04-east-up.sh`, `final.sh`
+_This is the second attempt at script structure.
+It should be used by all IKEv1 tests._
 
 Sometimes more complex sequences are required.  For instance:
 
-- a test needing to initiate both ends (almost) simultaneously.
-- a test needing to confirm that the peer completed an operation (we're looking at you IKEv1!).
+- a test needing to initiate both ends (almost) simultaneously
 
-Scripts, matching `NN-*.sh` are run in lexicographic order of the files (as a bonus `final.sh` is also run).
+- a test needing to confirm that the peer completed an operation
+
+  for instance, that the responder processed the final IKEv1 Quick Mode packet
+
+Scripts, matching `NN-*.sh` are run in lexicographic order of the files.
+As a bonus, `final.sh` is also run on all test machines except `nic`.
 
 #### Multi-platform: for instance `all.netbsdwest-linuxeast.sh`
+
+_This is the fourth script framework.
+It should be used when testing OS interops._
 
 Sometimes tests need to run on different platforms (OS, ...).
 For instance:, an interop between `NetBSD` and `Linux`.
@@ -135,6 +147,11 @@ west# ipsec up
 so `linuxeast` runs `ipsec start`, then `netbsdwest` runs `ipsec up`.
 
 #### Legacy multi-platform: `all.console.txt`
+
+_This is was third script framework.
+It didn't work because a mass update like
+`sed -i -e 's/a/b/' testing/pluto/*/*.sh` misses
+these files._
 
 Sometimes tests need to run on different platforms (OS, ...).
 For instance:, an interop between `NetBSD` and `Linux`.
@@ -157,8 +174,7 @@ netbsdwest# ipsec up west-east
 initiating ...
 ```
 
-Because a mass update like `sed -i -e 's/a/b/' testing/pluto/*/*.sh` misses
-these tests they are slowly being converted to `all.*.sh` form.
+
 
 ## Adding A Test
 
