@@ -60,14 +60,6 @@ link:./Support[Support]
 * link:./GSoC-2027:-Contributor-Guidance-DRAFT[Contributor Guidance DRAFT]
 ====
 
-.GSoC 2026
-[%collapsible]
-====
-* link:./GSoC-2026:-Code-Project-Ideas[Code Project Ideas]
-* link:./GSoC-2026:-Contributor-Guidance-DRAFT[Contributor Guidance DRAFT]
-* link:./GSoC-2026:-Contributor-Guidance-FINAL[Contributor Guidance FINAL]
-====
-
 .link:./Completed-Projects[Completed Projects]
 [%collapsible]
 ====

@@ -2,7 +2,6 @@ SECTIONS += Support
 SECTIONS += FAQ
 SECTIONS += HOWTO
 SECTIONS += GSoC-2027
-SECTIONS += GSoC-2026
 SECTIONS += Completed-Projects
 # SECTIONS += GSoD-Documentation-Project-Ideas
 SECTIONS += IRC
