@@ -204,42 +204,7 @@ see scripts for details.
 
 ## Run the entire Testsuite ...
 
-### What doesn't work
-
-According to [Doing a partial or full test
-run](https://github.com/libreswan/libreswan/wiki/Testing:-Namespace#doing-a-partial-or-full-test-run)
-this works:
-
-```
-make nsrun
-```
-
-but according to [nsrun has /home/build/results hardwired
-#2665](https://github.com/libreswan/libreswan/issues/2665), this
-happens:
-
-```
-sudo rm -fr /home/libreswan/libreswan/testing/pluto/*/OUTPUT /home/libreswan/libreswan/testing/pluto/*/NS
-/home/libreswan/libreswan/testing/utils/nsrun  --ns --shutdown --log-level debug --verbos 2 --testrun
-/home/libreswan/libreswan/testing/utils/nsrun:3066: SyntaxWarning: "\:" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\:"? A raw string is also an option.
-  ": ==== cut ====\n%s%s\n%s\: ==== tuc ====\n" % (prompt, l, prompt))
-prefix [] 0
-nsrunner 0.00: Options:
-nsrunner 0.00:   directories: ['/home/libreswan/libreswan/testing/pluto/']
-nsrunner 0.00:   verbose: debug
-nsrunner 0.00: change working directory to /home/libreswan/libreswan/testing/pluto
-nsrunner 0.00: create directory /home/build/results/localhost mode 509
-Traceback (most recent call last):
-  File "/home/libreswan/libreswan/testing/utils/nsrun", line 4179, in makedirs_log
-    os.makedirs(D, mode)
-    ~~~~~~~~~~~^^^^^^^^^
-  File "<frozen os>", line 226, in makedirs
-  File "<frozen os>", line 226, in makedirs
-  File "<frozen os>", line 236, in makedirs
-PermissionError: [Errno 13] Permission denied: '/home/build'
-```
-
-### Try running multiple tests
+### Run all `good` tests
 
 Here's a quick and dirty command.  It extracts a list of `good` tests
 to run from TESTLIST, and then feeds them all to
@@ -252,8 +217,10 @@ to run from TESTLIST, and then feeds them all to
 The problem is that the command assumes namespaces can run all tests.
 Which is impossible for tests requiring BSD, say.
 
-Here's a second attempt.  It uses `kvmresults.py` (yes the irony) to
-limit things to just `linux` tests:
+### Run all `good` `linux` tests
+
+This uses `kvmresults.py` (yes the irony) to limit things to just
+`linux` tests:
 
 ```
 ./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --test-platform linux --result untested --test-status good  --print test-name testing/pluto/TESTLIST)
@@ -263,13 +230,17 @@ The problem, this time, is that namespaces don't know about the hosts
 `rise` and `set` (and `kvmresults.py` isn't the fastest) and re-runs
 all tests.
 
+### Run all `good` `linux` failing/untested tests
+
 This version skips tests that have passed:
 
 ```
 ./testing/utils/namespace-runner.py $(./testing/utils/kvmresults.py --quick --test-platform linux --skip passed --test-status good  --print test-name testing/pluto/TESTLIST)
 ```
 
-And finally, and possibly the most useful:
+### Run all modified tests
+
+Possibly the most useful:
 
 ```
 ./testing/utils/namespace-runner.py $(./kvm modified | cut -d/ -f3)
@@ -280,29 +251,20 @@ which will run just the tests that have uncommitted modifications.
 ## Expected results
 
 ```
-  total: 1362
-  total/failed: 236
-  total/ignored: 235
-  total/passed: 878
-  total/unresolved: 13
+total: 1362
+total/failed: 236
+total/ignored: 235
+total/passed: 878
+total/unresolved: 13
 ```
 
 after some [fixes](https://github.com/orgs/libreswan/projects/12)
-things have improved, slightly:
+things have improved:
 
-```
-  total: 1362
-  total/failed: 191
-  total/ignored: 235
-  total/passed: 927
-  total/unresolved: 9
-```
-or
 ```
 total  tests: 1135
 passed tests: 946
 failed tests: 189
-runtime: 02:25:31
 ```
 
-but still dismal (KVM gets 0 fails). 
+but still dismal (KVM can get 0 fails).
