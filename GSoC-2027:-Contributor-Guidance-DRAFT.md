@@ -79,6 +79,13 @@ Don't be lazy, the result won't impress:
 
   It can also be used as an alternative channel for questions.
 
+- consider subscribing to the lists
+
+  + IETF
+  + Ipsec Coffee Hour
+
+  **should this be part of onboarding**
+
 - get Libreswan working on **your** machine
 
   Most Linux distros and FreeBSD provide a prebuilt Libreswan package.
