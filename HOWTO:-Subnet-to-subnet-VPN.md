@@ -56,7 +56,7 @@ you can use the leftsourceip= and rightsourceip= options:
          leftsubnet=192.0.1.0/24
          leftsourceip=192.0.1.254
          rightsubnet=192.0.2.0/24
-         rightsourceip-192.0.2.254
+         rightsourceip=192.0.2.254
          auto=start
 
 libreswan will than add a route to the system for the remote subnet
