@@ -1,7 +1,7 @@
 ## Route-based VPNs using libreswan
 
 {{ ambox \| nocat=true \| type=speedy \| text = VTI support is
-EXPERIMENTAL and the API and keywords are subject to change }}
+OBSOLETE, use ipsec-interface= }}
 
 VPN tunnels are normally set up based on an IPsec policy. This is called
 a policy-based VPN. In libreswan, these policies are specified with

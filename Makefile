@@ -11,6 +11,7 @@ SECTIONS += KVM-Test-Framework
 SECTIONS += Internals
 SECTIONS += Security
 SECTIONS += Meetups
+SECTIONS += Obsolete
 
 .PHONY: default
 default: _Sidebar.asciidoc
