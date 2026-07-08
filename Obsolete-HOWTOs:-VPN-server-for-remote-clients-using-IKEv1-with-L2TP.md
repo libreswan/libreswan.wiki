@@ -1,3 +1,5 @@
+# IKEv1 is obsolete, please migrate to IKEv2
+
 Using IPsec/L2TP is a common deployment. Note that it is a dated
 solution that should be avoided when possible. Specifically, there are
 issues with multiple Transport Mode IPsec connections and NAT.

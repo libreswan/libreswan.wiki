@@ -1,3 +1,5 @@
+# IKEv1 is obsolete, please migrate to IKEv2
+
 Using XAUTH PSK is the least secure mode of running IKE/IPsec. The
 reason is that everyone in the "group" has to know the PreShared Key
 (called PSK or secret). Even if you require further authentication, such
