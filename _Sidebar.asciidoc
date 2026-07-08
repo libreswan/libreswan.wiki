@@ -173,10 +173,10 @@ link:./IRC[IRC]
 * link:./Meetups:-2018-Toronto[2018 Toronto]
 ====
 
-.Obsolete
+.Obsolete HOWTOs
 [%collapsible]
 ====
-* link:./Obsolete:-Route-based-VPN-using-VTI[Route based VPN using VTI]
+* link:./Obsolete-HOWTOs:-Route-based-VPN-using-VTI[Route based VPN using VTI]
 ====
 
 _This Sidebar was generated using `make`._
