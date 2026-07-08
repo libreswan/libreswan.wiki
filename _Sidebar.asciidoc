@@ -3,7 +3,6 @@ link:./Support[Support]
 .link:./FAQ[FAQ]
 [%collapsible]
 ====
-* link:./FAQ:-Build-Issues[Build Issues]
 * link:./FAQ:-Common-Error-Messages[Common Error Messages]
 * link:./FAQ:-History[History]
 * link:./FAQ:-Implemented-Standards[Implemented Standards]
