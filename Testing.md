@@ -49,7 +49,7 @@ which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`.  The foll
 
 - the domains needed by the test are booted
 
-  For a diagram of the test network, see [topology](Testing:-Topology).
+  For a diagram of the test network, see [topology](./Testing:-Topology).
 
 - config files are installed
 

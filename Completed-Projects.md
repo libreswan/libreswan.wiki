@@ -106,7 +106,7 @@
 - Student: Sahana Prasad - sponsored by Google Summer of Code 2017
 
 - Project page: [Compliance of RFC 7427 - Signature Authentication in
-  IKEv2](Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECC-EDDSA-support)
+  IKEv2](./Completed-Projects:-Extend-RFC-7427-Signature-Authentication-support-to-IKEv2-with-ECC-EDDSA-support)
 
 - Status:
   [merged](https://github.com/libreswan/libreswan/commit/14c76638612226ab87f8fe14cb8b94282f729651)

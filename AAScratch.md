@@ -172,7 +172,3 @@ Back in the 90 there was alo
 
 Netlink extack plumbing work [extack first
 patch](https://patchwork.kernel.org/project/linux-wireless/patch/20170408174900.12820-2-johannes@sipsolutions.net)
-
-## Libreswan testing network
-
-[testing network Feb 2021](./images/Testnet-202102.png)

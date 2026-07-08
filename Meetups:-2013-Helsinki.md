@@ -12,59 +12,49 @@ do we want to integrate with CISCO?
 
 ## [crypto boundary and certification](./Security:-Crypto-boundary-and-certification)
 
-[ECC support for IKE and ESP](ECC_support_for_IKE_and_ESP)
+### ECC support for IKE and ESP
 
-[/etc/ipsec.d ASN.1/PEM and and NSS /
-openssl](/etc/ipsec.d_ASN.1/PEM_and_and_NSS_/_openssl)
+### /etc/ipsec.d ASN.1/PEM and and NSS / openssl
 
-[Linux Secure Tunnel interface
-support](Linux_Secure_Tunnel_interface_support)
+### Linux Secure Tunnel interface support
 
-[pluto and DNS(SEC)](pluto_and_DNS(SEC))
+### pluto and DNS(SEC)
 
-[Logging cleanup](Logging_cleanup)
+### Logging cleanup
 
-[Retransmit timings](Retransmit_timings)
+### Retransmit timings
 
-[New OE](New_OE)
+### New OE
 
-[interface listening, binding,
-updating](interface_listening,_binding,_updating)
+### interface listening, binding, updating
 
-[TAPROOM / TCLCALLOUT
-removal?](TAPROOM_/_TCLCALLOUT_removal?)
+### TAPROOM / TCLCALLOUT removal?
 
-[ipsec eroute and ipsec auto --status
-replacement](ipsec_eroute_and_ipsec_auto_--status_replacement)
+### ipsec eroute and ipsec auto --status replacement
 
-[remove DEBUG switch for userland, possibly also klips. always
-set](remove_DEBUG_switch_for_userland,_possibly_also_klips._always_set)
+### remove DEBUG switch for userland, possibly also klips. always set
 
-[Status of IKEv2](Status_of_IKEv2)
+### Status of IKEv2
 
-[IKEv1 / IKEv2 disentanglment](IKEv1_/_IKEv2_disentanglment)
+### IKEv1 / IKEv2 disentanglment
 
-[Website user and dev
-documentation](Website_user_and_dev_documentation)
+### Website user and dev documentation
 
-[Network Manager / whack API](Network_Manager_/_whack_API)
+### Network Manager / whack API
 
-[webca management with
-addresspool](webca_management_with_addresspool)
+### webca management with addresspool
 
-[git branch/tree policies
-review](git_branch/tree_policies_review)
+### git branch/tree policies review
 
-[roadmap?](roadmap?)
+### roadmap?
 
-[Feature matrix: strongswan vs
-libreswan](Feature_matrix:_strongswan_vs_libreswan)
+### Feature matrix: strongswan vs libreswan
 
-[lib/libpluto/](lib/libpluto/)
+### lib/libpluto/
 
-[state machine explination](state_machine_explination)
+### state machine explination
 
-[Specific Bug issues](Specific_Bug_issues)
+### Specific Bug issues
 
 Makefile.depend.linux : do we really need it in git? when i locally
 re-generate it is different.

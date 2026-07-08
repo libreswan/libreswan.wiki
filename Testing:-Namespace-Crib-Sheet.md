@@ -3,16 +3,10 @@ This is a crib-sheet for using Namespace testing.
 ## Disclaimer
 
 This, along with some quick hacks, and thanks to GSoC candidate
-feedback, were knocked up during GSoC in 2026 when it was found the
-[_just do this_](./Testing:-Namespace) instructions were out-of-date,
-sigh.
+feedback, were knocked up during GSoC in 2026.
 
-The good news is that these notes are (i.e., a work-in-progress) being
-put together by cut-pasting commands from a Fedora VM, so they
-probably work.
-
-Just remember that the original author **does not normally use
-namespaces**.
+Please remember that the original author of this page **does not
+normally use namespaces**.
 
 ## Limitations
 
@@ -198,7 +192,7 @@ NSENTER () {
 NSENTER east-basic-pluto-01
 ```
 
-from [Namespace Testing](./Testing:-Namespace.md) (almost) works!
+from [Namespace Testing](./Testing:-Namespace-Crib-Sheet) (almost) works!
 Just note that scripts expect a magic environment variable to be set;
 see scripts for details.
 

@@ -2,7 +2,8 @@
   online when GSoC 2026 was announced.  It has since been updated to
   spell out our AI policy; and clarify the next steps.**
 
-# Please go to [GSoC Contributor Guidance](./GSoC-Contributor-Guidance)
+# Please go to [GSoC Contributor
+  Guidance](./GSoC-2026:-Contributor-Guidance-FINAL)
 
 Submissions must comply to all GSoC rules.
 

@@ -13,8 +13,6 @@ unless specifically noted.
 [subnet to subnet VPN with
 PSK](./HOWTO:-Subnet-to-subnet-VPN-with-PSK)
 
-[route-based VPN using VTI](./HOWTO:-Route-based-VPN-using-VTI)
-
 [EoIP shared ethernet LAN using
 IPsec](./HOWTO:-EoIP-shared-ethernet-LAN-using-IPsec)
 
@@ -31,23 +29,8 @@ IKEv2](./HOWTO:-VPN-server-for-remote-clients-using-IKEv2)
 [VPN server for remote clients using IKEv2 split
 VPN](./HOWTO:-VPN-server-for-remote-clients-using-IKEv2-split-VPN)
 
-[VPN server for remote clients using IKEv1 XAUTH with
-Certificates](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-XAUTH-with-Certificates)
-
-[VPN server for remote clients using IKEv1 XAUTH with
-PSK](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-XAUTH-with-PSK)
-
-[VPN server for remote clients using IKEv1 with
-L2TP](./HOWTO:-VPN-server-for-remote-clients-using-IKEv1-with-L2TP)
-
 [libreswan as client to a Cisco (ASA or VPN3000)
 server](./HOWTO:-Libreswan-as-client-to-a-Cisco-ASA-or-VPN3000-server)
-
-[IKEv1 XAUTH with Google-Authenticator One Time Passwords
-(OTP)](./HOWTO:-IKEv1-XAUTH-with-Google-Authenticator-One-Time-Passwords)
-
-[IKEv1 XAUTH with FreeOTP and
-FreeIPA](./HOWTO:-IKEv1-XAUTH-with-FreeOTP-and-FreeIPA)
 
 [subnet extrusion](./HOWTO:-Subnet-extrusion)
 
@@ -86,6 +69,3 @@ published [nightly](https://testing.libreswan.org/current) (see also
 
 [Using Apache to serve PKCS#12 format .p12
 files](./HOWTO:-Using-Apache-to-serve-PKCS)
-
-[RFC 8229 - TCP support for IKEv2 and
-ESP](RFC-8229---TCP-support-for-IKEv2-and-ESP)

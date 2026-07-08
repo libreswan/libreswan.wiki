@@ -112,9 +112,9 @@ You should see the l2tp modules in the output of the last command.
 ## Can I have an ipsec0 interface with XFFRM/NETKEY?
 
 Yes, this is supported as of libreswan-3.18. With libreswan 3.x you
-can set ipsec-interface=1 to get ipsec1. As of libreswan-4.x you can
-also set it to 0 to get ipsec0. See further [Route-based VPN using
-VTI](./HOWTO:-Route-based-VPN-using-VTI)
+can set ipsec-interface=1 to get ipsec1.  As of libreswan-4.x you can
+also set it to 0 to get ipsec0. See further [Route-based
+VPN](./HOWTO:-Route-based-VPN)
 
 ## Does libreswan work with OpenVZ virtualization?
 
