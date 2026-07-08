@@ -9,10 +9,6 @@ Interoperability read [this](./Interoperability) link.
 
 ## Test [results](https://testing.libreswan.org)
 
-## Travis Master [on Fedora](https://travis-ci.org/libreswan/libreswan)
-
-## Travis [more Fedora/CentOS/Debian/Ubuntu](https://travis-ci.org/antonyantony/libreswan/branches)
-
 # Android
 
 ## Testing Python + UML [testing](https://android.googlesource.com/kernel/tests/+/refs/heads/master/net/test)
