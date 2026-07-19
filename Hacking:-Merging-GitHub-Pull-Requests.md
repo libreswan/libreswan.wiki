@@ -1,11 +1,11 @@
 ## What Not To Do
 
-- ** do not follow GitHub's instructions **
+- **do not follow GitHub's instructions**
 
   Those instructions say to branch mainline and then
   pull the changes onto it.  That just seems to create a mess.
 
-- ** do not cherry-pick **
+- **do not cherry-pick**
 
   GitHub gets confused by this, refusing to mark the pull-request
   as merged.
