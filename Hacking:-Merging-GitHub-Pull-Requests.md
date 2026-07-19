@@ -77,7 +77,11 @@ It involves the following steps:
   by not squashing the merge the original branch point is preserved;
   this will make tracking down regressions easier
 
-- if there are merge conflicts consider telling the submitter to rebase
+- if there are merge conflicts consider aborting the merge
+
+  + ask the submitter to rebase?
+
+  + rebase yourself
 
   the merge can be thrown away with `git merge --abort` or `git reset --hard @{u}`
 
