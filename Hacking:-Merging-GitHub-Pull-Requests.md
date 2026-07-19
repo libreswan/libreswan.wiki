@@ -1,7 +1,14 @@
-At the bottom of the pull-request is `Review command line
-instructions`.  Those instructions say to branch mainline and then
-pull the changes onto it.  That just seems to create a mess.  Below
-are alternatives.
+## What Not To Do
+
+- ** do not follow GitHub's instructions **
+
+  Those instructions say to branch mainline and then
+  pull the changes onto it.  That just seems to create a mess.
+
+- ** do not cherry-pick **
+
+  GitHub gets confused by this, refusing to mark the pull-request
+  as merged.
 
 ## The Setup
 
@@ -39,75 +46,90 @@ From there get the GitHub `HANDLE` and `BRANCH` (it's assumed
 (I'd not bother setting these up as variables, they are too short
 lived).
 
-## Checkout the branch
+## Fetch the branch
 
 ```
 [main]$ git remote add ${HANDLE} git@github.com:${HANDLE}/libreswan.git
 [main]$ git fetch ${HANDLE}
-[main]$ git checkout ${BRANCH}
-[${BRANCH}]$ git status
 ```
 
 At this point, it's probably a good idea to run tests.
 
 ## Merge the branch
 
-There are several steps, first a very simple merge, and then a cleanup
-of the commit message:
+Lets assume the branch is 100% tested and complete.
+It involves the following steps:
 
-### The Merge
+1. Raw Merge
+1. Cleanup
+1. Push
 
-Create a simple merge, clean it up, and then push.
+### Raw Merge
 
 ```
 [${BRANCH}]$ git checkout main
-[main]$ git merge --no-ff ${BRANCH}
-[main ^NNN]$
+[main]$ git merge --no-ff ${HANDLE}/${BRANCH}
+[main ^NNN]$ make -j
 ```
 
 - `--no-ff` to stop it being squashed
 
-### The Cleanup
+  by not squashing the merge the original branch point is preserved;
+  this will make tracking down regressions easier
+
+- if there are merge conflicts consider telling the submitter to rebase
+
+  the merge can be thrown away with `git merge --abort` or `git reset --hard @{u}`
+
+### Cleanup
 
 ```
 [main ^NNN]$ git commit --signoff --amend --author 'get it from a branch commit'
 ```
 
-- `--signoff` you're the one approving it
+- `--signoff` you're the one certifying it is all tested
 
-- `--author`, this gives the contributor credit; don't worry, GIT
-  preserves you as the COMMITTER
+- `--author`, this gives the contributor credit
+
+  don't worry, GIT preserves you as the COMMITTER
 
 - at the top, add a meaningful subject line
 
   ```
-  Merge _meaningful title_
+  Merge _meaningful subject line_
   ```
 
-  The pull-request's subject line is a good source.
+  If possible, use the subject line from the pull-request
+  (the pull-request instructions tell the submitter to write
+  a usable subject; a crappy subject is a sign of AI).
 
 - below the subject line, add a meaningful description
 
-  remember to fix up listed bugs, appending the bug's subject line
+  If possible, use the description from the pull request
+  (the pull-request instructions tell the submitter to write
+  a usable description; a crappy subject is a sign of AI).
 
-- list (update) fixed bugs
+- list (update) fixed bugs in full
 
-  Fixed bugs need to include the subject so that the commit is
+  List fixed bugs, **include the subject** so that the commit is
   self-contained:
 
   ```
-  close #NNN description of bug
+  fix #NNN description of bug
   ```
 
-- leave `Merge ...` at bottom;  **this seems to be critical**?!?
+- leave `Merge ${HANDLE}/${BRANCH}` at bottom
 
 - consider tweaking CHANGES (or as follow up commit)
 
 Re-test?
 
-### The Push
+### Push
+
+But first check over the results.
 
 ```
+[main ^NNN]$ gitk
 [main ^NNN]$ git push
 ```
 
@@ -115,7 +137,7 @@ _How to recover from a push conflict?_
 
 ## Alternatives
 
-### The Fetch+Merge
+### The Direct Fetch Merge
 
 For when the pull-request is forked from recent sources, and there's a
 high confidence that it will merge cleanly, the branch can be skipped:
@@ -137,7 +159,12 @@ Who knew.  GitHub lets us push to pull-request branches!
 If the pull-request be getting stale, or you see that some tweaking is
 needed, consider first rebasing:
 
-- set up the branch per above
+- create a remote tracking branch
+
+  ```
+  [main]$ git fetch ${HANDLE}
+  [main]$ git checkout ${BRANCH}
+  ```
 
 - give ${HANDLE} a heads up
 
@@ -152,28 +179,11 @@ needed, consider first rebasing:
   [${BRANCH}]$
   ```
 
-now continue for a simple merge
-
-### Strategy: cherry-pick
-
-**GitHub refuses to believe this is a merge.**
-
-Testsuite tweaks, which tend to be single trivial changes are a good
-candidate (but does this confuse GitHub which leaving it convinced
-that the change wasn't merged, would `merge --ff --squash` be
-better?):
-
-- fetch (**not pull**) the changes
+- merge
 
   ```
-  $ git fetch git@github.com:${HANDLE}/libreswan.git ${BRANCH}
-  From github.com:${HANDLE}/libreswan
-   * branch                  ${BRANCH} -> FETCH_HEAD
+  [${BRANCH}]$ git checkout main
+  [main]$ git merge --no-ff ${HANDLE}/${BRANCH}
   ```
 
-  ```
-  $ git cherry-pick --no-ff --signoff FETCH_HEAD
-  ```
-
-  + `--signoff` is **really really** important - we need to know who
-  pulled it in (yes it's in committer?).
+now continue with the cleanup above
