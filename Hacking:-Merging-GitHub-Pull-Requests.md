@@ -60,16 +60,17 @@ At this point, it's probably a good idea to run tests.
 Lets assume the branch is 100% tested and complete.
 It involves the following steps:
 
-1. Raw Merge
-1. Cleanup
+1. Create the Merge
+1. Cleanup the Merge
 1. Push
 
-### Raw Merge
+### Create The Merge
 
 ```
 [${BRANCH}]$ git checkout main
 [main]$ git merge --no-ff ${HANDLE}/${BRANCH}
 [main ^NNN]$ make -j
+[main ^NNN]$ ./kvm test-clean install check
 ```
 
 - `--no-ff` to stop it being squashed
@@ -85,7 +86,7 @@ It involves the following steps:
 
   the merge can be thrown away with `git merge --abort` or `git reset --hard @{u}`
 
-### Cleanup
+### Cleanup The Merge
 
 ```
 [main ^NNN]$ git commit --signoff --amend --author 'get it from a branch commit'
@@ -136,8 +137,6 @@ But first check over the results.
 [main ^NNN]$ gitk
 [main ^NNN]$ git push
 ```
-
-_How to recover from a push conflict?_
 
 ## Alternatives
 
