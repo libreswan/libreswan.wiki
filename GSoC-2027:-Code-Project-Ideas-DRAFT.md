@@ -30,15 +30,18 @@ form the basis of a project can be found
 
 **Required Skills:** C, UNIX programming
 
-**Preferred Skills:** Network protocols, Cryptographic fundamentals, RFC interpretation
+**Preferred Skills:** Network protocols, Cryptographic fundamentals,
+RFC interpretation, GIT
 
-**Libreswan Mentors:** Andrew Cagney, Paul Wouters
+**Libreswan Mentors:** Andrew Cagney
 
-**Project size:** 175 hours
+**Project size:** 90 hours
 
-**Difficulty:** Medium
+**Difficulty:** Easy
 
-**Draft RFC:** [Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2)](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention)
+**Draft RFC:** [Downgrade Prevention for the Internet Key Exchange
+Protocol Version 2
+(IKEv2)](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention)
 
 ### Description
 
@@ -66,4 +69,80 @@ The deliverables are:
 
 The proposal should address each of these areas.
 
+### Implementation
 
+- add connection parameter `ike-sa-init-full-transcript-auth=...` to keywords; document
+
+  Minimal is:
+
+  + auto (negotiate)
+  + no (do not negotiate)
+  + yes - propose, must agree
+
+  But I would suggest investigating:
+
+  + an option to propose/agree but choose NO regardless
+  + an option to not propose/agree, but choose YES regardless
+
+  Minimum commits:
+
+  + keyword addition
+  + documentation addition
+  + addconn-NN- test demonstrating value reaching pluto
+
+  _Note: separate to this there are cleanup opportunites:
+
+  + all negotiated notifications should have these values
+  + have repeated rfc=... or notification=... that accumulate notifications
+  + left/right?
+
+  _This parameter could be used as an initial prototype for these
+  ideas._
+
+- add IKE_SA_INIT_FULL_TRANSCRIPT_AUTH to IKE_SA_INIT negotiation
+
+  Minimum commits:
+
+  + code implementing negotiation
+  + test additions demonstrating failed negotiation
+
+  There's boiler plate code to copy/paste.
+
+  _Note: separate to this there's cleanup opportunities:_
+
+  + currently each notification is a brute force addition; it should
+    be a table
+
+  _This parameter could be used as an initial prototype for these
+  ideas._
+
+- modify IKE_SA_INIT to compute the new signed octets
+
+  Need to search these directions:
+
+  + inbound
+  + outbound
+
+  + initiator->responder
+  + responder->initiator
+
+  One code path contains extract_v2AUTH_blobs(), another contains
+  submit_v2_auth_signature().
+
+  PSK and PKI may also have different code paths
+
+  The code doing the calculation can already be found in
+  IKE_INTERMEDIATE.
+
+- modify IKE_SESSION_RESUME paths to compute the new hash
+
+  + record the decision from IKE_SA_INIT in the resume payload
+  + compute hash based on resume payload
+
+- add tests demonstrating pluto-pluto with both PKI and PSK
+
+  since they seem to have different paths
+
+- add tests demonstrating interop with StrongSwan or Elvis or ...
+
+Loosely based on Shahrin Fatima's proposal.
