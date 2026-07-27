@@ -1,3 +1,11 @@
+## Add HOST-TO-HOST Support on BSD
+
+- Student: Amrinder Singh - sponsored by Google Summer of Code 2026
+
+- Project page: [Add HOST-TO-HOST Support on BSD](./Completed-Projects:-2026-Add-HOST-TO-HOST-Support-on-BSD)
+
+- Status: merged; in Libreswan 5.4
+
 ## Extend RFC 7427 Signature Authentication support to IKEv2 with EDDSA
 
 - Student: Rishabh Kumar - sponsored by Google Summer of Code 2021
