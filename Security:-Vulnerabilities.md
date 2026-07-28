@@ -65,14 +65,6 @@ retransmit as responder in these specific cases of receiving a "first
 packet".  Since in IKEv1 the initiator is also responsible for
 retransmission, this should not break any real IKEv1 clients.
 
-### Libreswan is not vulnerable to CVE-2018-15836 (a Bleichenbacher-style signature forgery which involves an RSA padding attack)
-
-libreswan never contained the old RSA code from openswan. It uses NSS
-for RSA operations, which is not vulnerable. Note all openswan
-versions in RHEL \< 6.8 are also not vulnerable because it uses the
-NSS based RSA code. RHEL as of 6.8 ships with libreswan instead of
-openswan.
-
 ### Libreswan is not vulnerable to CVE-2018-5389 ("Practical Attacks on IPsec IKE")
 
 This CVE is issued along with the paper [The Dangers of Key Reuse:
