@@ -71,78 +71,78 @@ The proposal should address each of these areas.
 
 ### Implementation
 
-- add connection parameter `ike-sa-init-full-transcript-auth=...` to keywords; document
+#### Add connection parameter `ike-sa-init-full-transcript-auth=...` to keywords
 
-  Minimal is:
+This should be boiler plate code adding the field to connections.h
+et.al.
 
-  + auto (negotiate)
-  + no (do not negotiate)
-  + yes - propose, must agree
+Functionality (minimum):
 
-  But I would suggest investigating:
+- auto - negotiate
+- no - do not negotiate
+- yes - require
 
-  + an option to propose/agree but choose NO regardless
-  + an option to not propose/agree, but choose YES regardless
+Commits (minimum):
 
-  Minimum commits:
+- keyword addition
+- documentation addition
+- addconn-NN- test demonstrating value reaching pluto
 
-  + keyword addition
-  + documentation addition
-  + addconn-NN- test demonstrating value reaching pluto
+Exension: add additional keywords (no clue what) to specify
 
-  _Note: separate to this there are cleanup opportunites:
+- propose, but choose NO regardless
+- do not propose, but choose YES regardless
 
-  + all negotiated notifications should have these values
-  + have repeated rfc=... or notification=... that accumulate notifications
-  + left/right?
+Idea: refactor code to use a generic table
 
-  _This parameter could be used as an initial prototype for these
-  ideas._
+- all negotiated notifications should have these values
+- have repeated rfc=... or notification=... that accumulate notifications
+- left/right?
 
-- add IKE_SA_INIT_FULL_TRANSCRIPT_AUTH to IKE_SA_INIT negotiation
+#### Negotiate IKE_SA_INIT_FULL_TRANSCRIPT_AUTH
 
-  Minimum commits:
+This should be boiler plate code adding the field state.h.
 
-  + code implementing negotiation
-  + test additions demonstrating failed negotiation
+Commits (minimum):
 
-  There's boiler plate code to copy/paste.
+- code implementing negotiation
+- test addition demonstrating failed negotiation
 
-  _Note: separate to this there's cleanup opportunities:_
+Idea: follow-up above table so this is also generic
 
-  + currently each notification is a brute force addition; it should
-    be a table
+#### Modify IKE_SA_INIT to compute the new signed octets
 
-  _This parameter could be used as an initial prototype for these
-  ideas._
+Need to search these directions:
 
-- modify IKE_SA_INIT to compute the new signed octets
+- inbound
+- outbound
 
-  Need to search these directions:
+- initiator->responder
+- responder->initiator
 
-  + inbound
-  + outbound
+One code path contains extract_v2AUTH_blobs(), another contains
+submit_v2_auth_signature().
 
-  + initiator->responder
-  + responder->initiator
+PSK and PKI may also have different code paths
 
-  One code path contains extract_v2AUTH_blobs(), another contains
-  submit_v2_auth_signature().
+The code doing the calculation can already be found in
+IKE_INTERMEDIATE.
 
-  PSK and PKI may also have different code paths
+Commits (minimal):
 
-  The code doing the calculation can already be found in
-  IKE_INTERMEDIATE.
+- code adding calculation when negotiated
+- test demonstrating successful and botched exchanges (both ways)
 
-- modify IKE_SESSION_RESUME paths to compute the new hash
+- if possible demo exchange with one alternative implementation
 
-  + record the decision from IKE_SA_INIT in the resume payload
-  + compute hash based on resume payload
+#### modify IKE_SESSION_RESUME paths to compute the new hash
 
-- add tests demonstrating pluto-pluto with both PKI and PSK
+The trick here is that the decision is determined by the resume blob.
 
-  since they seem to have different paths
+Commits (minimal):
 
-- add tests demonstrating interop with StrongSwan or Elvis or ...
+- save/restore decision
+- compute hash
+- tests demonstrating success/fail
 
 Loosely based on Shahrin Fatima's proposal.
