@@ -73,8 +73,8 @@ The proposal should address each of these areas.
 
 #### Add connection parameter `ike-sa-init-full-transcript-auth=...` to keywords
 
-This should be boiler plate code adding the field to connections.h
-et.al.
+This should be boiler plate code adding the field to host_config in
+connections.h et.al.
 
 Functionality (minimum):
 
@@ -106,7 +106,9 @@ This should be boiler plate code adding the field state.h.
 Commits (minimum):
 
 - code implementing negotiation
-- test addition demonstrating failed negotiation
+- test, they should show:
+  + result of negotiation in `ipsec showstate`? output
+  + failed negotiation
 
 Idea: follow-up above table so this is also generic
 
@@ -131,9 +133,13 @@ IKE_INTERMEDIATE.
 Commits (minimal):
 
 - code adding calculation when negotiated
-- test demonstrating successful and botched exchanges (both ways)
+- test demonstrating:
+  + successful authentication
+  + rejected authentication due to tampering (in both directions)
 
 - if possible demo exchange with one alternative implementation
+
+Either `impair` or extensions to config parameter may help here.
 
 #### modify IKE_SESSION_RESUME paths to compute the new hash
 
