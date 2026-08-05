@@ -151,4 +151,37 @@ Commits (minimal):
 - compute hash
 - tests demonstrating success/fail
 
+#### here's a tentative patch for adding the fields
+
+no clue if it works
+
+```
+diff --git a/programs/pluto/connections.h b/programs/pluto/connections.h
+index 6871bb4280..d02b2d3fff 100644
+--- a/programs/pluto/connections.h
++++ b/programs/pluto/connections.h
+@@ -229,6 +229,8 @@ struct host_config {
+                bool nm;                /* Network Manager support */
+                bool split;
+        } cisco;
++       /* See https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention/ */
++       enum yna_options ike_sa_init_full_transcript_auth;
+ };
+ 
+ struct child_config {
+diff --git a/programs/pluto/state.h b/programs/pluto/state.h
+index b5ce735917..e5a70f2631 100644
+--- a/programs/pluto/state.h
++++ b/programs/pluto/state.h
+@@ -703,6 +703,7 @@ struct state {
+        generalName_t *st_v1_requested_ca;      /* collected certificate requests */
+        uint8_t st_reply_xchg;
+        bool st_peer_wants_null;                /* We received IDr payload of type ID_NULL (and we allow auth=NULL / authby=NULL */
++       bool st_v2_ike_sa_init_full_transcript_auth_enabled;    /* See https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention/ */
+ 
+        /* IKEv2 IKE SA only */
+        struct {
+```
+
+
 Loosely based on Shahrin Fatima's proposal.
