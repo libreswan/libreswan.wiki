@@ -128,7 +128,7 @@ As a bonus, `final.sh` is also run on all test machines except `nic`.
 
 #### Multi-platform: `all.netbsdwest-linuxeast.sh`
 
-_This is the fourth script framework.
+_This is the fourth script framework (the third attempt was removed).
 It should be used when testing OS interops._
 
 Sometimes tests need to run on different platforms (OS, ...).
@@ -147,35 +147,9 @@ west# ipsec up
 
 so `linuxeast` runs `ipsec start`, then `netbsdwest` runs `ipsec up`.
 
-#### Legacy multi-platform: `all.console.txt`
+#### Draft: Multi-platform single test: all.east-west.sh, all.linuxeast-netbsdwest.txt, all.netbsdwest-linuxeast.txt
 
-_This is was third script framework.
-It didn't work because a mass update like
-`sed -i -e 's/a/b/' testing/pluto/*/*.sh` misses
-these files._
-
-Sometimes tests need to run on different platforms (OS, ...).
-For instance:, an interop between `NetBSD` and `Linux`.
-
-These tests use a file called `all.console.txt` that contains
-both:
-
-- the commands to run (specifying the domain/platform)
-- the expected output
-
-For instance, a test using Linux on east, and NetBSD on west would contain:
-
-```
-linuxeast# ipsec start
-
-starting libreswan
-
-netbsdwest# ipsec up west-east
-
-initiating ...
-```
-
-
+_This is is a proposal for a fifth script framework.  The testsuite has a growing list of tests which, other than the platforms they run between, are identical.  Currently this is achieved by generating the tests using scripts.  The proposal is to instead have a single test containing a reference output for each platform that the test should be run on._
 
 ## Adding A Test
 
