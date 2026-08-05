@@ -85,8 +85,8 @@ link:./IRC[IRC]
 ====
 * link:./Testing:-Docker[Docker]
 * link:./Testing:-KVM[KVM]
-* link:./Testing:-Namespace-Crib-Sheet[Namespace Crib Sheet]
 * link:./Testing:-Namespace-Magic[Namespace Magic]
+* link:./Testing:-Namespaces[Namespaces]
 * link:./Testing:-Topology[Topology]
 ====
 

@@ -192,7 +192,8 @@ NSENTER () {
 NSENTER east-basic-pluto-01
 ```
 
-from [Namespace Testing](./Testing:-Namespace-Crib-Sheet) (almost) works!
+from [Namespace Testing](./Testing:-Namespaces) (almost) works!
+
 Just note that scripts expect a magic environment variable to be set;
 see scripts for details.
 
