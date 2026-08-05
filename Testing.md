@@ -19,18 +19,18 @@ To run tests locally, read on.
 The libreswan tests, in testing/pluto, can be run using several
 different mechanisms:
 
-|Framework|[KVM](./KVM-Test-Framework)|[Namespaces](./Testing:-Namespace-Crib-Sheet)|[Docker](./Testing:-Docker)|
-|-|-|-|-|
-|Full Test Run|Yes<br>Under 5 fails|No<br>100+ fails|No
-|Individual Tests|Yes|Most|Some?
-|Interop Testing|Yes<br/>Linux: strongSwan, Libreswan<br>FreeBSD: strongswan, Libreswan<br>NetBSD: racoon, racoon2, Libreswan<br>OpenBSD: iked, Libreswan|Limited<br>Linux: strongSwan, Libreswan|?|
-|Init System Testing|yes|no|?|
-|FIPS testing|yes|no|no
-|Post-mortem<br>(core, memory leak, shutdown)|yes|support missing|support missing
-|all.*.sh tests|yes|support missing|support missing
-|Speed|slower|fast||
-|Host OS|Fedora, Debian|Linux (but a Fedora VM is strongly recommended)|Linux?|
-|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)|Creating a per-build Fedora VM is strongly recommended; and on iOS and Windows it is a requirement|?|
+|Framework|[KVM](./KVM-Test-Framework)|[Namespaces](./Testing:-Namespace-Crib-Sheet)|
+|-|-|-|
+|Full Test Run|Yes<br>Under 5 fails|No<br>100+ fails
+|Individual Tests|Yes|Most
+|Interop Testing|Yes<br/>Linux: strongSwan, Libreswan<br>FreeBSD: strongswan, Libreswan<br>NetBSD: racoon, racoon2, Libreswan<br>OpenBSD: iked, Libreswan|Limited<br>Linux: strongSwan, Libreswan
+|Init System Testing|yes|no
+|FIPS testing|yes|no
+|Post-mortem<br>(core, memory leak, shutdown)|yes|support missing
+|all.*.sh tests|yes|support missing
+|Speed|slower|fast
+|Host OS|Fedora, Debian|Linux (but a Fedora VM is strongly recommended)
+|Notes|gold standard</b><br/>ideal for building on obscure platforms<br/>idea for testing custom kernels<br/>used by the [testing machine](https://testing.libreswan.org)<br/>requires 9p (virtio anyone?)|Creating a per-build Fedora VM is strongly recommended; and on iOS and Windows it is a requirement
 
 ## How tests work
 
