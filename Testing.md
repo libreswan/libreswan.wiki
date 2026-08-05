@@ -46,7 +46,12 @@ east.secrets      westrun.sh
 final.sh          west.secrets
 ```
 
-which can be run using `./kvm check testing/pluto/ikev2-05-basic-psk`.  The following happens:
+which can be run using:
+```
+./kvm install # only once
+./kvm check testing/pluto/ikev2-05-basic-psk
+```
+The following happens:
 
 - the domains needed by the test are booted
 
