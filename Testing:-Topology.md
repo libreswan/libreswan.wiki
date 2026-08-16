@@ -3,14 +3,15 @@
 ### Network:
 
 Each host and network is assigned a unique number:
-|          |    | NEW       | OLD     | contains | Notes |
-|----------|----|-----------|---------|----------|-----|
-| DARKNET  |  1 | 198.18.1  |         | rise set | it's dark between sunset and sunrise
-| INTERNET |  2 | 198.18.2  | 192.1.2 | nic east west | Owned by: raytheon.com
-| NICNET   |  3 | 198.18.3  | 192.1.3 | nic north road | Owned by: raytheon.com
-| NORTHNET | 66 | 198.18.66 |         | north pole | inside the arctic circle
-| EASTNET  | 20 | 198.18.20 | 192.0.2 | east rise | Rename TEST-NET-1
-| WESTNET  | 40 | 198.18.40 | 192.0.1 | west set | Owned by: elevatedcomputing.com
+
+|          |    |           | RENAME TO | contains | Notes |
+|----------|----|-----------|-----------|----------|-------|
+| DARKNET  |  1 | 198.18.1  |           | rise set | it's dark between sunset and sunrise
+| INTERNET |  2 | 192.1.2   | 198.18.2  | nic east west | Owned by: raytheon.com
+| NICNET   |  3 | 192.1.3   | 198.18.3  | nic north road | Owned by: raytheon.com
+| NORTHNET | 66 | 198.18.66 |           | north pole | inside the arctic circle
+| EASTNET  | 20 | 192.0.2   | 198.18.20 | east rise | Rename TEST-NET-1; .23 is the ipsec interface subnet
+| WESTNET  | 40 | 192.0.1   | 198.18.40 | west set | Owned by: elevatedcomputing.com; .45 ipsec interface subnet
 
 | Host | IP suffix |
 |------|-----------|
