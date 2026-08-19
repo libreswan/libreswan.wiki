@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ### Libreswan is vulnerable to TunnelCrack, see details
 
 See [Libreswan and TunnelCrack](./Security:-Libreswan-and-TunnelCrack)

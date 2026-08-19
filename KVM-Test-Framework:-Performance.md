@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 To make the KVM test framework's performance more concrete, here are
 some numbers.  In each case, the analysis is using the tools of the
 time.

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # Introduction
 
 IPSec standards are produced and maintained by [Internet Engineering

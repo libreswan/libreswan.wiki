@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Opportunistic IPsec
 
 The term Opportunistic IPsec is used to describe IPsec deployments

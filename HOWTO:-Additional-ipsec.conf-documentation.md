@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 the most up to date source of the ipsec.conf options is always the

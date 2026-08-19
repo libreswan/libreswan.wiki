@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # Introduction
 
 Most IPsec deployments fall into two types of deployment. The first type

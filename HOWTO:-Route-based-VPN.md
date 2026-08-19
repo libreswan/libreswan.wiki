@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Libreswan has, new in 2019, support for route based vpn using Linux XFRM
 device. There will be an ipsec1 device where you can add routes or
 "routing policies".

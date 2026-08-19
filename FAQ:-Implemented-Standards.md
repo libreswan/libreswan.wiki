@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 The following tables list the RFCs, drafts and standards related to IKE
 and IPsec.
 

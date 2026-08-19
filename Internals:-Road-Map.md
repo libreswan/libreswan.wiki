@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 - Web gui management interface
 - EAP
 - NetworkManager applet for ikev2 client

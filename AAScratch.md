@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Antony's unsorted pages that I want to access quickly. These are mostly
 related to IPsec/libreswan and when I think I know this page exist but
 where is it.

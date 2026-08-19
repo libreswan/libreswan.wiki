@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 It's assumed that the test `basic-pluto-01` is is causing problems on
 `east`.
 

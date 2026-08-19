@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Accessing the build domains (`linux`, `fedora`, `debian`, `netbsd`, `openbsd`, `freebsd)
 
 The command

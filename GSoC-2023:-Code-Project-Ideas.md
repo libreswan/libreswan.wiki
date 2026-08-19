@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Please go to [Google Summer of
 Code](https://github.com/libreswan/libreswan/blob/main/docs/GSoC.md)
 

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 The performance of an IPsec system depends on CPU, RAM, NICs, switches,
 kernel and configuration.
 

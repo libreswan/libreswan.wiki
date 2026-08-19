@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 pluto and dns(sec):
 
 sometimes you need to have it resolved for the policy

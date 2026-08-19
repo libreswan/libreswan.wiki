@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## TL;DR?
 
 Run:

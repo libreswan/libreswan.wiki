@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 - Do inventory of logging functions and proposal for cleanup
 
 <!-- -->

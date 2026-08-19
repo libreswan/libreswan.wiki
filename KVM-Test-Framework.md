@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## KVM Test framework
 
 Libreswan's test framework can be run using KVM guests, and the `./kvm`

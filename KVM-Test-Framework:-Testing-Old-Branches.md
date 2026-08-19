@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Sometimes it is necessary to build and test old code (for instance,
 when determining the oldest release that has a bug).
 

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 The old OE method is not used because of a lack of access to the
 reverse.
 

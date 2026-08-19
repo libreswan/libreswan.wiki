@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Ways to interact with `unbound`
 
 Keep in mind that with libevent, each thread has a dedicated event

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 Libreswan Managing Interface is an interface for Libreswan VPN software,

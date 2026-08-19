@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 _by Brendan Kearney_
 
 i finally have a working config that i am content with.  i have been

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # General Questions
 
 ( we will sort this in categories once we have more )

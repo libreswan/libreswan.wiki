@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## What Not To Do
 
 - **do not follow GitHub's instructions**

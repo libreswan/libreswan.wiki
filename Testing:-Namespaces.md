@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 This is a crib-sheet for using Namespace testing.
 
 ## Disclaimer

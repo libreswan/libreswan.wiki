@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 [RFC 5723](https://tools.ietf.org/html/rfc5723) defines an extension to

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # IKEv1 is obsolete, please migrate to IKEv2
 
 There are different methods for providing a VPN server for roaming

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ![HA Fallover](./images/HA-AWS-libreswan.png)
 
 ## Introduction

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Azure IKEv2 (Route Based GW) Subnet to Subnet connection with libreswan
 using PSK Example 
 

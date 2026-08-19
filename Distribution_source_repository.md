@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 On this page you can find collection of links to libreswan in various
 distributions, and libreswan related software repositories.
 

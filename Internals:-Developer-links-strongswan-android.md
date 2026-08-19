@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 <H1>
 
 Collection of IPsec implementation source code and testing. For user

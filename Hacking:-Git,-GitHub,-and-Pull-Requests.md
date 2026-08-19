@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Libreswan accepts patches using [Pull
 Requests](https://github.com/libreswan/libreswan/pulls) on
 [GitHub](https://www.github.com/libreswan/libreswan/)

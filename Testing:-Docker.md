@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # Please Note: Testing Using Docker Is Experimental
 
 [KVM](./Testing:-KVM) or [Namespaces](./Testing:-Namespaces) are

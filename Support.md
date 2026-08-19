@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Free Community based Support
 
 Free community support for is available via the [Mailing

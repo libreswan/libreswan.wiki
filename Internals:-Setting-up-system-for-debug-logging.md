@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Systemd journald rate limits logging. If you enable plutodebug logging
 you don't get full logs without disabling rate limiting.
 

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # Receiver Side Scaling (RSS) support for IPsec/ESP
 
 Receive Side Scaling

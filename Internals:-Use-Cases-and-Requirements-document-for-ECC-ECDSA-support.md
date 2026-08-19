@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 Libreswan currently supports RSA as Digital Signature Authentication

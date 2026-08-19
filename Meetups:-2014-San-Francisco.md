@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## The opportunistic Meetup in San Francisco, January 2014
 
 This meetup was hosted by John Gilmore.

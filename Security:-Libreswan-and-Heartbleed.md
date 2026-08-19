@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Is Libreswan vulnerable to the OpenSSL "Heartbleed" exploit?
 
 Libreswan is **NOT** vulnerable to the openssl vulnerability

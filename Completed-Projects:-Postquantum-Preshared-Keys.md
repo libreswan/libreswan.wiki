@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 Postquantum Preshared Keys (**PPK**) are an addition to the IKEv2

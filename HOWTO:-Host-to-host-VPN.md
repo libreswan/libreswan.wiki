@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ![Host2host](./images/Host2host.png)
 
 This example sets up an IPsec connection between two hosts. The names

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 Libreswan Opportunistic IPsec using LetsEncrypt is a project created

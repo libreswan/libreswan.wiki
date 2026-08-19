@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 This meetup will be held immediately after
 [IETF-90](http://www.ietf.org/meeting/90/index.html) in Toronto.
 

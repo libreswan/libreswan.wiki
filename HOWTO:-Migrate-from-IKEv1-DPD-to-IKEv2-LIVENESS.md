@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 IKEv1's DPD (Dead Peer Detection) and IKEv2's LIVENESS mechanism are
 very different beasts.  But so is how Libreswan v3/v4, and v5
 implemented these features.

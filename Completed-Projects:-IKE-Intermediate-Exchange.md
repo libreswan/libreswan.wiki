@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # Introduction
 
 The Intermediate Exchange, or IKE_INTERMEDIATE, is an addition to the

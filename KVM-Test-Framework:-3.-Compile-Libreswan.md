@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## TL;DR
 
 To compile and install Libreswan on the LINUX VM (the default), run:

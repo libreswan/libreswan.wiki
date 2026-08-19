@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Goal: scalable IPsec throughput with multiple CPUs(without IPsec HW
 offload)
 

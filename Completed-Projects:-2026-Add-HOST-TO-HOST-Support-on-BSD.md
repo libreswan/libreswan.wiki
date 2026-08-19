@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # Google Summer of Code 2026 Final Report
 
 ## Student Information

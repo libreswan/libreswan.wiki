@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Cleaning up the formatting is a good idea.
 
 Doing it on a "flag day" is necessary.

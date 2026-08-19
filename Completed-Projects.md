@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Add HOST-TO-HOST Support on BSD
 
 - Student: Amrinder Singh - sponsored by Google Summer of Code 2026

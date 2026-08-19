@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 The KVM test framework, with a bit of tweaking, supports having
 multiple source trees, each running tests independently.
 

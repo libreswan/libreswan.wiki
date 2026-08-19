@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 The KVM tesuite driver is only known to work on Linux based systems;
 specifically Debian and Fedora.
 

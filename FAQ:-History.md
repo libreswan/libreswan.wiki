@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # History of The Libreswan Project
 
 Libreswan has been under active development for over 15 years, going

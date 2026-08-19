@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # IKEv1 is obsolete, please migrate to IKEv2
 
 Libreswan's IKE daemon **pluto** can use pam for XAUTH authentication

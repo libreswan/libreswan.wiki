@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Shell access using SSH
 
 While requiring more effort to set up, it provides full shell access to

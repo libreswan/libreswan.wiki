@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Libreswan and TunnelCrack
 
 The [TunnelCrack](https://tunnelcrack.mathyvanhoef.com/) vulnerability

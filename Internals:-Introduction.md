@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ### What's in the name
 
 Libreswan has its roots all the way back to [The FreeS/WAN

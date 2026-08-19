@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Use name of exchange (INIT, AUTH, CREATE_CHILD, INFORMATIONAL) in name
 of state. Auth ones may extend with EAP?
 

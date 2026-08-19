@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Day GSoC Is Announced
 
 - set up the year's mailing list

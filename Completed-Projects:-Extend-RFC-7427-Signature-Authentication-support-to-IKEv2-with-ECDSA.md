@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Introduction
 
 As part of Google summer of Code work in 2017 described in , RFC-7427

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Please note that all contributions to this wiki are considered to be
 released under the Creative Commons Attribution Non-Commercial Share
 Alike.

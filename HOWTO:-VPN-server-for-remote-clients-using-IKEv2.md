@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 There are different methods for providing a VPN server for roaming
 (dynamic) clients. Which method to use depends on the clients that need
 to be supported.

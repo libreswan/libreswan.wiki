@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Here's a brief list showing which kernel features are supported.
 
 Since the feature may require modifications to both the kernel and

@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Requirements to extend testing, test suite and tests themslef as of Fall
 2017 =
 

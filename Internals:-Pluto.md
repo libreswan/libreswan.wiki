@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 The pluto daemon handles the IKE protocol layer and instructs the kernel
 about IPsec SA's.
 

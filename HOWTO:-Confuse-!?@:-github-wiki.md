@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 Some notes on using github's wiki
 
 It allows both markdown (.md) and asciidoc (.asciidoc).

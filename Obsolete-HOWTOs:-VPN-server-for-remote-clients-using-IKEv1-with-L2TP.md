@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 # IKEv1 is obsolete, please migrate to IKEv2
 
 Using IPsec/L2TP is a common deployment. Note that it is a dated

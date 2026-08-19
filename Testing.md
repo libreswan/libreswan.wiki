@@ -1,3 +1,5 @@
+# this page has moved to https://libreswan.github.io
+
 ## Nightly Test Tesults
 
 Libreswan's testsuite is run nightly. The results are published
